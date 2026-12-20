@@ -128,10 +128,10 @@ sources:
 related_formalizations:
   - id: "https://github.com/bocowgill/deterministic-game-reduction/tree/29c4025df417d53bd266f7e64bb716fd3de73a39"
     relationship: "builds-on"
-    note: "HistoryLaw and Deadline adapt finite-history payoff recursion and best-response lemmas from this Apache-2.0 development.
+    note: "HistoryLaw and Deadline adapt finite-history payoff recursion and best-response lemmas from this Apache-2.0 development."
   - id: "https://github.com/bocowgill/deterministic-game-reduction/tree/e9a0f5e69cf0c16140c53b5ef0776ae6935b7f11"
     relationship: "builds-on"
-    note: "The eight DeterministicGame modules reuse its unit-prize construction, with complete-block payoffs generalized to all encoded feasible histories.""
+    note: "The eight DeterministicGame modules reuse its unit-prize construction, with complete-block payoffs generalized to all encoded feasible histories."
 status:
   scope: >-
     The Comparator selects 24 individually named all-start refutations and twenty-five
