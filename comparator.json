@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Cardozo.uniform_equilibrium_false",
+    "Cardozo.finite_memory_uniform_equilibrium_false",
+    "Cardozo.path_liminf_equilibrium_false",
+    "Cardozo.finite_memory_path_liminf_equilibrium_false",
+    "Cardozo.expected_liminf_equilibrium_false",
+    "Cardozo.finite_memory_expected_liminf_equilibrium_false",
+    "Cardozo.limiting_mean_equilibrium_false",
+    "Cardozo.finite_memory_limiting_mean_equilibrium_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

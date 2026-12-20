@@ -1,0 +1,87 @@
+name = "cardozo_subgame_perfect_counterexample"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+globs = ["FormalConjecturesForMathlib.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "CardozoAlgebra"
+
+[[lean_lib]]
+name = "CardozoAssemblyBase"
+
+[[lean_lib]]
+name = "CardozoBootstrap"
+
+[[lean_lib]]
+name = "CardozoBridge"
+
+[[lean_lib]]
+name = "CardozoExitLaw"
+
+[[lean_lib]]
+name = "CardozoFinal"
+
+[[lean_lib]]
+name = "CardozoHighHazard"
+
+[[lean_lib]]
+name = "CardozoInterval"
+
+[[lean_lib]]
+name = "CardozoLimitRecursion"
+
+[[lean_lib]]
+name = "CardozoMarked"
+
+[[lean_lib]]
+name = "CardozoPeriod"
+
+[[lean_lib]]
+name = "CardozoPrelimAdapter"
+
+[[lean_lib]]
+name = "CardozoPrelimScalar"
+
+[[lean_lib]]
+name = "CardozoProbability"
+
+[[lean_lib]]
+name = "CardozoRegret"
+
+[[lean_lib]]
+name = "CardozoRows"
+
+[[lean_lib]]
+name = "CardozoSmallPair"
+
+[[lean_lib]]
+name = "CardozoSmallPairBridge"
+
+[[lean_lib]]
+name = "CardozoTable"
+
+[[lean_lib]]
+name = "Deadline"
+
+[[lean_lib]]
+name = "HistoryLaw"
+
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "UniformBounds"

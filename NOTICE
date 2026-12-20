@@ -1,0 +1,15 @@
+Eight counterexamples to subgame-perfect equilibrium payoff existence in finite stochastic games
+
+Lean formalization and application to the eight FC statements:
+Bo Cowgill (2026).
+
+The original counterexample is due to Marcos Cardozo, Subgame perfect equilibria
+in finite quitting games, arXiv:2612.27767v1, Appendix C, Proposition 3.
+
+The included stochastic-game and probability definitions are adapted from
+Formal Conjectures, commit d860b206163d47532efabe7ad8caa4ec4ba69a9d.
+Copyright 2026 The Formal Conjectures Authors. Apache License, Version 2.0.
+
+HistoryLaw.lean and Deadline.lean contain lemmas adapted from
+bocowgill/deterministic-game-reduction at commit
+29c4025df417d53bd266f7e64bb716fd3de73a39 (Apache-2.0).

@@ -1,0 +1,288 @@
+# Cardozo's five-player obstruction: reconstruction
+
+Source: Marcos Cardozo, [Subgame perfect equilibria in finite quitting games, arXiv:2612.27767v1](https://arxiv.org/html/2612.27767v1), Appendix C, Proposition 3. We reconstruct the instance with five players, $d=1/200$ and $\lambda=1$. This instance suffices for all eight FC #7960 questions. The family for larger player sets and other parameter values is outside this reconstruction.
+
+## 1. Data and criterion
+
+Index the players by $0,1,2,3,4$, and write $N=\{1,2,3,4\}$. The independent quit probabilities on a date are $h,p_1,p_2,p_3,p_4$. Write $T$ for the set of quitters from $N$. If there is never a quit, the payoff is $c=(1,-1,-1,-1,-1)$. Otherwise:
+- Player 0 receives zero when quitting alone. If $T\ne\varnothing$, that player's prize is $1-10^6\mathbf1_{\{3,4\}\subseteq T}+(1/100)\mathbf1_{\{0\text{ quits}\}}$.
+- If player 0 quits, a waiting player in $N$ receives the corresponding coordinate of $(2,1+\frac1{200}\mathbf1_{T=\varnothing},20,2)$. A quitting player in $N$ receives 1.
+- If 0 waits and $T\ne\varnothing$, a waiting player $i\in N$ receives $\sum_{j\in T} A_{ij}$, where
+$$
+ A=\begin{pmatrix}0&4&2&-1\\1/4&0&-1&1/4\\-1&-1&0&4\\2&-1&4&0\end{pmatrix}.
+$$
+Player 2 receives that sum even if quitting, players 1 and 4 receive 0 if quitting, and player 3 receives $8\mathbf1_{4\in T}$ if quitting.
+
+A behavioral profile is an arbitrary sequence of independent quit probabilities. At every live date the public history with unanimous waiting is the only possible live history, including histories of prescribed probability zero. Let $D$ be the supremum of the gain over honest expected terminal prize, over every date, player and unilateral behavioral response from that date. We show $D\ge\rho=10^{-14}$. Put $e=2\rho$, $k=10^6$, $\delta=1/100$, $\tau=1/200$, $\kappa=1/300$, and $\gamma=3\cdot10^{-5}$. In what follows all decimal constants are exact rationals.
+
+## 2. Reduction from arbitrary calendars
+
+Assume $D<\rho$. If joint perpetual survival has positive probability from a suffix, no future date has a certain quit in that suffix, the tail survival products tend to 1, and the chance of any exit from sufficiently late dates tends to zero. A core player's honest payoff tends to $-1$, while stopping immediately approaches 0. This is impossible.
+
+Likewise, suppose the rivals of player $j$ have a positive chance of never quitting from a suffix. Their probability of any exit on late suffixes then tends to zero. Since honest play absorbs on every suffix, the expected honest prizes on late suffixes approach the solo-$j$ column (all prizes are bounded). For $j=0$, waiting forever gives player 0 a payoff tending to $1$. For $j=1,2,4$, respectively, player $3,4,1$ can quit immediately for a gain tending to at least $1$. For $j=3$, the gains from an immediate quit by players 2 and 0 are at least $1-p_3-o(1)$ and $1.01p_3-1-o(1)$; the larger is at least $1/201-o(1)$. Thus for every player the rivals absorb almost surely on every suffix.
+
+Cut the calendar into successive finite blocks such that each player's rival survival product in a block is at most $1/2$. A joint survival product is then also at most $1/2$. At each cut record the vector of honest terminal payoffs and the vector of optimal-response suprema. These lie in a bounded finite-dimensional box. Two distinct cuts have records within any prescribed $\xi>0$. Repeat the entire intervening block. The honest payoff recursion over this block is affine with slope the joint survival product. The best-response recursion is a maximum of stopping scores and a passing score with slope the opposing survival product (equivalently, compose the one-date maps $z\mapsto\max\{Q,L+Oz\}$). Both are contractions with factor at most $1/2$. The fixed point is within $2\xi$ of the source terminal record, by the triangle inequality. The suffix maps inside the block are nonexpansive, so the error in regret at any phase is at most $4\xi$. These fixed points give actual terminal expectations and best-response suprema because every rival survival product vanishes on repetitions. Choosing $4\xi<\rho-D$ yields a periodic profile with worst-suffix regret below $\rho$. All subsequent estimates concern that profile, extended periodically to all integer dates. No bound on its period is imposed.
+
+## 3. Local identities and summation estimates
+
+For one date use $x_i$ for honest terminal expectation from the next date and $y_i$ from the current date. Use
+$$
+ m=1-\prod_{j\in N}(1-p_j),\quad
+ O_i=\prod_{j\in N\setminus\{i\}}(1-p_j),\quad
+ J=(1-h)(1-m),\quad \ell=h+\sum_{i\in N}p_i .
+$$
+Write $p_0=h$. Let $Q_i$ be the value of quitting now, $W_i$ the value of waiting now and then following the profile. The payoff rules yield, by expanding independent expectations,
+$$
+\begin{aligned}
+ W_0&=(1-m)x_0+m-kp_3p_4,& Q_0-W_0&=\delta m-(1-m)x_0,\\
+ W_1&=(1-h)(O_1x_1+4p_2+2p_3-p_4)+2h,&Q_1&=h,\\
+ W_2&=(1-h)(O_2x_2+(p_1+p_4)/4-p_3)+h(1+\tau O_2),&
+ Q_2&=h+(1-h)((p_1+p_4)/4-p_3),\\
+ W_3&=(1-h)(O_3x_3-p_1-p_2+4p_4)+20h,&Q_3&=h+8(1-h)p_4,\\
+ W_4&=(1-h)(O_4x_4+2p_1-p_2+4p_3)+2h,&Q_4&=h .
+\end{aligned}
+$$
+In particular $W_2-Q_2=O_2((1-h)x_2+\tau h)$.
+Put $E_i=p_i(Q_i-W_i)$, so $y_i=W_i+E_i$. The exact one-date tests give both $p_i(W_i-Q_i)\le\rho$ and $(1-p_i)(Q_i-W_i)\le\rho$, and each of $Q_i,W_i$ is at most $y_i+\rho$.
+
+Let $\omega_t$ be the joint probability of reaching a date from the beginning of any chronological interval, $T_*$ the reach at its end. For an infinite suffix, $T_*=0$. Write $R_i=\sum_t\omega_t p_{it}$; this is at most 1, being the chance of participation in the first quit in the interval. Then
+$$
+                 \sum_t\omega_t[-E_i(t)]_+\le \rho\le e.                 \tag{A}
+$$
+To see this, let $V,V'$ be the current and next optimal-response suprema. Each is bounded and $V=\max(Q_i,W_i(V'))$. Subtracting the compliance recursion yields a sum of three nonnegative terms:
+$$
+ V-y_i=(1-p_i)(V-W_i(V'))+p_i(V-Q_i)+J(V'-x_i).
+$$
+The middle term bounds $[-E_i]_+$. Iterate this inequality, retaining the actual joint reaches. The proof applies to finite as well as infinite intervals. For any finite interval with entrance and terminal labels $Y,Z$, a recursion $y_i=Jx_i+F_i$ gives $Y_i=T_* Z_i+\sum \omega_t F_i$, by cancellation at inner cuts. A suffix is the limit of these identities with bounded endpoint labels.
+
+## 4. A small core payoff, uniformly small $h$
+
+### 4.1. A cut cannot have all four core payoffs at least $\gamma$
+
+Suppose at some input all core coordinates are at least $\gamma/2$. If $1-m<\kappa$, the comparison for 0, using $x_0\le1.01$, gives $Q_0-W_0>\delta(1-\kappa)-1.01\kappa>1/200$. Consequently $1-h\le200e$. For players 1, 3, 4 the waiting premium is then greater than $1/2$, from their displayed formulas (the absolute values of these core prizes are at most 20). Their probabilities are at most $2e$ each. For 2 we have $W_2-Q_2\ge\tau h O_2$, so $p_2O_2\le e/(\tau h)$. Hence
+$m=1-O_2+p_2O_2\le6e+e/[\tau(1-200e)]<1-\kappa$, impossible.
+
+Now $O_2\ge1-m\ge\kappa$, and $W_2-Q_2\ge(1-h)\kappa\gamma/2$. This implies $(1-h)p_2\le4\cdot10^{-7}$. Use $O_i\ge1-\sum_{j\ne i}p_j$ in the waiting equations and replace $x_i$ by $\gamma/2$. For 4 the premium is at least $\gamma/2-2(1-h)p_2$; thus it exceeds $10^{-5}$, and $p_4\le2\cdot10^{-9}$. The analogous bound for 1 is $\gamma/2-2(1-h)p_4$, giving the same bound on $p_1$. For 3, whose premium contains $19h$, the possible loss compared with $\gamma/2$ is at most
+$(1-h)[(\gamma/2)(p_1+p_2+p_4)+p_1+p_2+4p_4]<5.1\cdot10^{-7}$.
+Thus $p_3\le2\cdot10^{-9}$ as well.
+
+If a cut has every core coordinate at least $\gamma$, successively prepend dates while the half-threshold is satisfied. On every such interval, (A) and the premiums above bound the probability of any of 1, 3, 4 participating by $3\cdot10^5 e$, and the probability of an exit involving 2 without 0 by $2\cdot10^7e$. Together the probability of exiting without 0 is less than $5\cdot10^{-7}$. The actual core prizes are at least 1 if 0 participates and at least $-2$ otherwise. The entrance value of each core coordinate is therefore at least $\gamma-3(5\cdot10^{-7})>\gamma/2$, since on no exit one reaches the starting cut. Induction and periodicity extend the half-threshold to all dates. Apply the same bounds to infinite suffixes. Every core payoff is then at least $1-1.5\cdot10^{-6}$.
+
+At these larger input prices the preceding premium inequalities can use $1-1.5\cdot10^{-6}$ in place of $\gamma/2$. Hence $W_1-Q_1,W_3-Q_3,W_4-Q_4>0.99$, and $W_2-Q_2\ge\tau O_2$. Now (A) implies that the probability of any core participation on a suffix is at most $3e/0.99+e/\tau$; also $p_4\le e/0.99$ at every date. An always-wait deviation by 0 faces certain rival absorption and gets at least $1-k(e/0.99)$, because conditional on a rival exit on a date the hazard of a 3–4 tie is $p_3p_4/m\le p_4$. Compliance gives at most $1.01(3e/0.99+e/\tau)$. Their difference exceeds $\rho$. We have proved
+$$
+                        \min_{i\in N}x_i<\gamma\quad\text{at every cut}. \tag{B}
+$$
+
+### 4.2. Preliminary bounds
+
+The immediate quit scores give $y_1,y_3,y_4\ge h-e$ and $y_2\ge2h-1-e$. By (B), $h<3/4$. If $1-m<\kappa$ on any date, the first comparison in §4.1 again forces $1-h\le 200e$, impossible. Thus $1-m\ge\kappa$. The one-date upper comparisons imply
+$$
+\begin{gathered}
+ Q_0-W_0\le4e,\qquad Q_i-W_i\le300e\ (i\in N),\\
+ x_0\ge-1200e,\qquad x_1,x_3,x_4\ge-e,\qquad
+ x_2\ge-\beta,\quad \beta=\tau H/(1-H)+360000e ,
+ \qquad H=\max_t h_t.                                               \tag{C}
+\end{gathered}
+$$
+Indeed the lower bounds on $x_0,x_2$ come from their waiting-premium formulas on the preceding date, using $1-m,O_2\ge\kappa$ and $1-h>1/4$. The other lower bounds follow from nonnegative quit scores. Also on every interval, $\sum\omega |E_i|\le301e$ for $i\in N$, since the positive part is at most $300ep_i$ and (A) controls the negative part.
+
+### 4.3. A bound linking prices
+
+From any cut look to the first date with $p_4\ge1/(3k)$, excluding that date, or use the whole suffix if there is no such date. At the terminal cut $Z_4\le H+3ke$ from the quit score and $p_4(W_4-Q_4)\le e$. Let $P$ be the chance of an exit involving a core member before that cut, $U$ the chance of 0 alone exiting. Under a deviation by 0 that waits to the cut and resumes, the opponent exit chance is at least $P$, and each such exit pays at least $2/3$ in conditional expectation because $kp_3p_4/m\le1/3$. The endpoint value is at least $-1200e$, so $x_0\ge (2/3)P-1201e$. Actual payoffs yield $x_2\ge U-P-\beta$ and $x_4\le6P+2U+H+3ke$. Eliminate $U,P$ to obtain
+$$
+                 x_4\le12x_0+2x_2+H+2\beta+10^{-7},                 \tag{D}
+$$
+where $12(1201e)+3ke<10^{-7}$.
+
+### 4.4. Improve $H$ to $10^{-4}$
+
+At a date attaining $h=H\ge10^{-4}$, $y_1,y_3,y_4>\gamma$, so $y_2<\gamma$. Put $v=h/(1-h)$, $u=v/m$, $z_i=p_i/m$ when $m>0$. From $Q_2\le y_2+e$ obtain $p_3\ge v/2+(p_1+p_4)/4$. This gives $m>0$, $p_4\le4p_3$, $m\le p_2+5p_3$. From $p_3(W_3-Q_3)\le e$ and (C),
+$$
+ 19v\le p_1+p_2+4p_4+e+2e/h <p_1+p_2+4p_4+10^{-5}v .
+$$
+As $p_i\le m$ this yields $m>3v$, $u<1/3$, and
+$18.999u<z_1+z_2+4z_4$.
+The comparison $h(W_0-Q_0)\le e$ gives $(1-m)x_0\le\delta m+e/h$.
+Since $y_0=Jx_0+(1+h\delta)m-kp_3p_4\ge-1200e$, we have
+$kp_3p_4\le1.01m+e/h+1200e<1.02m$. Hence
+$z_3z_4<0.0102u$, using $v\ge10^{-4}$. With $z_4\le4z_3$ this gives $z_4^2<0.0408u$ and $z_4<0.117$.
+
+Because $m\le p_2+5p_3$, $4p_2+2p_3\ge0.4m$. The premium of 1 exceeds $(1-h)(0.4m-p_4)-e>0.07m$.
+Thus $p_1\le15e/m<10^{-5}v$, $z_1<0.0001$. Inserting $z_4<0.117$ into the inequality for $u$ gives $u<0.078$. Squaring and inserting this into the bound on $z_4$ gives $z_4<0.057$; inserting that gives $u<0.065$.
+
+In fact $p_2\ge v$. If $z_2\ge0.1$, this follows from $u<0.065$. Otherwise $\sum z_i\ge1$ gives $z_3>0.84$, so $z_4<0.013u$ by the product bound. Then $18.999u<10^{-5}u+z_2+0.052u$, even implying $z_2>18u$.
+
+Use $p_2(W_2-Q_2)\le e$ and $O_2\ge\kappa$ to get
+$$
+ x_2\le-\tau v+4e/(\kappa h),\quad
+ x_2+\beta\le4e/(\kappa h)+360000e<2.5\cdot10^{-7}.
+$$
+The second inequality uses $h=H$. Also $Q_2\ge y_2-e/p_2\ge-\beta-e/p_2$. For the fixed parameters $\beta=\tau v+360000e<1.006v$; $1/(1-h)=1+v<1.065$. Solving the last lower bound for $p_3$ gives
+$$
+ z_3\le u+(z_1+z_4)/4+(\beta+e/p_2)/((1-h)m)
+ <2.08u+(z_1+z_4)/4+10^{-6}.
+$$
+If $z_3\ge0.12$, the product bound implies $z_4<0.0056$, then $u<0.054$; the last inequality gives $z_3<0.12$, impossible. Thus $z_2>0.822$. Now $Q_4-W_4\le300e$ implies
+$$
+ (1-m)x_4\ge (1-p_4)(p_2-4p_3-2p_1-v-1200e)>0.25m .
+$$
+For the strict bound divide by $m$, use $1-p_4>0.943$, $z_2-z_3\,4-2z_1-u>0.822-0.48-0.0002-0.065$, and $1200e/m<8\cdot10^{-8}$.
+On the other hand multiplying (D) by $1-m$, using the bound on $(1-m)x_0$, and using $x_2+\beta<2.5\cdot10^{-7}$, yields
+$$
+ (1-m)x_4 <0.12m+12e/h+6\cdot10^{-7}+h<0.19m ,
+$$
+since $m>3v\ge3\cdot10^{-4}$ and $h\le v<0.065m$. Contradiction. Therefore
+$$
+                      H<10^{-4},\qquad \beta<0.000102.                \tag{E}
+$$
+
+## 5. Two coordinates cannot remain small and large in combination
+
+Set $s=0.001$, $r=0.015$. We prove $x_3\le s\Rightarrow x_4<r$ at all cuts.
+
+We first record an unweighted estimate. Partition a chronological interval with $\sum\ell\le7$ greedily into pieces of total at most $1/2$, with any date larger than $1/2$ a piece by itself. Two consecutive pieces have total greater than $1/2$, so there are at most 29 pieces. Inside each piece all joint reaches from its start are at least $1/2$ (a singleton has reach 1). Applying (A) on each piece and the upper bounds in (C) gives
+$$
+  \sum [-E_i]_+\le60e\ (0\le i\le4),\qquad
+  \sum |E_i|\le3000e\ (i\in N).                                      \tag{F}
+$$
+The same estimates hold when the interval is listed backward.
+
+Suppose an initial backward cut has $x_3\le s$, $x_4\ge r$. Prepend dates up to total activity at least 2, which is possible by periodicity and absorption. This interval has total at most 7 because one date has activity at most 5. Consider any prefix of the backward interval for which each input obeys $x_3\le2s,\ x_4\ge r/2$, including the final move. Write $P_j=\sum p_j$ without reaches, including $P_0=\sum h$. We show its output still satisfies the two bounds.
+
+The bound on $Q_3-W_3$ in (C) gives
+$p_1+p_2+4p_4\le 2s+(19h+300e)/(1-h)<0.004$.
+The formulas in §3 give
+$$
+ W_4\ge\min(x_4,r)-(1+r)p_2,\quad
+ W_1\ge\min(x_1,1)+h-3p_4.                                          \tag{G}
+$$
+These follow by using the union lower bound on each $O_i$ and the indicated clipped input, whose coefficients for the other positive terms are nonnegative. The fourth player's premium is greater than $r/2-1.015(0.004)-10^{-4}>0.003$. Thus $y_4>r/6$ and $P_4\le2\cdot10^4e$ by (F).
+
+If $x_2\le r/8$, (D) implies
+$12x_0\ge r/2-2(r/8)-H-2\beta-10^{-7}>0.00336$.
+Since $y_2\ge-\beta$, its waiting equation gives
+$$
+ p_3\le r/8+(p_1+p_4)/4+((1+\tau)h+\beta+|E_2|)/(1-h)<0.0031 .
+$$
+Then $m<0.0071$ and $W_0-Q_0>(1-0.0071)0.00028-0.01(0.0071)>0.0002$. By (F),
+$$
+                  \sum_{x_2\le r/8}h\le3\cdot10^5 e.                 \tag{H}
+$$
+For any prefix ending with $y_1\le a\le0.00011$, (G) gives $\sum h\le a+e+3P_4+3000e$. Indeed if coordinate 1 ever reaches 1, it cannot subsequently fall to $a$, since the cumulative downward excess below the clipped value 1 is bounded by $3P_4+3000e$. Otherwise remove the clipping and telescope (G), starting at $x_1\ge-e$.
+
+If $p_3\ge r/100$, then $y_3\le h+8p_4+100e/r<s$. If $p_3<r/100$ but $x_2>r/8$, using $O_2\ge1-p_1-p_3-p_4>0.995$ in the waiting formula gives $y_2>r/10$ (even dropping the positive $h$ term and the positive rival receipts). Since $y_4>r/6$, (B) implies $y_1<\gamma$ whenever $y_3>s$ in this latter case. Thus on dates with $y_3>s$, either (H) applies or $y_1<\gamma$. The cumulative $h$ on these dates is less than $3.1\cdot10^{-5}$, using the prefix-through-the-last-low-output bound for $a=\gamma$. Because $[y_3]_+\le[x_3]_++4p_4+20h+|E_3|$, telescope from the last cut at which the value is at most $s$, obtaining $y_3<s+20(3.1\cdot10^{-5})+4P_4+3000e<2s$.
+
+For the full activity estimate, split at the last $y_1\le0.00011$ output, using an empty initial part if there is none. The first part has $h$-sum below $0.000111$. Throughout the remainder, $y_1-Q_1>10^{-5}$, so $\sum p_1\le6\cdot10^6e$ there by (F). Starting with its first input where $x_2\le r/16$, the coordinate stays below $r/8$ for all subsequent inputs. To verify this, as long as the latter bound holds, (H) controls $h$, and $[y_2]_+\le[x_2]_++(p_1+p_4)/4+2h+|E_2|$ controls the increase. Its cumulative bound is strictly below $r/16$. On the intervening part before this first input (or all of the remainder if none), the premium of 2 exceeds $(1-H)\kappa r/16>3\cdot10^{-6}$, and $\sum p_2\le2\cdot10^7e$. There use
+$$
+ y_3-x_3\ge(20-2s)h-(1+2s)(p_1+p_2)-2sp_4-|E_3|.
+$$
+This follows by expanding $W_3$ and using $x_3\le2s$. The starting and ending labels satisfy $x_3\ge-e$, $y_3<2s$, so telescoping shows the intervening $h$-sum is below $0.000101$. Combining the three portions gives $P_0<0.000213$.
+
+On the whole string, expansion and $x_3\ge-e$ give
+$y_3-x_3\le e\ell-(1-H)(p_1+p_2)+4p_4+20h+|E_3|$.
+The starting third payoff is at most $s$ and the final one at least $-e$, hence $P_1+P_2<0.0053$, since the upper bound is
+$(s+e+7e+80,000e+20(0.000213)+3000e)/(1-10^{-4})<0.0053$.
+Iterating (G) with clipping at $r$ now yields
+$y_4\ge r-1.015P_2-3000e>r/2$. This establishes the induction, including the output of the last move.
+Over the full string, $\sum\ell\ge2$ implies $P_3>1.9$. The second-coordinate equation, $x_2\ge-\beta$, starting $x_2\le1+\tau$, and ending $y_2\ge-\beta$ imply
+$$
+ (1-H)P_3\le1+\tau+8\beta+(P_1+P_4)/4+2P_0+3000e<1.1 .
+$$
+Indeed the coefficient on $x_2$ reduces the negative part by at most $\beta\ell$. This is impossible. The proved implication is
+$$
+                         x_3\le s\ \Longrightarrow\ x_4<r.           \tag{I}
+$$
+
+## 6. Bounding participation of player 3
+
+For players 1, 3 and 4 use $y_i=Jx_i+L_i+(1-h)O_i p_i x_i+E_i$, where $L_i$ is the part of $W_i$ without $x_i$. Player 2 has the same identity with its formula in §3. The negative contribution of the extra continuation term on each suffix is at most $e R_i$ for 1,3,4 and $\beta R_2$ for 2. For 2 we also have, by the positive waiting-premium bound and (A),
+$$
+                  \sum\omega p_2[x_2]_+\le e/((1-H)\kappa)<10^{-11}.  \tag{J}
+$$
+All intervals here have arbitrary length.
+
+Take the weighted sum of rows $1,3,4$ with weights $1,3/4,4/3$. The corresponding coefficients of the singleton matrix are $23/12,23/12,22/3,2$. The coefficient of $h$ in the waiting formula is $2+15+8/3>23/12$. Therefore the flow term of this sum is at least $(23/12)(1-J)$. Negative extra continuation and error terms cost at most $2(1+3/4+4/3)e$ over an infinite suffix. It follows that
+$$
+                    x_1+\tfrac34x_3+\tfrac43x_4>1.91.               \tag{K}
+$$
+
+Mark any date with $y_3\le s$. At a mark, $y_4<r$ by (I) and $y_1>1.88$ by (K). Since $Q_1=h$, $p_1\le2e$ from $p_1(W_1-Q_1)\le e$. From $Q_3\le y_3+e$, $p_4<s$. If $p_2\ge s$, (J) applied at this single date gives $[x_2]_+\le10^{-11}/s$. The equation for 2, $y_2\ge-\beta$, and the upper bound on $h$ then give
+$p_3\le10^{-11}/s+(p_1+p_4)/4+((1+\tau)H+\beta+301e)/(1-H)<0.3r$.
+If $p_2<s$, row 4 gives $4(1-H)p_3\le r+s+302e$, also implying $p_3<0.3r$.
+
+Let $B$ on an interval denote the contribution from unmarked dates to $R_3$. For such dates with $p_4<s/10$, $Q_3\le H+0.8s$ gives $y_3-Q_3>0.1s$, so their contribution is at most $10e/s$. On all dates, the expected losses from the tie of 3 and 4 obey $k\sum\omega p_3 p_4\le1.01+1200e$, because 0's total expected payoff on the suffix is at least $-1200e$ and the prizes before this loss are at most 1.01. The remaining unmarked dates thus contribute at most $10(1.01+1200e)/(ks)$. These two estimates give
+$$
+                              B<0.0102.                              \tag{L}
+$$
+
+Consider a chronological interval from one mark through another, on which all $y_1\ge0.01$. Its $R_3$ is at most $r+1.6B$, as follows. Remove the last date (whose conditional $p_3$ is below $0.3r$); the entrance and terminal payoff vectors $Y,Z$ now both have third coordinates at most $s$ and fourth coordinates below $r$. Keep the reaches from the original start throughout. $R_1\le200e$ on the shortened interval, by (A) since $y_1-Q_1>0.005$.
+
+On its final part on which every input satisfies $x_2>s$, (J) gives $R_2\le10^{-11}/s$. Starting at the first mark of this part, if any, the telescoped fourth equation gives
+$4(1-H)\sum\omega p_3\le r+10^{-11}/s+303e$ up to its end. The entrance label is weighted by its reach (at most 1), and the terminal label is at least $-e$. Before that first mark all dates are unmarked. Hence this final part contributes at most $0.26r+B$ to $R_3$. If it is the entire shortened interval we are done. Otherwise its starting second payoff is at most $s$, because the immediately preceding input was at most $s$. The telescoped second equation bounds $T_* Z_2\le s+0.26r+B+\beta+301e\le0.34r+B$. This also holds if that part is empty, as then $Z_2\le s$.
+
+Now the following three bounds apply on the whole shortened interval:
+$$
+\begin{aligned}
+ 0.999R_3&\le0.35r+B+0.25R_4+1.01R_0,\\
+ 3.99R_4+20R_0&\le0.07r+R_2,\\
+ 0.999R_2&\le1.01r+1.01R_4+4R_3+2R_0 .
+\end{aligned}                                                        \tag{M}
+$$
+For the first, telescope the second row, bound the terminal price by $0.34r+B$, the entrance from below by $-\beta$, the positive extra continuation by $10^{-11}$ from (J), $R_1\le200e$, and the positive error sum by $300e$. Use
+$\beta+50e+10^{-11}+300e<0.01r$.
+For the second, telescope the third row, whose positive terms are $4(1-h)p_4+20h$, and whose negative rival terms total at most $R_1+R_2$. Use $Y_3\le s$, the terminal and extra terms bounded below by $-e$ each, and (A). The slack $0.07r-s=0.00005$ covers $203e$.
+For the third use
+$y_4=Jx_4+(1-p_4)L_4+(1-p_4)E_4+p_4y_4$.
+The latter participation term sums to at most $H R_4+e$ by (A) since $Q_4=h$; the negative term from player 2 is at most $-(1-H)R_2+R_4$ after multiplication by $1-p_4$. The positive terms are bounded by $2R_1+4R_3+2R_0$. With $T_*Z_4\le r$, $Y_4\ge-e$ and the upper bound on error sums, this gives
+$(1-H)R_2\le r+(1+H)R_4+4R_3+2R_0+703e$.
+Round using $703e<0.01r$.
+
+Combine the last two inequalities of (M) to get
+$2.97R_4+17.9R_0\le1.08r+4R_3$.
+Multiplying by $0.085$ dominates the $R_4,R_0$ terms of the first inequality, so
+$0.659R_3\le0.4418r+B$.
+It follows that the shortened interval has $R_3\le0.7r+1.6B$. Restore the last date to give $R_3\le r+1.6B$. A single mark satisfies this bound directly.
+
+On any finite chronological interval group consecutive marks into groups separated by dates with $y_1<0.01$. A mark has first payoff above 1.88, every terminal payoff of 1 is at most 6, and a separating low date has first payoff below 0.01. Therefore the reach $w$ of the low date from the first mark of the previous group satisfies $1.88<6(1-w)+0.01w$, giving $w<0.69$. The reaches of successive group starts sum to at most $1/(1-0.69)<3.25$. Apply the preceding marked-interval bound from each group start, multiply by its reach, and count unmarked dates outside groups at coefficient 1. By (L), the total participation of 3 is bounded by $3.25r+1.6(0.0102)<0.07$. Passing to a full suffix proves
+$$
+                               R_3<0.07                              \tag{N}
+$$
+(the numerical bound has strict slack).
+
+## 7. Contradiction
+
+For every nonempty quitting coalition $S$ let $a_j=\mathbf1_{j\in S}$. Its actual prizes obey
+$$
+             60r_2(S)-2r_3(S)-5r_4(S)+87a_3 \ge 7 .                 \tag{O}
+$$
+For coalitions with 0 this follows from $r_2\ge1,\ r_3\le20,\ r_4\le2$. If 0 and 3 are absent, the expression is
+$7(a_1+a_2+a_4)+a_4(10a_1-5a_2)\ge7$ for every nonempty choice of $a_1,a_2,a_4$. If 3 is present without 0 and 4, it is $7+5a_1+5a_2$. With 3 and 4 but no 0 it is $26+15a_1$. This checks the entire table. The fixed value $\lambda=1$ allows us to omit the extra $\{0,2\}$ correction in the source.
+
+Under compliance the first-exit distribution has mass 1. Average (O) using $x_3,x_4\ge-e$ and (N):
+$x_2\ge(7-87(0.07)-7e)/60>0.015$ at every cut. Now (J) gives $R_2<0.001$ on every suffix.
+
+An exit by 4 alone pays player 1 minus one and all other possible prizes to 1 are at most 6. Thus the probability of 4 alone is at most $(6+e)/7$. Telescope the fourth waiting equation, dropping the nonnegative terms and bounding the negative extra continuation and error terms by $2e$. It gives
+$$
+ x_4\ge2\Pr(\text{some of }0,1,3\text{ participates})-R_2-2e
+ \ge 2(1-(6+e)/7-R_2)-R_2-2e>0.28 .
+$$
+In the first inequality use the union bound in the form $h+(1-h)(p_1+p_3)$ for the event at a date. The complement consists of 4 alone or an exit involving 2. The waiting premium is now bounded below by $y_4-Q_4>0.28-H$, so (A) gives $R_4<0.001$. An exit by 1 alone similarly has probability at most $(20+e)/21$, because it pays player 3 minus one and no prize of 3 exceeds 20. Telescope row 1 to obtain
+$$
+ x_1\ge2\Pr(\text{some of }0,3\text{ participates})-R_4-2e
+ \ge 2(1-(20+e)/21-R_2-R_4)-R_4-2e>0.09 .
+$$
+Since $y_1-Q_1>0.09-H$, (A) gives $R_1<0.001$.
+
+Consequently 0 quits alone with probability greater than $1-0.07-3(0.001)=0.927$ on every suffix. Every core player gets at least 1 on this event and at least $-2$ otherwise. Each core payoff exceeds $0.927-2(0.073)>1/2$, contrary to (B). This proves the desired bound for arbitrary behavioral calendars.
+
+## 8. Transfer to all eight FC questions
+
+Fix the FC #7960 declaration file and game API at bocowgill/formal-conjectures commit d860b206163d47532efabe7ad8caa4ec4ba69a9d. Use a finite game with five players and a live public state and one absorbing state for each nonempty quitter set. Players have two actions, Wait and Quit. From the live state, unanimous Wait stays there and any nonempty set of quitters goes to its permanent state, deterministically. The live reward equals $c$ for every action tuple; each permanent state pays its table vector for every tuple and remains there.
+
+At every feasible live history, including those never reached under the profile, the continuation law for first exit is exactly that of an independent calendar from the history's date. Every arbitrary unilateral behavioral response along a live history is captured by a sequence of quit probabilities. After absorption no action affects payoff. Every feasible infinite trajectory has realized Cesàro average converging to either $c$ or its permanent vector, and all such averages are uniformly bounded. For each fixed history, player and profile (including unilateral deviations), dominated convergence makes the limiting expected average equal to the expected terminal payoff. Thus both expected-liminf evaluations and the limiting-mean evaluation equal that payoff. Uniform subgame regret implies terminal subgame regret by passing to the limit for each fixed deviation, with the history-specific threshold permitted.
+
+For any tolerance below $10^{-14}$, the proved bound excludes a profile that satisfies even the continuation regret requirement alone. Therefore a state-indexed payoff target and uniform root witness cannot exist at that tolerance. The same counterexample excludes both long-run lower-limit refinements and the convergent-mean refinement; the finite-memory variants impose an additional witness condition and are also false. This transfer requires no common threshold across histories.
+
+## Formal verification scope
+
+The fixed five-player instance is formalized at tolerance $10^{-14}/2$. The concrete game is in [CardozoTable.lean](CardozoTable.lean); `Cardozo.no_path_profile` in [Solution.lean](Solution.lean) gives the contradiction for the actual FC behavioral strategy type. The eight declarations in that file close the four evaluation questions for both strategy classes. Cardozo is the author of the original counterexample. The formalized fixed tolerance suffices for all eight implications. The other parameter values and player counts in Proposition 3 and the sharper numerical bound remain outside the scope of the Lean development.

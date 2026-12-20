@@ -1,0 +1,590 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+Relevant definitions reproduced from the exact FC source commit
+ d860b206163d47532efabe7ad8caa4ec4ba69a9d.
+-/
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+/-! # Eight counterexamples to subgame-perfect equilibrium payoff existence in finite stochastic games
+
+The following standalone statement uses the original stochastic-game model
+from Formal Conjectures #7960 and PR #7968. It includes all feasible public
+histories, independent behavioral randomization, and arbitrary unilateral
+behavioral deviations. The four evaluations are considered separately, with
+unrestricted and clocked finite-memory witnessing profiles.
+The eight conclusions are the negations of the eight original existence
+statements. The source proof is Marcos Cardozo, arXiv:2612.27767v1,
+Appendix C, Proposition 3, fixed five-player instance.
+-/
+
+@[expose] public section
+
+open MeasureTheory ProbabilityTheory
+open scoped ENNReal
+
+namespace StochasticGame
+
+/-- A finite-state stochastic game. Each player has nonempty finite actions at each state. -/
+structure Game (I S : Type) where
+  Action : I → S → Type
+  actionFintype : ∀ i s, Fintype (Action i s)
+  actionNonempty : ∀ i s, Nonempty (Action i s)
+  transition : ∀ s, (∀ i, Action i s) → PMF S
+  reward : ∀ (_i : I) (s : S), (∀ j, Action j s) → ℝ
+
+attribute [instance] Game.actionFintype Game.actionNonempty
+
+variable {I S : Type}
+
+namespace Game
+
+variable (G : Game I S)
+
+/-- A simultaneous action profile at a state. -/
+abbrev JointAction (s : S) := ∀ i, G.Action i s
+
+/-- A public state and the action profile chosen there. -/
+abbrev Stage := Σ s : S, G.JointAction s
+
+/-- A finite public pre-action record, before imposing transition feasibility. -/
+structure RawHistory where
+  past : List G.Stage
+  current : S
+
+
+instance [Fintype I] [Fintype S] : Countable G.RawHistory := by
+  let f : G.RawHistory → List G.Stage × S := fun h ↦ (h.past, h.current)
+  exact Function.Injective.countable (f := f) (by
+    intro a b h
+    cases a
+    cases b
+    simpa [f] using h)
+
+namespace RawHistory
+
+/-- The first public state, including histories of length zero. -/
+def initialState (h : G.RawHistory) : S :=
+  match h.past with
+  | [] => h.current
+  | x :: _ => x.1
+
+/-- Transition feasibility of a public record; chosen actions are legal by their types. -/
+def feasiblePast : List G.Stage → S → Prop
+  | [], _ => True
+  | x :: xs, s => G.transition x.1 x.2 (initialState G ⟨xs, s⟩) ≠ 0 ∧
+      feasiblePast xs s
+
+/-- Every recorded transition has positive probability in the game. -/
+def Feasible (h : G.RawHistory) : Prop := feasiblePast G h.past h.current
+
+@[simp]
+lemma feasible_nil (s : S) : Feasible G ⟨[], s⟩ := trivial
+
+lemma initialState_append_singleton (xs : List G.Stage) (s s' : S)
+    (a : G.JointAction s) :
+    initialState G ⟨xs ++ [⟨s, a⟩], s'⟩ = initialState G ⟨xs, s⟩ := by
+  cases xs <;> rfl
+
+lemma feasiblePast_append_singleton {xs : List G.Stage} {s s' : S}
+    (h : feasiblePast G xs s) (a : G.JointAction s) (hp : G.transition s a s' ≠ 0) :
+    feasiblePast G (xs ++ [⟨s, a⟩]) s' := by
+  induction xs with
+  | nil => exact ⟨hp, trivial⟩
+  | cons x xs ih =>
+    change G.transition x.1 x.2 (initialState G ⟨xs ++ [⟨s, a⟩], s'⟩) ≠ 0 ∧ _
+    rw [initialState_append_singleton]
+    exact ⟨h.1, ih h.2⟩
+
+end RawHistory
+
+/-- A feasible public pre-action history. No strategy-probability restriction is imposed. -/
+abbrev History := {h : G.RawHistory // h.Feasible G}
+
+namespace History
+
+variable {G}
+
+instance : MeasurableSpace G.History := ⊤
+instance : MeasurableSingletonClass G.History := ⟨fun _ ↦ trivial⟩
+
+/-- The publicly observed current state. -/
+def current (h : G.History) : S := h.1.current
+
+/-- The completed public state-action stages. -/
+def past (h : G.History) : List G.Stage := h.1.past
+
+/-- The number of completed stages. The current stage has clock value `length + 1`. -/
+def length (h : G.History) : ℕ := h.past.length
+
+/-- The initial publicly observed state. -/
+def initialState (h : G.History) : S := h.1.initialState G
+
+/-- The history before the first stage, starting at `s`. -/
+def initial (s : S) : G.History := ⟨⟨[], s⟩, trivial⟩
+
+instance [Nonempty S] : Nonempty G.History := ⟨initial (Classical.choice ‹Nonempty S›)⟩
+
+/-- Append the realized actions and a possible next state. -/
+def extend (h : G.History) (a : G.JointAction h.current) (s' : S)
+    (hp : G.transition h.current a s' ≠ 0) : G.History :=
+  ⟨{past := h.past ++ [Sigma.mk h.current a], current := s'}, by
+    exact RawHistory.feasiblePast_append_singleton G h.2 a hp⟩
+
+@[simp] lemma current_initial (s : S) : (initial (G := G) s).current = s := rfl
+end History
+
+/-- A behavioral strategy uses only the public pre-action history. -/
+abbrev Strategy (i : I) := (h : G.History) → PMF (G.Action i h.current)
+
+/-- Independent behavioral strategies, one for each player. -/
+abbrev Profile := ∀ i, G.Strategy i
+
+instance strategyNonempty (i : I) : Nonempty (G.Strategy i) :=
+  ⟨fun h ↦ PMF.pure (Classical.choice (G.actionNonempty i h.current))⟩
+
+instance profileNonempty : Nonempty G.Profile := Pi.instNonempty
+
+/-- A public history together with the actions taken at that history. -/
+abbrev Turn := Σ h : G.History, G.JointAction h.current
+
+@[instance] theorem instCountableTurnOfFintype [Fintype I] [Fintype S] : Countable G.Turn := by
+  change Countable (Σ h : G.History, G.JointAction h.current)
+  infer_instance
+instance : MeasurableSpace G.Turn := ⊤
+instance : MeasurableSingletonClass G.Turn := ⟨fun _ ↦ trivial⟩
+
+/-- The current state-action stage of a turn; its earlier history does not enter the reward. -/
+def Turn.stage (x : G.Turn) : G.Stage := ⟨x.1.current, x.2⟩
+
+/-- Change exactly one player's strategy. Deviations may use arbitrary public histories. -/
+noncomputable def revise (σ : G.Profile) (i : I) (τ : G.Strategy i) : G.Profile :=
+  by classical exact Function.update σ i τ
+section Actions
+
+variable [Fintype I]
+
+/-- The product PMF for independent actions at a public history. -/
+noncomputable def jointPMF (σ : G.Profile) (h : G.History) : PMF (G.JointAction h.current) :=
+  by
+    classical
+    exact PMF.ofFintype (fun a ↦ ∏ i, σ i h (a i)) (by
+      rw [← Fintype.prod_sum]
+      have hi (i : I) : ∑ a, σ i h a = 1 := by simpa using (σ i h).tsum_coe
+      simp only [hi, Finset.prod_const_one])
+
+@[simp] lemma jointPMF_apply (σ : G.Profile) (h : G.History) (a) :
+    G.jointPMF σ h a = ∏ i, σ i h (a i) := rfl
+
+/-- Sample actions at the supplied history. -/
+noncomputable def initialTurn (h : G.History) (σ : G.Profile) : PMF G.Turn :=
+  (G.jointPMF σ h).map (fun a ↦ ⟨h, a⟩)
+
+/-- Sample a feasible next state, retain the full recorded history, then choose new actions. -/
+noncomputable def nextTurn (σ : G.Profile) (x : G.Turn) : PMF G.Turn :=
+  (G.transition x.1.current x.2).bindOnSupport fun s' hs' ↦
+    G.initialTurn (x.1.extend x.2 s' ((PMF.mem_support_iff _ _).mp hs')) σ
+
+end Actions
+
+variable [Fintype I] [Fintype S]
+
+/-- The one-step law from a complete public record. -/
+noncomputable def nextKernel (σ : G.Profile) : Kernel G.Turn G.Turn where
+  toFun x := (G.nextTurn σ x).toMeasure
+  measurable' := measurable_of_countable _
+
+instance nextKernel_markov (σ : G.Profile) : IsMarkovKernel (G.nextKernel σ) where
+  isProbabilityMeasure x := by change IsProbabilityMeasure (PMF.toMeasure _); infer_instance
+
+/-- The next-turn kernel depends on the latest complete public record. -/
+noncomputable def turnKernel (σ : G.Profile) (n : ℕ) :
+    Kernel (Finset.Iic n → G.Turn) G.Turn where
+  toFun x := (G.nextTurn σ (x ⟨n, Finset.mem_Iic.mpr le_rfl⟩)).toMeasure
+  measurable' := measurable_of_countable _
+
+instance turnKernel_markov (σ : G.Profile) (n : ℕ) : IsMarkovKernel (G.turnKernel σ n) where
+  isProbabilityMeasure x := by change IsProbabilityMeasure (PMF.toMeasure _); infer_instance
+
+/-- The actual infinite play law, including null histories through a fresh start at `h`. -/
+noncomputable def lawFrom (h : G.History) (σ : G.Profile) : Measure (ℕ → G.Turn) :=
+  Kernel.trajMeasure (G.initialTurn h σ).toMeasure (G.turnKernel σ)
+
+instance lawFrom_probability (h : G.History) (σ : G.Profile) :
+    IsProbabilityMeasure (G.lawFrom h σ) := by unfold lawFrom; infer_instance
+/-- The play law from a public initial state. Stage zero in Lean is stage one in the source. -/
+noncomputable def law (s : S) (σ : G.Profile) : Measure (ℕ → G.Turn) :=
+  G.lawFrom (History.initial s) σ
+
+instance law_probability (s : S) (σ : G.Profile) : IsProbabilityMeasure (G.law s σ) :=
+  G.lawFrom_probability _ _
+
+omit [Fintype I] [Fintype S] in
+/-- The stage reward as a function of the current turn. -/
+def stageReward (i : I) (x : G.Turn) : ℝ := G.reward i x.1.current x.2
+
+lemma measurable_stageReward (i : I) : Measurable (G.stageReward i) :=
+  measurable_of_countable _
+
+/-- A common bound on every player's reward in every state and action profile. -/
+noncomputable def rewardBound : ℝ := by
+  classical
+  exact ∑ i : I, ∑ x : G.Stage, ‖G.reward i x.1 x.2‖
+
+lemma rewardBound_nonneg : 0 ≤ G.rewardBound := by
+  classical
+  exact Finset.sum_nonneg (fun _ _ ↦ Finset.sum_nonneg (fun _ _ ↦ norm_nonneg _))
+
+lemma norm_stageReward_le (i : I) (x : G.Turn) : ‖G.stageReward i x‖ ≤ G.rewardBound := by
+  classical
+  change ‖G.reward i x.stage.1 x.stage.2‖ ≤ ∑ i : I, ∑ x : G.Stage, ‖G.reward i x.1 x.2‖
+  apply le_trans (Finset.single_le_sum (fun j _ ↦ norm_nonneg (G.reward i j.1 j.2))
+    (Finset.mem_univ x.stage))
+  exact Finset.single_le_sum (f := fun j : I ↦ ∑ z : G.Stage, ‖G.reward j z.1 z.2‖)
+    (fun _ _ ↦ Finset.sum_nonneg (fun _ _ ↦ norm_nonneg _)) (Finset.mem_univ i)
+
+end Game
+end StochasticGame
+
+open MeasureTheory Filter Finset
+open scoped Topology
+
+namespace BoundedPayoffs
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- A measurable real reward at each time, with a common deterministic bound. -/
+structure Process (Ω : Type*) [MeasurableSpace Ω] where
+  reward : ℕ → Ω → ℝ
+  measurable_reward : ∀ t, Measurable (reward t)
+  bound : ℝ
+  bound_nonneg : 0 ≤ bound
+  norm_reward_le : ∀ t ω, ‖reward t ω‖ ≤ bound
+
+namespace Process
+
+variable (X : Process Ω)
+
+/-- The average of the first `N` rewards. Time zero is the first stage. -/
+noncomputable def average (N : ℕ) (ω : Ω) : ℝ :=
+  (N : ℝ)⁻¹ * ∑ t ∈ range N, X.reward t ω
+
+/-- Expected finite-horizon average. -/
+noncomputable def expectedAverage (μ : Measure Ω) (N : ℕ) : ℝ :=
+  ∫ ω, X.average N ω ∂μ
+
+/-- The lower limit of averages along one realized path. -/
+noncomputable def pathLiminf (ω : Ω) : ℝ :=
+  liminf (fun N ↦ X.average N ω) atTop
+
+/-- Expectation of the pathwise lower limit; this differs from `liminfExpected`. -/
+noncomputable def expectedPathLiminf (μ : Measure Ω) : ℝ := ∫ ω, X.pathLiminf ω ∂μ
+
+/-- Lower limit of expected finite averages. -/
+noncomputable def liminfExpected (μ : Measure Ω) : ℝ := liminf (X.expectedAverage μ) atTop
+
+/-- Upper limit of expected finite averages, including deviations whose averages do not converge. -/
+noncomputable def limsupExpected (μ : Measure Ω) : ℝ := limsup (X.expectedAverage μ) atTop
+
+/-- Convergence to an actual expected-average payoff, with no default for nonexistent limits. -/
+def HasExpectedLimit (μ : Measure Ω) (v : ℝ) : Prop :=
+  Tendsto (X.expectedAverage μ) atTop (𝓝 v)
+
+end Process
+end BoundedPayoffs
+
+namespace StochasticGame
+
+/-- The two distinct lower-limit evaluations; no interchange of expectation and liminf. -/
+inductive LongRunEvaluation
+  | pathLiminf
+  | expectedLiminf
+
+namespace Game
+
+variable {I S : Type} [Fintype I] [Fintype S]
+variable (G : Game I S)
+
+/-- The reward process along an actual public-turn trajectory. -/
+noncomputable def rewardProcess (i : I) : BoundedPayoffs.Process (ℕ → G.Turn) where
+  reward t ω := G.stageReward i (ω t)
+  measurable_reward t := (G.measurable_stageReward i).comp (measurable_pi_apply t)
+  bound := G.rewardBound
+  bound_nonneg := G.rewardBound_nonneg
+  norm_reward_le t ω := G.norm_stageReward_le i (ω t)
+
+/-- Expected average of the next `N` stages from a complete history. -/
+noncomputable def expectedAverageFrom (h : G.History) (σ : G.Profile) (i : I) (N : ℕ) : ℝ :=
+  (G.rewardProcess i).expectedAverage (G.lawFrom h σ) N
+
+/-- Expected average from an initial public state; all research questions use `N ≥ 1`. -/
+noncomputable def expectedAverage (s : S) (σ : G.Profile) (i : I) (N : ℕ) : ℝ :=
+  G.expectedAverageFrom (History.initial s) σ i N
+
+/-- Expectation of the pathwise lower limit of continuation averages. -/
+noncomputable def expectedPathLiminfFrom (h : G.History) (σ : G.Profile) (i : I) : ℝ :=
+  (G.rewardProcess i).expectedPathLiminf (G.lawFrom h σ)
+
+/-- Lower limit of expected continuation averages. -/
+noncomputable def liminfExpectedFrom (h : G.History) (σ : G.Profile) (i : I) : ℝ :=
+  (G.rewardProcess i).liminfExpected (G.lawFrom h σ)
+
+/-- Upper limit of expected continuation averages, also used for nonconvergent deviations. -/
+noncomputable def limsupExpectedFrom (h : G.History) (σ : G.Profile) (i : I) : ℝ :=
+  (G.rewardProcess i).limsupExpected (G.lawFrom h σ)
+
+/-- One of the two explicitly selected lower-limit continuation evaluations. -/
+noncomputable def longRunPayoffFrom (evaluation : LongRunEvaluation) (h : G.History)
+    (σ : G.Profile) (i : I) : ℝ :=
+  match evaluation with
+  | .pathLiminf => G.expectedPathLiminfFrom h σ i
+  | .expectedLiminf => G.liminfExpectedFrom h σ i
+
+/-- A selected lower-limit payoff from an initial state. -/
+noncomputable def longRunPayoff (evaluation : LongRunEvaluation) (s : S)
+    (σ : G.Profile) (i : I) : ℝ :=
+  G.longRunPayoffFrom evaluation (History.initial s) σ i
+
+/-- Upper limiting expected average from an initial state. -/
+noncomputable def limsupExpected (s : S) (σ : G.Profile) (i : I) : ℝ :=
+  G.limsupExpectedFrom (History.initial s) σ i
+
+end Game
+end StochasticGame
+
+open Filter
+open scoped Topology
+
+namespace StochasticGame.Game
+
+variable {I S : Type} [Fintype I] [Fintype S]
+variable (G : StochasticGame.Game I S)
+
+/-- One profile approximates `v` and is Nash for every sufficiently large positive horizon.
+The threshold is common to all initial states and all unilateral deviations. -/
+def UniformWitness (σ : G.Profile) (v : I → S → ℝ) (ε : ℝ) : Prop :=
+  ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∀ (s : S) (i : I) (N : ℕ), N₀ ≤ N →
+    |G.expectedAverage s σ i N - v i s| ≤ ε ∧
+      ∀ τ : G.Strategy i,
+        G.expectedAverage s (G.revise σ i τ) i N ≤ G.expectedAverage s σ i N + ε
+
+/-- Uniform approximate equilibrium payoffs with a specified class of witnessing profiles. -/
+def HasUniformPayoffs (admissible : ℝ → G.Profile → Prop) : Prop :=
+  ∃ v : I → S → ℝ, ∀ ε : ℝ, 0 < ε →
+    ∃ σ : G.Profile, admissible ε σ ∧ G.UniformWitness σ v ε
+
+/-- Nash incentives and payoff approximation for a specified, actual long-run evaluation. -/
+def LongRunWitness (evaluation : LongRunEvaluation) (σ : G.Profile)
+    (v : I → S → ℝ) (ε : ℝ) : Prop :=
+  ∀ (s : S) (i : I),
+    |G.longRunPayoff evaluation s σ i - v i s| ≤ ε ∧
+      ∀ τ : G.Strategy i,
+        G.longRunPayoff evaluation s (G.revise σ i τ) i ≤
+          G.longRunPayoff evaluation s σ i + ε
+
+/-- Approximate equilibrium payoffs for either lower-limit evaluation, kept separate. -/
+def HasLongRunPayoffs (evaluation : LongRunEvaluation)
+    (admissible : ℝ → G.Profile → Prop) : Prop :=
+  ∃ v : I → S → ℝ, ∀ ε : ℝ, 0 < ε →
+    ∃ σ : G.Profile, admissible ε σ ∧ G.LongRunWitness evaluation σ v ε
+
+/-- Own expected averages converge; deviations need not converge and are evaluated by limsup. -/
+def MeanWitness (σ : G.Profile) (v : I → S → ℝ) (ε : ℝ) : Prop :=
+  ∀ (s : S) (i : I), ∃ L : ℝ,
+    Tendsto (fun N ↦ G.expectedAverage s σ i N) atTop (𝓝 L) ∧
+      |L - v i s| ≤ ε ∧ ∀ τ : G.Strategy i,
+        G.limsupExpected s (G.revise σ i τ) i ≤ L + ε
+
+/-- Limiting expected-average payoffs with unrestricted upper-limit deviations. -/
+def HasMeanPayoffs (admissible : ℝ → G.Profile → Prop) : Prop :=
+  ∃ v : I → S → ℝ, ∀ ε : ℝ, 0 < ε →
+    ∃ σ : G.Profile, admissible ε σ ∧ G.MeanWitness σ v ε
+
+
+end StochasticGame.Game
+
+namespace PMF
+
+open scoped ENNReal
+
+noncomputable section
+
+variable {M A M' : Type*}
+
+/-- The probability of observing `a` when a hidden state has distribution `prior`. -/
+def observationMass (prior : PMF M) (act : M → PMF A) (a : A) : ℝ≥0∞ :=
+  prior.bind act a
+
+/-- Bayes updating, with a designated hidden state used at zero-probability observations. -/
+def observe (prior : PMF M) (act : M → PMF A) (a : A) (fallback : M) : PMF M := by
+  classical
+  exact if h : observationMass prior act a = 0 then pure fallback
+    else normalize (fun m ↦ prior m * act m a) h ((prior.bind act).apply_ne_top a)
+
+/-- Observe and update the hidden state, using a designated final state at null observations. -/
+def observeUpdate (prior : PMF M) (act : M → PMF A) (a : A) (fallback : M')
+    (update : M → PMF M') : PMF M' := by
+  classical
+  exact if h : observationMass prior act a = 0 then pure fallback
+    else (normalize (fun m ↦ prior m * act m a) h
+      ((prior.bind act).apply_ne_top a)).bind update
+
+
+end
+end PMF
+
+
+open MeasureTheory ProbabilityTheory
+open scoped ENNReal
+
+namespace StochasticGame.Game
+
+variable {I S : Type} (G : StochasticGame.Game I S)
+
+/-- A player's finite private-state controller. The clock starts at one. -/
+structure MemoryController (i : I) where
+  Memory : Type
+  memoryFintype : Fintype Memory
+  fallback : Memory
+  initial : S → PMF Memory
+  action : ℕ → (s : S) → Memory → PMF (G.Action i s)
+  update : ℕ → (s : S) → Memory → G.JointAction s → S → PMF Memory
+
+attribute [instance] MemoryController.memoryFintype
+
+namespace MemoryController
+
+variable {G} {i : I} (C : G.MemoryController i)
+
+instance : Nonempty C.Memory := ⟨C.fallback⟩
+
+-- Keep the recursive matcher independent of earlier match expressions in the module.
+set_option bootstrap.genMatcherCode false in
+/-- Filter a recorded sequence, using no controller state beyond its private memory. -/
+noncomputable def filterPast (t : ℕ) (prior : PMF C.Memory) : List G.Stage → S → PMF C.Memory
+  | [], _ => prior
+  | x :: xs, s =>
+    filterPast (t + 1)
+      (PMF.observeUpdate prior (C.action t x.1) (x.2 i) C.fallback
+        (fun m ↦ C.update t x.1 m x.2 (RawHistory.initialState G ⟨xs, s⟩))) xs s
+/-- The private-memory distribution before acting at a complete feasible public history. -/
+noncomputable def belief (h : G.History) : PMF C.Memory :=
+  C.filterPast 1 (C.initial h.initialState) h.past h.current
+
+@[simp] theorem belief_initial (s : S) : C.belief (History.initial s) = C.initial s := rfl
+/-- The behavioral action law obtained by filtering the controller's private memory. -/
+noncomputable def behavior : G.Strategy i :=
+  fun h ↦ (C.belief h).bind (C.action (h.length + 1) h.current)
+
+end MemoryController
+
+/-- Every player has a clocked finite-private-memory controller inducing this behavioral profile. -/
+def FiniteMemoryRealizable (σ : G.Profile) : Prop :=
+  ∀ i, ∃ C : G.MemoryController i, C.behavior = σ i
+
+
+end StochasticGame.Game
+
+open Filter
+open scoped Topology
+
+namespace StochasticGame.Game
+
+variable {I S : Type} [Fintype I] [Fintype S]
+variable (G : StochasticGame.Game I S)
+
+/-- Approximate Nash incentives for all long enough horizons after each feasible history.
+The positive horizon threshold is chosen separately for each history. -/
+def SubgameUniform (σ : G.Profile) (ε : ℝ) : Prop :=
+  ∀ h : G.History, ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∀ N : ℕ, N₀ ≤ N →
+    ∀ (i : I) (τ : G.Strategy i),
+      G.expectedAverageFrom h (G.revise σ i τ) i N ≤ G.expectedAverageFrom h σ i N + ε
+
+/-- Approximate Nash incentives after every feasible history for one lower-limit evaluation. -/
+def SubgameLongRun (evaluation : LongRunEvaluation) (σ : G.Profile) (ε : ℝ) : Prop :=
+  ∀ (h : G.History) (i : I) (τ : G.Strategy i),
+    G.longRunPayoffFrom evaluation h (G.revise σ i τ) i ≤
+      G.longRunPayoffFrom evaluation h σ i + ε
+
+/-- Own continuation averages converge, and all deviation upper limits satisfy Nash incentives. -/
+def SubgameMean (σ : G.Profile) (ε : ℝ) : Prop :=
+  ∀ (h : G.History) (i : I), ∃ L : ℝ,
+    Tendsto (fun N ↦ G.expectedAverageFrom h σ i N) atTop (𝓝 L) ∧
+      ∀ τ : G.Strategy i, G.limsupExpectedFrom h (G.revise σ i τ) i ≤ L + ε
+
+
+end StochasticGame.Game
+
+namespace Cardozo
+
+open StochasticGame
+
+/-- Negative answer to `StochasticSubgamePerfect.uniform_equilibrium`. -/
+theorem uniform_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasUniformPayoffs (fun ε σ ↦ G.SubgameUniform σ ε)) := by
+  sorry
+
+/-- Negative answer to `StochasticSubgamePerfect.finite_memory_uniform_equilibrium`. -/
+theorem finite_memory_uniform_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasUniformPayoffs
+        (fun ε σ ↦ G.FiniteMemoryRealizable σ ∧ G.SubgameUniform σ ε)) := by
+  sorry
+
+/-- Negative answer to `StochasticSubgamePerfect.path_liminf_equilibrium`. -/
+theorem path_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasLongRunPayoffs .pathLiminf
+        (fun ε σ ↦ G.SubgameLongRun .pathLiminf σ ε)) := by
+  sorry
+
+/-- Negative answer to `StochasticSubgamePerfect.finite_memory_path_liminf_equilibrium`. -/
+theorem finite_memory_path_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasLongRunPayoffs .pathLiminf
+        (fun ε σ ↦ G.FiniteMemoryRealizable σ ∧ G.SubgameLongRun .pathLiminf σ ε)) := by
+  sorry
+
+/-- Negative answer to `StochasticSubgamePerfect.expected_liminf_equilibrium`. -/
+theorem expected_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasLongRunPayoffs .expectedLiminf
+        (fun ε σ ↦ G.SubgameLongRun .expectedLiminf σ ε)) := by
+  sorry
+
+/-- Negative answer to `StochasticSubgamePerfect.finite_memory_expected_liminf_equilibrium`. -/
+theorem finite_memory_expected_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasLongRunPayoffs .expectedLiminf
+        (fun ε σ ↦ G.FiniteMemoryRealizable σ ∧ G.SubgameLongRun .expectedLiminf σ ε)) := by
+  sorry
+
+/-- Negative answer to `StochasticSubgamePerfect.limiting_mean_equilibrium`. -/
+theorem limiting_mean_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasMeanPayoffs (fun ε σ ↦ G.SubgameMean σ ε)) := by
+  sorry
+
+/-- Negative answer to `StochasticSubgamePerfect.finite_memory_limiting_mean_equilibrium`. -/
+theorem finite_memory_limiting_mean_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasMeanPayoffs (fun ε σ ↦ G.FiniteMemoryRealizable σ ∧ G.SubgameMean σ ε)) := by
+  sorry
+
+end Cardozo

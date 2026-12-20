@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "Eight counterexamples to subgame-perfect equilibrium payoff existence in finite stochastic games"
+  description: >-
+    We apply the five-player quitting-game example developed by Marcos Cardozo
+    to resolve the eight open conjectures in Formal Conjectures #7960. A single
+    finite game with deterministic transitions has no unrestricted behavioral
+    profile satisfying the all-history incentive conditions at a fixed positive
+    tolerance. This gives negative answers under uniform expected averages,
+    expected pathwise liminf, liminf of expected averages, and convergent
+    expected averages with limsup deviations, for unrestricted and clocked
+    finite-memory equilibrium witnesses in each case. The precise game and
+    payoff definitions come from PR #7968.
+  authors: ["Bo Cowgill"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Bo Cowgill"]
+classification:
+  arxiv: ["econ.TH", "math.OC"]
+  msc2020: ["91A15"]
+sources:
+  - title: "Subgame perfect equilibria in finite quitting games"
+    authors: ["Marcos Cardozo"]
+    id: "https://arxiv.org/abs/2612.27767v1"
+    type: "paper"
+    location: "Appendix C, Proposition 3, d=1/200 and lambda=1, five players"
+    relationship: "adapts"
+    note: >-
+      Cardozo developed the original example. We reconstruct its proof at a
+      fixed positive tolerance and apply it to all eight FC conjectures.
+  - title: "Subgame-perfect refinements of finite stochastic-game equilibrium existence"
+    id: "https://github.com/google-deepmind/formal-conjectures/issues/7960"
+    type: "web discussion"
+    contributors:
+      - name: "Bo Cowgill"
+        role: "problem formulator"
+    relationship: "adapts"
+    note: "The eight exact Lean statements use the definitions in PR #7968 at d860b206163d47532efabe7ad8caa4ec4ba69a9d."
+  - title: "Equilibrium payoffs in finite multiplayer stochastic games"
+    id: "https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/"
+    type: "open problem"
+    relationship: "background"
+    note: "Source of the subgame-perfect refinement question; FC #7960 gives the eight precise formulations."
+related_formalizations:
+  - id: "https://github.com/bocowgill/deterministic-game-reduction/tree/29c4025df417d53bd266f7e64bb716fd3de73a39"
+    relationship: "builds-on"
+    note: "HistoryLaw and Deadline adapt finite-history payoff recursion and best-response lemmas from this Apache-2.0 development."
+status:
+  scope: >-
+    All eight unconditional negative declarations correspond to the precise FC
+    #7960 statements. Cardozo's fixed five-player example is represented by an
+    actual deterministic finite stochastic game, and the proof uses arbitrary
+    independent behavioral strategies and unilateral behavioral deviations. The
+    formalized tolerance is 1/(2*10^14). The full parameter family and larger
+    quantitative bound in Proposition 3 are outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "OpenAI Codex helped formalize the result in Lean."
+fidelity:
+  divergences: >-
+    The paper evaluates expected terminal prizes. In the FC state-transition
+    model, averaging is over stage rewards, with the actual full recorded
+    history retained. The solution proves the correspondence by almost sure
+    convergence and bounded convergence, including at profile-null histories.
+    The Challenge reproduces the relevant original FC definitions with their
+    Mathlib dependencies. Proof-only declarations and the compiler-generated
+    matcher were aligned during the port, preserving the history and memory
+    equations. The fixed tolerance is half the bound stated in the
+    paper. The other parameters and player counts of Proposition 3 are outside
+    the checked scope.
+review:
+  status: "unchecked"
+  notes: "The fixed paper instance was independently reconstructed. All eight refutations passed a full Lean 4.35.0 replay. The eight exact negative statements were checked against the frozen FC declarations, and local Comparator comparison of the compiled statement closures passed."
