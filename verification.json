@@ -4,7 +4,7 @@
   "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "fc_commit": "d860b206163d47532efabe7ad8caa4ec4ba69a9d",
   "all_eight_exact_negations": true,
-  "additional_declarations": 36,
+  "additional_declarations": 41,
   "evaluation_criteria": 6,
   "profile_classes": 5,
   "start_variants": 2,
@@ -13,12 +13,12 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "lean_source_modules_checked": 55,
-  "challenge_lines": 991,
-  "challenge_bytes": 45806,
-  "challenge_deliberate_theorem_holes": 44,
+  "lean_source_modules_checked": 62,
+  "challenge_lines": 992,
+  "challenge_bytes": 47948,
+  "challenge_deliberate_theorem_holes": 49,
   "proof_warnings": 0,
-  "statement_comparison": "Bundled Comparator compareAt accepted all 44 separately exported compiled statement closures",
+  "statement_comparison": "Bundled Comparator compareAt accepted all 49 separately exported compiled statement closures",
   "official_palomar_preflight": "pending public review snapshot",
   "theorem_names": [
     "Cardozo.uniform_equilibrium_false",
@@ -64,7 +64,12 @@
     "Cardozo.buchi_spe_prescribed_false",
     "Cardozo.cobuchi_spe_prescribed_false",
     "Cardozo.two_priority_parity_spe_prescribed_false",
-    "Cardozo.reachability_safety_spe_prescribed_false"
+    "Cardozo.reachability_safety_spe_prescribed_false",
+    "Cardozo.det_binary_stage_prescribed_false",
+    "Cardozo.det_buchi_spe_prescribed_false",
+    "Cardozo.det_cobuchi_spe_prescribed_false",
+    "Cardozo.det_two_priority_parity_spe_prescribed_false",
+    "Cardozo.det_reachability_safety_spe_prescribed_false"
   ],
   "source_sha256": {
     "CardozoAlgebra.lean": "13747b90474b73ebb9ddad8163153cfddae9d97f92c11080f149f6ae75974f27",
@@ -72,6 +77,12 @@
     "CardozoBlockLimits.lean": "dfc29dcc3f517f40434501ae0b8df4b05c12677469617945bdb328e4e791dca6",
     "CardozoBootstrap.lean": "42803f99472a6fab5cac7b15e41ed6d8e751b254a5ed76e13b49c7a3dfaf0202",
     "CardozoBridge.lean": "605a11e983b9f1ce81c9d8bb2ea8807f3eb812182bf4fb8ee78683f4aff04236",
+    "CardozoDetQualDenominator.lean": "1afdcabd8bf1f3d189c0b43047f629ebb4efd3c99cbb661b3d4391780d71094f",
+    "CardozoDetQualEnforcement.lean": "00110040558a2e29637978822fcbd6fd7f50f4fd9b6f07e7120c20b86cf86346",
+    "CardozoDetQualGame.lean": "eb57bae594aef4497eea63695f107595d08c04b91d04694cc1237d01d84d7b4f",
+    "CardozoDetQualObjectives.lean": "00d7266156fcc69c2d4a712e5564a9437fe2baeac54199a5eee4dd9321d3cea6",
+    "CardozoDetQualPayoff.lean": "8b26d62a99ed03d76c12ff36c954fa4db9d19c7602d7a7721fc9f0ce758f1621",
+    "CardozoDetQualReduction.lean": "837c74dfc5da67a38fb5b6f9da0ca26c4692cd9a6a25dbed3c82c259b736c8c0",
     "CardozoDiscountBridge.lean": "d7b9dbe4eb6fc10160f1216a539d4fdad88a0875ff056e115287182e69ad40e4",
     "CardozoExitLaw.lean": "c49f53cedc3bedaccd9c73a6fc4d6ad5d1ba61fb6eb4a980e2194a362d89ee7b",
     "CardozoFinal.lean": "91d1a4a4d1af32fa582d6b989bce42d8cce4bd5ec708d9f9659af5c442912835",
@@ -79,6 +90,7 @@
     "CardozoInterval.lean": "a4dad75eb18d1ee7de500e4cf305bfd49051953fb68f17a0f3900bcb4b2ad550",
     "CardozoLimitRecursion.lean": "8c9d2959c4f2f73ad1f35d5a8eb842fd4467e8be5ba7d942c2ae92344ef13bee",
     "CardozoMarked.lean": "9941d6c1acac05a59ef6bd3a9ec0ae00e6000a801eb13e12db3b6efcbee853db",
+    "CardozoMatchingEnforcement.lean": "d5c3d9016f41df6d53604e781036c3f38e87c884fa445b79ffd6abf5b4ee92b7",
     "CardozoModifiedPerpetual.lean": "8ca5bbab1375ae0ede589b0942f31957ec7aabfe772e2ae978a3283014d149b0",
     "CardozoPeriod.lean": "3fc511eb5d6a0ee13480379e02fba815c1799bae5d53e7c8ea90b9c169b4c2f9",
     "CardozoPrelimAdapter.lean": "6063d6a47bf31d80f77cc2d005e43b59905b0a64b4537512276aa9fe7713cace",
@@ -97,7 +109,7 @@
     "CardozoTerminalQuitting.lean": "fd6d0a6cb3d16da25d5a913cba5bae5bb11619b2804c8dcb2ae5692e1846bdec",
     "CardozoUnitPrize.lean": "3fcb2c4b76323c6a0282081cba1e43e9740ec95684466527e2fefe004df104ca",
     "CardozoUnitPrizePaths.lean": "9ba6302c5c75418c69a3605d569f314507a689b717d5a1b418448fe036655d9f",
-    "Challenge.lean": "5e6ac39ed41103aefeb2147efca7dd2d30b0cae070b7e45e4f12b19fd603e449",
+    "Challenge.lean": "2c86ea1bf591fd525c21c4effe0dc42a44354ca0fc527f3eedf8c7568d780f1f",
     "Deadline.lean": "0f2649afbcc3552e85812ff779783780ce006e838f421cc50bc8bed1475598c8",
     "DeterministicGame/BlockHistories.lean": "597c6fb6e2bb25833d430a69c332d8b65d5fee21c27891e60cd3bac9705c9b36",
     "DeterministicGame/BlockKernels.lean": "86f84bd656ff7fe23bd6f3edb545f7a62676747c16eca0c82775bf047df208c9",
@@ -119,7 +131,7 @@
     "HistoryLaw.lean": "01c46a1957c028e064af316838771aecae1daf2381802920ad46c4101ecfc010",
     "QualitativeBridge.lean": "c5d196957e34e82a344ee62f50b468476226fa5c8ada05d178b02e4225672ba8",
     "QualitativeQuestions.lean": "96bf1889a7006ee59a90cdc92fc12aa1c55abf51156d22d8e6e3710a9e449df9",
-    "Solution.lean": "6dd26cf5b6cc5ebccc7ed4ca12995a545f52a2f57aeb1f5ecb231b9e5b451e4f",
+    "Solution.lean": "befa4788f76c51747f2d989424a2fb0468717dd00bea68a77d08f58cecce2520",
     "Transfer.lean": "59ecc6645f614d5306a285738baec79eaf624639320a40771e4a8b16aaa38cad",
     "UniformBounds.lean": "ecb73a6754846f6acaa9bf3f9e22267a0a60bdfd4f0f87d2aa946398efe56ffc"
   },
@@ -147,6 +159,36 @@
     {
       "module": "CardozoBridge",
       "pid": 842,
+      "status": 0
+    },
+    {
+      "module": "CardozoDetQualDenominator",
+      "pid": 4419,
+      "status": 0
+    },
+    {
+      "module": "CardozoDetQualEnforcement",
+      "pid": 5236,
+      "status": 0
+    },
+    {
+      "module": "CardozoDetQualGame",
+      "pid": 4842,
+      "status": 0
+    },
+    {
+      "module": "CardozoDetQualObjectives",
+      "pid": 5137,
+      "status": 0
+    },
+    {
+      "module": "CardozoDetQualPayoff",
+      "pid": 5008,
+      "status": 0
+    },
+    {
+      "module": "CardozoDetQualReduction",
+      "pid": 5337,
       "status": 0
     },
     {
@@ -182,6 +224,11 @@
     {
       "module": "CardozoMarked",
       "pid": 970,
+      "status": 0
+    },
+    {
+      "module": "CardozoMatchingEnforcement",
+      "pid": 4708,
       "status": 0
     },
     {
@@ -276,7 +323,7 @@
     },
     {
       "module": "Challenge",
-      "pid": 3476,
+      "pid": 5352,
       "status": 0
     },
     {
@@ -386,7 +433,7 @@
     },
     {
       "module": "Solution",
-      "pid": 3385,
+      "pid": 5351,
       "status": 0
     },
     {
@@ -401,34 +448,34 @@
     },
     {
       "module": "AuditChallenge",
-      "pid": 3485,
+      "pid": 5365,
       "status": 0
     },
     {
       "module": "export AuditChallenge",
-      "pid": 3486,
+      "pid": 5366,
       "status": 0
     },
     {
       "module": "AuditSolution",
-      "pid": 3489,
+      "pid": 5368,
       "status": 0
     },
     {
       "module": "export AuditSolution",
-      "pid": 3490,
+      "pid": 5369,
       "status": 0
     },
     {
       "module": "CompareExports",
-      "pid": 3492,
+      "pid": 5371,
       "status": 0
     }
   ],
   "headline_refutations": 24,
   "explicit_we_solve_questions": 20,
   "discounted_only_corollaries": 4,
-  "supporting_declarations": 20,
+  "supporting_declarations": 25,
   "counted_profile_classes": 4,
   "headline_refutation_matrix": {
     "uniform": {
@@ -474,6 +521,11 @@
     "Cardozo.buchi_spe_prescribed_false",
     "Cardozo.cobuchi_spe_prescribed_false",
     "Cardozo.common_counterexample_all_criteria",
+    "Cardozo.det_binary_stage_prescribed_false",
+    "Cardozo.det_buchi_spe_prescribed_false",
+    "Cardozo.det_cobuchi_spe_prescribed_false",
+    "Cardozo.det_reachability_safety_spe_prescribed_false",
+    "Cardozo.det_two_priority_parity_spe_prescribed_false",
     "Cardozo.markov_all_start_false",
     "Cardozo.markov_prescribed_start_false",
     "Cardozo.ordinary_quitting_counterexample",
@@ -490,7 +542,7 @@
     "Cardozo.unit_prize_all_criteria_false",
     "Cardozo.unit_prize_uniform_false"
   ],
-  "incremental_check_note": "The previous forced 49-module replay remains valid for 47 unchanged source digests. Six new modules and the updated Solution and Challenge were verified serially, with 44 intentional Challenge theorem-hole warnings and no proof warnings. The final trimmed Challenge was rebuilt and the final 44-target Comparator comparison passed. All 55 compiled source modules match the recorded source tree.",
+  "incremental_check_note": "The prior verified 55-module package remains valid for 53 unchanged source digests. Seven new modules and updated Solution and Challenge were verified serially, with 49 intentional Challenge theorem-hole warnings and no proof warnings. The final 49-target Comparator comparison passed; all 62 compiled source modules match the recorded source tree.",
   "further_consequence_declarations": [
     "Cardozo.ordinary_stationary_counterexample",
     "Cardozo.ordinary_stationary_existence_false",
@@ -502,7 +554,12 @@
     "Cardozo.buchi_spe_prescribed_false",
     "Cardozo.cobuchi_spe_prescribed_false",
     "Cardozo.two_priority_parity_spe_prescribed_false",
-    "Cardozo.reachability_safety_spe_prescribed_false"
+    "Cardozo.reachability_safety_spe_prescribed_false",
+    "Cardozo.det_binary_stage_prescribed_false",
+    "Cardozo.det_buchi_spe_prescribed_false",
+    "Cardozo.det_cobuchi_spe_prescribed_false",
+    "Cardozo.det_two_priority_parity_spe_prescribed_false",
+    "Cardozo.det_reachability_safety_spe_prescribed_false"
   ],
   "additional_consequence_scope": {
     "terminal_quitting_spe_false": "Econ-10(d) terminal SPE portion with first-exit masses and perpetual continuation payoff.",
@@ -537,5 +594,27 @@
     "finite_prefix_resolution_restriction": "https://arxiv.org/abs/2007.03365v2"
   },
   "qualitative_independent_referee": "Read-only mathematical and source-fidelity audit found no issue in the modified perpetual-payoff obstruction, normalization, lottery law, binary and qualitative payoff equivalence, unrestricted deviations or full-prefix prescribed-start quantifiers. Separate bounded primary-source audit confirmed the scope of related previously posed questions.",
-  "prior_full_replay_command": "python3 scripts/check.py --force --seconds 240 Solution Challenge"
+  "prior_full_replay_command": "python3 scripts/check.py --force --seconds 240 Solution Challenge",
+  "deterministic_qualitative_consequence_declarations": [
+    "Cardozo.det_binary_stage_prescribed_false",
+    "Cardozo.det_buchi_spe_prescribed_false",
+    "Cardozo.det_cobuchi_spe_prescribed_false",
+    "Cardozo.det_two_priority_parity_spe_prescribed_false",
+    "Cardozo.det_reachability_safety_spe_prescribed_false"
+  ],
+  "deterministic_qualitative_scope": {
+    "players": 7,
+    "deterministic_transitions": true,
+    "eventual_state_constancy": true,
+    "binary_state_rewards": "All six evaluations and all witness classes, even from a prescribed live start.",
+    "qualitative_objectives": "Büchi, co-Büchi, two priorities parity, and one safety with six reachability players, satisfaction probabilities and full recorded prefix.",
+    "denominator": "m = 2·product of the denominators of all normalized rational prizes (symbolic, no massive enumeration).",
+    "terminal_tolerance": "η=qualitativeTolerance/(2·(1+4m)), with qualitativeTolerance=1/(2·10^14·1000001).",
+    "gadget_error": "≤2mη; source terminal regret ≤(1+4m)η=qualitativeTolerance/2.",
+    "prior_art": "https://doi.org/10.4230/LIPIcs.FSTTCS.2014.351",
+    "source_audit": "Five qualitative restrictions of already established FC #7960 counterexample; no additional independently posed exact-scope open conjecture identified. Does not answer MathOverflow orbit existence or Kuipers et al. perfect-information conjecture.",
+    "orbit_question": "https://mathoverflow.net/questions/313977/a-community-effort-equilibrium-in-quitting-games",
+    "perfect_information": "https://doi.org/10.1007/s00182-015-0502-x"
+  },
+  "deterministic_qualitative_independent_referee": "Read-only independent mathematical review passed, including exact denominator, auxiliary pure-deviation inequalities at null histories, cyclic permutation bound, actual finite-date transfer and core-revision invariance, prescribed-start prefix handling, deterministic transitions and all six binary evaluations. Scope distinguished from turn-based games, pure reachability or pure safety, and one-unit prize restrictions."
 }

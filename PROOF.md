@@ -439,3 +439,63 @@ The five new selected declarations are applications of Cardozo's example. A boun
 Related positive results in turn-based deterministic arenas are discussed in [Alluwaym, Main and Schewe (2026), Theorem 10 and §5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.85/LIPIcs.MFCS.2026.85.html). The multiplayer concurrent stochastic games studied by [Kwiatkowska, Norman, Parker and Santos (2020), §4, Assumption 1](https://www.dcs.gla.ac.uk/~gethin/papers/qest20.pdf) require that the objective be resolved by a finite prefix almost surely under every profile. In our example, all players can wait forever at the live state, and success or failure can still change at every finite surviving prefix. The eventual state and payoff constancy property of the counterexample permits this behavior.
 
 The earlier 2014 paper is a deterministic perfect-information Borel-payoff counterexample with real payoff vectors, with the gain threshold independent of the tolerance. It establishes general Borel subgame-perfect nonexistence already. The present claims are narrower explicit finite stochastic-game corollaries. The 24 individually selected headline refutations remain exactly those listed above.
+
+
+## Deterministic qualitative counterexamples with seven players
+
+The five-player stochastic lottery can be implemented with deterministic transitions using two additional strategic players. We construct the auxiliary matching game and control the error at a fixed positive tolerance, using the existing normalized quitting-game obstruction. The related deterministic implementation of terminal lotteries by simultaneous modular actions appears in [Bouyer, Markey and Stan, *Mixed Nash Equilibria in Concurrent Terminal-Reward Games* (2014), §3.3 and §7, Figure 10](https://doi.org/10.4230/LIPIcs.FSTTCS.2014.351). This antecedent concerns exact ordinary equilibrium and constrained existence. The present construction establishes a quantitative subgame-perfect nonexistence result against all independent behavioral profiles and deviations, including profile-null histories.
+
+### Integer schedule and game
+
+Let $w_i(S)$ be the normalized prize in the preceding section, including $w(\varnothing)=(1,0,0,0,0)$. The formalization chooses
+$$
+ m=2\prod_{S,i}\operatorname{den}(w_i(S)),\qquad K_{S,i}=m w_i(S).
+$$
+Here denominators are those of the rational normalized receipts, with $m$ a finite positive integer. The code defines each $K_{S,i}$ using the rational numerator and the quotient of $m$ by its denominator. [CardozoDetQualDenominator.lean](CardozoDetQualDenominator.lean) proves $m\ge2$, $0\le K_{S,i}\le m$, and the exact equality of its ratio to $w_i(S)$. All proofs use symbolic finite sums and divisibility.
+
+There are seven players, the original five and two auxiliary players $A$ and $B$. At the live state only the original players have a choice between wait and quit. The auxiliaries have singleton actions. Unanimous waiting deterministically continues at the live state, and each nonempty quit set $S$ deterministically enters a one-stage auxiliary game indexed by $S$. The original players have singleton actions there. Auxiliaries $A,B$ independently choose $a,b\in\mathbb{Z}/m\mathbb{Z}$. The deterministic successor is a permanent state labeled by $(S,a,b)$, with only singleton actions. The binary terminal labels of the original players are
+$$
+ g_i(S,a,b)=\mathbf{1}_{\{(a+b)\bmod m<K_{S,i}\}} .
+$$
+Player $A$ receives one if $a=b$ and zero otherwise. Player $B$ receives one if $a\ne b$ and zero otherwise. The live and auxiliary states give the original core player 0 reward one, the other original players reward zero, and both auxiliary players reward zero. These transient labels make the mixed safety and reachability objectives consistent with prefix history.
+
+The game, its deterministic transitions, finite action sets, product action laws, feasible live and exit histories, unilateral deviation lift, and almost-sure eventual state constancy are checked in [CardozoDetQualGame.lean](CardozoDetQualGame.lean). In particular, any canonical exit history after $n$ waits and a prescribed nonempty quit set is feasible, independently of the strategy profile's probability of that history. All canonical live and exit histories start at the specified live state.
+
+### Quantitative matching enforcement
+
+Fix such a feasible auxiliary history, and write the actual two mixed action distributions as $p,q$ on the cyclic group with $m$ elements. Let
+$$
+ U=\sum_j p_jq_j
+$$
+be the matching probability. The two auxiliary players' expected terminal payoffs are $U$ and $1-U$. The pure deviations to each residue give the inequalities
+$$
+ q_j\le U+\eta,\qquad U\le p_j+\eta
+$$
+for any profile satisfying terminal subgame incentives at tolerance $\eta$. Summing the second inequality yields $U\le 1/m+\eta$, and hence $q_j\le 1/m+2\eta$ for every $j$. For any subset $T$ of residues,
+$$
+ q(T)-\frac{|T|}{m}\le 2m\eta.
+$$
+Applying this inequality to the complement and using total mass one gives the opposite bound. Thus the total variation distance from uniform is at most $2m\eta$. Translation by a fixed $a$ is a permutation of the residues, and exactly $K_{S,i}$ translated residues belong to $\{0,\ldots,K_{S,i}-1\}$. Conditional on each $a$, and then averaging over the independent distribution $p$, the absolute error in the original player's expected terminal reward from $K_{S,i}/m$ is at most $2m\eta$. The algebra and cyclic initial-segment counts are proved in [CardozoMatchingEnforcement.lean](CardozoMatchingEnforcement.lean). The checked pure-deviation payoff identities and the gadget error for the actual history-dependent strategy profile are in [CardozoDetQualEnforcement.lean](CardozoDetQualEnforcement.lean).
+
+### Full-history transfer
+
+Let $B=2m\eta$. For any fixed actual profile, read the original players' prescribed distributions at the canonical live histories. This is a genuine quitting calendar, since the two auxiliary players have forced actions before the exit. Every source deviation by an original player extends to its actual behavioral deviation using the prescribed calendar replacement at each live date and the forced action elsewhere. Projection commutes with this unilateral revision. A revision of an original player's strategy does not change either auxiliary player's distribution at any fixed feasible auxiliary history. In particular, the approximate gadget bounds remain valid for every auxiliary history reached after an arbitrary such deviation, whether originally reached or not.
+
+For each original player, at every canonical live history, compare the actual expected terminal payoff with the normalized quitting-calendar payoff. The finite-date expected reward in the enlarged game is obtained as the difference of consecutive finite-horizon expected sums. After a live decision, the next state is live or auxiliary, both with the same core label $w_i(\varnothing)$. After a nonempty quit and one additional stage, the terminal state has been reached. Hence the expected reward at continuation date $k+1$ agrees with a truncation of the calendar after $k$ potential exits, except that every exit term uses the actual expected auxiliary-game payoff at that exit history. The residual survival term equals the normalized perpetual reward. Each exit term's approximation error is at most $B$ and the nonnegative exit probabilities sum to at most one. Equivalently, the recursion preserves the uniform $B$ bound because the continuation and exit coefficients sum to one. The error does not accumulate with the horizon. Eventual state constancy and bounded convergence pass this inequality to the actual expected terminal payoff. The same proof applies after every lifted deviation. [CardozoDetQualPayoff.lean](CardozoDetQualPayoff.lean) checks the exact finite-date, gadget expectation, core-revision invariance and live approximation lemmas.
+
+The binary state-reward criterion transfers by pathwise and expected-average convergence, with uniform horizon inequalities passed to the limit for each fixed deviation. Normalized discounted limits follow by Abel summation. For the Büchi, co-Büchi and two-priority parity objectives, the satisfaction event is the label of the eventual fixed state. For mixed reachability and safety, only player 0 has the safety objective. Its good set includes the live and auxiliary states. The other six have reachability objectives and those states do not meet their targets. Every tested live or auxiliary history has an all-live recorded prefix. If a trajectory ever enters a permanent state it stays there. Therefore the full-prefix safety and reachability event probabilities equal the corresponding expected permanent reward at every tested history. These identities are proved in [CardozoDetQualObjectives.lean](CardozoDetQualObjectives.lean).
+
+Suppose the seven-player game satisfied the prescribed-start subgame-perfect criterion at tolerance $\eta$. The actual terminal incentive comparisons at the feasible auxiliary histories enforce the gadget bound. At every source live history, for each original-player deviation, the two payoff approximation errors and the actual terminal incentive inequality give
+$$
+ U^{\mathrm{source}}_{i,\mathrm{dev}}-U^{\mathrm{source}}_{i,\mathrm{hon}}
+ \le \eta+2B=(1+4m)\eta .
+$$
+Let $\delta=\varepsilon_*=1/(2\cdot10^{14}\cdot1000001)$ be the earlier normalized terminal obstruction and take $\eta=\delta/[2(1+4m)]>0$. The source gain would be at most $\delta/2$, contradicting the normalized nonexistence result at tolerance $\delta$. This argument uses only subgame tests at histories feasible from the single live initial state. It permits every behavioral profile, unrestricted unilateral deviations, and the original horizon-uniform and discount-uniform comparisons. The game has deterministic state transitions and awards binary state rewards to all seven players. Multiple players may receive one simultaneously. The five selected declarations in [CardozoDetQualReduction.lean](CardozoDetQualReduction.lean) explicitly restrict the number of players to seven and certify counterexamples with only deterministic transitions, even from a prescribed initial state.
+
+### Further literature boundaries
+
+The prior matching-pennies and modular lottery construction of Bouyer, Markey and Stan (2014) is credited above. A bounded source review found no separately posed existence question matching exactly the present fixed-positive-tolerance deterministic concurrent qualitative SPE claims. The original 24 headline all-start refutations remain the same. Neither the five-player stochastic qualitative consequences nor the seven-player deterministic consequences enter that headline count.
+
+Solan's [2018 MathOverflow discussion](https://mathoverflow.net/questions/313977/a-community-effort-equilibrium-in-quitting-games) also asks about terminating orbits in a binary-game continuation correspondence. In the original Cardozo table, $b=r(\{0\})=(0,2,201/200,20,2)$ gives a constant local equilibrium orbit. Player 0 quits with probability one, receives zero and would also receive $b_0=0$ by waiting in the one-date continuation game. Each rival prefers its solo-0 receipt to the joining receipt of one. This produces $b$ exactly at each date and satisfies the exact one-date comparisons. Against the same all-wait rivals, however, player 0 can genuinely wait forever in the original dynamic game and receive its strictly positive perpetual payoff. Accordingly the example does not refute the orbit-existence question. The published theorem in [Solan and Vieille (2001), Propositions 2.4 and 2.6](https://www.math.tau.ac.il/~eilons/quitting19.pdf) includes a stationary-equilibrium alternative and specific payoff assumptions. The ordinary quitting-game existence question is also addressed positively by Cardozo, Appendix B, Proposition 2.
+
+[Kuipers, Flesch, Schoenmakers and Vrieze (2016)](https://doi.org/10.1007/s00182-015-0502-x) conjecture subgame-perfect existence for finite perfect-information stochastic games under average evaluation. Their model grants just one player the active decision at each state. Our game is concurrent at its live and auxiliary states. Thus deterministic transitions here are compatible with their different perfect-information question. The Econ-25, Econ-79 and Econ-100 distinctions in the preceding section also still apply. In particular, the mixed reachability–safety instance does not give seven pure reachability objectives or seven pure safety objectives.

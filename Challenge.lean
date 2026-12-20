@@ -26,12 +26,12 @@ public import Mathlib.Tactic.Ring
 The following standalone statement uses the original stochastic-game model
 from Formal Conjectures #7960 and PR #7968. It includes all feasible public
 histories, independent behavioral randomization, and arbitrary unilateral
-behavioral deviations. The four evaluations are considered separately, with
-unrestricted and clocked finite-memory witnessing profiles.
+behavioral deviations. Six evaluations, witness classes and qualitative
+objectives are treated in the declarations below.
 The first eight conclusions are the negations of the eight original existence
 statements. The remaining declarations apply the same counterexample to the
-additional subgame-perfect evaluation and strategy-class variants in Econ-1(d). The source proof is Marcos Cardozo, arXiv:2612.27767v1,
-Appendix C, Proposition 3, fixed five-player instance.
+other payoff and strategy variants, quitting-game and qualitative restrictions.
+The source is Marcos Cardozo, arXiv:2612.27767v1, Appendix C and Supplement.
 -/
 
 @[expose] public section
@@ -307,10 +307,8 @@ end StochasticGame
 open Filter
 open scoped Topology
 namespace StochasticGame.Game
-
 variable {I S : Type} [Fintype I] [Fintype S]
 variable (G : StochasticGame.Game I S)
-
 /-- One profile approximates `v` and is Nash for every sufficiently large positive horizon.
 The threshold is common to all initial states and all unilateral deviations. -/
 def UniformWitness (σ : G.Profile) (v : I → S → ℝ) (ε : ℝ) : Prop :=
@@ -318,12 +316,10 @@ def UniformWitness (σ : G.Profile) (v : I → S → ℝ) (ε : ℝ) : Prop :=
     |G.expectedAverage s σ i N - v i s| ≤ ε ∧
       ∀ τ : G.Strategy i,
         G.expectedAverage s (G.revise σ i τ) i N ≤ G.expectedAverage s σ i N + ε
-
 /-- Uniform approximate equilibrium payoffs with a specified class of witnessing profiles. -/
 def HasUniformPayoffs (admissible : ℝ → G.Profile → Prop) : Prop :=
   ∃ v : I → S → ℝ, ∀ ε : ℝ, 0 < ε →
     ∃ σ : G.Profile, admissible ε σ ∧ G.UniformWitness σ v ε
-
 /-- Nash incentives and payoff approximation for a specified, actual long-run evaluation. -/
 def LongRunWitness (evaluation : LongRunEvaluation) (σ : G.Profile)
     (v : I → S → ℝ) (ε : ℝ) : Prop :=
@@ -332,46 +328,35 @@ def LongRunWitness (evaluation : LongRunEvaluation) (σ : G.Profile)
       ∀ τ : G.Strategy i,
         G.longRunPayoff evaluation s (G.revise σ i τ) i ≤
           G.longRunPayoff evaluation s σ i + ε
-
 /-- Approximate equilibrium payoffs for either lower-limit evaluation, kept separate. -/
 def HasLongRunPayoffs (evaluation : LongRunEvaluation)
     (admissible : ℝ → G.Profile → Prop) : Prop :=
   ∃ v : I → S → ℝ, ∀ ε : ℝ, 0 < ε →
     ∃ σ : G.Profile, admissible ε σ ∧ G.LongRunWitness evaluation σ v ε
-
 /-- Own expected averages converge; deviations need not converge and are evaluated by limsup. -/
 def MeanWitness (σ : G.Profile) (v : I → S → ℝ) (ε : ℝ) : Prop :=
   ∀ (s : S) (i : I), ∃ L : ℝ,
     Tendsto (fun N ↦ G.expectedAverage s σ i N) atTop (𝓝 L) ∧
       |L - v i s| ≤ ε ∧ ∀ τ : G.Strategy i,
         G.limsupExpected s (G.revise σ i τ) i ≤ L + ε
-
 /-- Limiting expected-average payoffs with unrestricted upper-limit deviations. -/
 def HasMeanPayoffs (admissible : ℝ → G.Profile → Prop) : Prop :=
   ∃ v : I → S → ℝ, ∀ ε : ℝ, 0 < ε →
     ∃ σ : G.Profile, admissible ε σ ∧ G.MeanWitness σ v ε
-
-
 end StochasticGame.Game
 
 namespace PMF
-
 open scoped ENNReal
-
 noncomputable section
-
 variable {M A M' : Type*}
-
 /-- The probability of observing `a` when a hidden state has distribution `prior`. -/
 def observationMass (prior : PMF M) (act : M → PMF A) (a : A) : ℝ≥0∞ :=
   prior.bind act a
-
 /-- Bayes updating, with a designated hidden state used at zero-probability observations. -/
 def observe (prior : PMF M) (act : M → PMF A) (a : A) (fallback : M) : PMF M := by
   classical
   exact if h : observationMass prior act a = 0 then pure fallback
     else normalize (fun m ↦ prior m * act m a) h ((prior.bind act).apply_ne_top a)
-
 /-- Observe and update the hidden state, using a designated final state at null observations. -/
 def observeUpdate (prior : PMF M) (act : M → PMF A) (a : A) (fallback : M')
     (update : M → PMF M') : PMF M' := by
@@ -379,19 +364,14 @@ def observeUpdate (prior : PMF M) (act : M → PMF A) (a : A) (fallback : M')
   exact if h : observationMass prior act a = 0 then pure fallback
     else (normalize (fun m ↦ prior m * act m a) h
       ((prior.bind act).apply_ne_top a)).bind update
-
-
 end
 end PMF
 
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal
-
 namespace StochasticGame.Game
-
 variable {I S : Type} (G : StochasticGame.Game I S)
-
 /-- A player's finite private-state controller. The clock starts at one. -/
 structure MemoryController (i : I) where
   Memory : Type
@@ -400,15 +380,10 @@ structure MemoryController (i : I) where
   initial : S → PMF Memory
   action : ℕ → (s : S) → Memory → PMF (G.Action i s)
   update : ℕ → (s : S) → Memory → G.JointAction s → S → PMF Memory
-
 attribute [instance] MemoryController.memoryFintype
-
 namespace MemoryController
-
 variable {G} {i : I} (C : G.MemoryController i)
-
 instance : Nonempty C.Memory := ⟨C.fallback⟩
-
 -- Keep the recursive matcher independent of earlier match expressions in the module.
 set_option bootstrap.genMatcherCode false in
 /-- Filter a recorded sequence, using no controller state beyond its private memory. -/
@@ -421,55 +396,42 @@ noncomputable def filterPast (t : ℕ) (prior : PMF C.Memory) : List G.Stage →
 /-- The private-memory distribution before acting at a complete feasible public history. -/
 noncomputable def belief (h : G.History) : PMF C.Memory :=
   C.filterPast 1 (C.initial h.initialState) h.past h.current
-
 @[simp] theorem belief_initial (s : S) : C.belief (History.initial s) = C.initial s := rfl
 /-- The behavioral action law obtained by filtering the controller's private memory. -/
 noncomputable def behavior : G.Strategy i :=
   fun h ↦ (C.belief h).bind (C.action (h.length + 1) h.current)
-
 end MemoryController
 
 /-- Every player has a clocked finite-private-memory controller inducing this behavioral profile. -/
 def FiniteMemoryRealizable (σ : G.Profile) : Prop :=
   ∀ i, ∃ C : G.MemoryController i, C.behavior = σ i
-
-
 end StochasticGame.Game
 
 open Filter
 open scoped Topology
-
 namespace StochasticGame.Game
-
 variable {I S : Type} [Fintype I] [Fintype S]
 variable (G : StochasticGame.Game I S)
-
 /-- Approximate Nash incentives for all long enough horizons after each feasible history.
 The positive horizon threshold is chosen separately for each history. -/
 def SubgameUniform (σ : G.Profile) (ε : ℝ) : Prop :=
   ∀ h : G.History, ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∀ N : ℕ, N₀ ≤ N →
     ∀ (i : I) (τ : G.Strategy i),
       G.expectedAverageFrom h (G.revise σ i τ) i N ≤ G.expectedAverageFrom h σ i N + ε
-
 /-- Approximate Nash incentives after every feasible history for one lower-limit evaluation. -/
 def SubgameLongRun (evaluation : LongRunEvaluation) (σ : G.Profile) (ε : ℝ) : Prop :=
   ∀ (h : G.History) (i : I) (τ : G.Strategy i),
     G.longRunPayoffFrom evaluation h (G.revise σ i τ) i ≤
       G.longRunPayoffFrom evaluation h σ i + ε
-
 /-- Own continuation averages converge, and all deviation upper limits satisfy Nash incentives. -/
 def SubgameMean (σ : G.Profile) (ε : ℝ) : Prop :=
   ∀ (h : G.History) (i : I), ∃ L : ℝ,
     Tendsto (fun N ↦ G.expectedAverageFrom h σ i N) atTop (𝓝 L) ∧
       ∀ τ : G.Strategy i, G.limsupExpectedFrom h (G.revise σ i τ) i ≤ L + ε
-
-
 end StochasticGame.Game
 
 namespace DeterministicGame
-
 variable {I S : Type} (G : StochasticGame.Game I S)
-
 def HasDeterministicTransitions : Prop :=
   ∀ s a, ∃ t, G.transition s a = PMF.pure t
 
@@ -984,6 +946,45 @@ theorem two_priority_parity_spe_prescribed_false :
 theorem reachability_safety_spe_prescribed_false :
     ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
       (G : Game I S) (s : S) (good : I → S → Prop) (safety : I → Bool), G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile, G.QualitativeSPEFrom
+        (fun i ↦ if safety i then .safety (good i) else .reachability (good i)) s σ ε) := by
+  sorry
+
+/-! Deterministic qualitative counterexamples with exactly seven players. -/
+
+theorem det_binary_stage_prescribed_false
+    (e : EvaluationCriterion) (kind : ProfileKind) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S), Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G →
+      G.HasBinaryStateRewards → G.EventuallyConstantStates →
+      G.HasPrescribedPayoffs e kind s) := by
+  sorry
+
+theorem det_buchi_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop), Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G →
+      G.EventuallyConstantStates → ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .buchi (good i)) s σ ε) := by
+  sorry
+
+theorem det_cobuchi_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop), Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G →
+      G.EventuallyConstantStates → ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .coBuchi (good i)) s σ ε) := by
+  sorry
+
+theorem det_two_priority_parity_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (priority : I → S → Fin 2), Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G →
+      G.EventuallyConstantStates → ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .parity (priority i)) s σ ε) := by
+  sorry
+
+theorem det_reachability_safety_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop) (safety : I → Bool),
+      Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G → G.EventuallyConstantStates →
       ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile, G.QualitativeSPEFrom
         (fun i ↦ if safety i then .safety (good i) else .reachability (good i)) s σ ε) := by
   sorry

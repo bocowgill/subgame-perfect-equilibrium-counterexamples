@@ -24,7 +24,11 @@ project:
     with binary stage rewards and eventual state constancy, and with
     Büchi, co-Büchi, two-priority parity, and mixed reachability–safety
     objectives. The latter five declarations rule out subgame-perfect
-    existence even from a prescribed initial state.
+    existence even from a prescribed initial state. The same five
+    qualitative classes are refuted under deterministic transitions
+    with exactly seven players. Two independent strategic players
+    enforce an approximate uniform modular draw at each exit history,
+    and the full behavioral regret transfer preserves a positive tolerance.
   authors: ["Bo Cowgill"]
   license: "Apache-2.0"
   responsible_maintainers: ["Bo Cowgill"]
@@ -103,6 +107,24 @@ sources:
     location: "Section 4, Assumption 1"
     relationship: "background"
     note: "The finite-prefix objective resolution assumption is absent from the present qualitative counterexample."
+  - title: "Mixed Nash Equilibria in Concurrent Terminal-Reward Games"
+    authors: ["Patricia Bouyer", "Nicolas Markey", "Daniel Stan"]
+    id: "https://doi.org/10.4230/LIPIcs.FSTTCS.2014.351"
+    type: "paper"
+    location: "Section 3.3, Lemma 8; Section 7, Figure 10"
+    relationship: "background"
+    note: "Related deterministic matching-pennies and modular-action implementation of terminal lotteries. The new construction controls approximate subgame incentives at arbitrary feasible exit histories."
+  - title: "A community effort: equilibrium in quitting games"
+    authors: ["Eilon Solan"]
+    id: "https://mathoverflow.net/questions/313977/a-community-effort-equilibrium-in-quitting-games"
+    type: "web discussion"
+    relationship: "background"
+    note: "The local orbit existence question is not refuted by the example; a constant local equilibrium orbit exists in its terminal table."
+  - title: "Subgame-perfection in recursive perfect information games, where each player controls one state"
+    id: "https://doi.org/10.1007/s00182-015-0502-x"
+    type: "paper"
+    relationship: "background"
+    note: "The perfect-information hypothesis requires one active decision maker at each state. The deterministic qualitative counterexample is concurrent."
 related_formalizations:
   - id: "https://github.com/bocowgill/deterministic-game-reduction/tree/29c4025df417d53bd266f7e64bb716fd3de73a39"
     relationship: "builds-on"
@@ -112,7 +134,7 @@ related_formalizations:
     note: "The eight DeterministicGame modules reuse its unit-prize construction, with complete-block payoffs generalized to all encoded feasible histories.""
 status:
   scope: >-
-    The Comparator selects 24 individually named all-start refutations and twenty
+    The Comparator selects 24 individually named all-start refutations and twenty-five
     supporting and further-consequence declarations. The 24 cover six payoff evaluations and four
     profile classes, including the eight exact negative answers to FC #7960.
     The supporting declarations certify an ordinary-quitting-game obstruction
@@ -136,7 +158,15 @@ status:
     1/(2*10^14*1000001). The qualitative event definitions retain the
     recorded prefix for reachability and safety. These five further
     consequences are not counted as additional previously posed open
-    conjectures.
+    conjectures. Five further deterministic qualitative declarations
+    explicitly restrict the player count to seven and all state transitions
+    to point masses. They use one strategic matching player and one
+    mismatching player at every exit gadget. Exact rational denominator
+    and integer threshold counts, a 2m·η gadget error, and full-history
+    transfer imply nonexistence at η = qualitativeTolerance/(2·(1+4m)).
+    The seven-player mixed reachability–safety case has one safety player
+    and six reachability players. These are further corollaries, with
+    no additional distinct previously posed question identified.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -160,7 +190,7 @@ fidelity:
     mass and the residual probability of perpetual survival. Signed recursion
     subtracts the live payoff from every stage. The prize game uses
     decision-first blocks, exact integer entitlements, a full-history
-    embedding and unrestricted deviation lift. The qualitative lottery transfer uses exact first-exit masses, honest and revised history laws, eventual state constancy, and measurable satisfaction events evaluated against full prefixes.
+    embedding and unrestricted deviation lift. The qualitative lottery transfer uses exact first-exit masses, honest and revised history laws, eventual state constancy, and measurable satisfaction events evaluated against full prefixes. The deterministic qualitative extension uses an actual two-player matching game after every feasible exit, its approximate distribution bound, and an exact full-history unilateral deviation transfer with a common additive terminal approximation error.
 review:
   status: "unchecked"
-  notes: "The fixed paper instance was independently reconstructed. The 44 declarations passed serial Lean 4.35.0 checks. The eight exact FC negations were checked against the frozen FC declarations. The additional definitions and statements were audited against we-solve Econ-1, the terminal subgame-perfect item in Econ-10(d), and the source paper. The further consequences were independently checked for mathematical and statement fidelity. A bounded primary-source audit found no separately posed open conjecture matching the exact five qualitative classes. Local Comparator comparison of all 44 compiled statement closures passed."
+  notes: "The fixed paper instance was independently reconstructed. The 49 declarations passed serial Lean 4.35.0 checks. The eight exact FC negations were checked against the frozen FC declarations. The additional definitions and statements were audited against we-solve Econ-1, the terminal subgame-perfect item in Econ-10(d), and the source paper. The further consequences were independently checked for mathematical and statement fidelity. A bounded primary-source audit found no separately posed open conjecture matching the exact qualitative classes, including their seven-player deterministic-transition variants. Related deterministic modular-lottery prior art is cited. Local Comparator comparison of all 49 compiled statement closures passed."

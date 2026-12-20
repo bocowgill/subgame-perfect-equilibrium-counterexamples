@@ -10,6 +10,7 @@ public import CardozoSignedRecursive
 public import CardozoUnitPrize
 public import CardozoTerminalQuitting
 public import CardozoQualitative
+public import CardozoDetQualReduction
 
 @[expose] public section
 
@@ -418,5 +419,50 @@ theorem reachability_safety_spe_prescribed_false :
 #print axioms cobuchi_spe_prescribed_false
 #print axioms two_priority_parity_spe_prescribed_false
 #print axioms reachability_safety_spe_prescribed_false
+
+/-! Deterministic qualitative counterexamples with exactly seven players. -/
+
+theorem det_binary_stage_prescribed_false
+    (e : EvaluationCriterion) (kind : ProfileKind) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S), Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G →
+      G.HasBinaryStateRewards → G.EventuallyConstantStates →
+      G.HasPrescribedPayoffs e kind s) :=
+  det_binary_stage_prescribed_false_of_no_path no_path_profile e kind
+
+theorem det_buchi_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop), Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G →
+      G.EventuallyConstantStates → ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .buchi (good i)) s σ ε) :=
+  det_buchi_spe_prescribed_false_of_no_path no_path_profile
+
+theorem det_cobuchi_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop), Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G →
+      G.EventuallyConstantStates → ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .coBuchi (good i)) s σ ε) :=
+  det_cobuchi_spe_prescribed_false_of_no_path no_path_profile
+
+theorem det_two_priority_parity_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (priority : I → S → Fin 2), Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G →
+      G.EventuallyConstantStates → ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .parity (priority i)) s σ ε) :=
+  det_two_priority_parity_spe_prescribed_false_of_no_path no_path_profile
+
+theorem det_reachability_safety_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop) (safety : I → Bool),
+      Fintype.card I = 7 → DeterministicGame.HasDeterministicTransitions G → G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile, G.QualitativeSPEFrom
+        (fun i ↦ if safety i then .safety (good i) else .reachability (good i)) s σ ε) :=
+  det_reachability_safety_spe_prescribed_false_of_no_path no_path_profile
+
+#print axioms det_binary_stage_prescribed_false
+#print axioms det_buchi_spe_prescribed_false
+#print axioms det_cobuchi_spe_prescribed_false
+#print axioms det_two_priority_parity_spe_prescribed_false
+#print axioms det_reachability_safety_spe_prescribed_false
 
 end Cardozo

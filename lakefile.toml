@@ -131,3 +131,24 @@ name = "QualitativeBridge"
 
 [[lean_lib]]
 name = "CardozoQualitative"
+
+[[lean_lib]]
+name = "CardozoDetQualDenominator"
+
+[[lean_lib]]
+name = "CardozoMatchingEnforcement"
+
+[[lean_lib]]
+name = "CardozoDetQualGame"
+
+[[lean_lib]]
+name = "CardozoDetQualPayoff"
+
+[[lean_lib]]
+name = "CardozoDetQualObjectives"
+
+[[lean_lib]]
+name = "CardozoDetQualEnforcement"
+
+[[lean_lib]]
+name = "CardozoDetQualReduction"

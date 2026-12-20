@@ -45,7 +45,12 @@
     "Cardozo.buchi_spe_prescribed_false",
     "Cardozo.cobuchi_spe_prescribed_false",
     "Cardozo.two_priority_parity_spe_prescribed_false",
-    "Cardozo.reachability_safety_spe_prescribed_false"
+    "Cardozo.reachability_safety_spe_prescribed_false",
+    "Cardozo.det_binary_stage_prescribed_false",
+    "Cardozo.det_buchi_spe_prescribed_false",
+    "Cardozo.det_cobuchi_spe_prescribed_false",
+    "Cardozo.det_two_priority_parity_spe_prescribed_false",
+    "Cardozo.det_reachability_safety_spe_prescribed_false"
   ],
   "permitted_axioms": [
     "propext",
