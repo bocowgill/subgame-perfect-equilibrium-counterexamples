@@ -1,7 +1,7 @@
 module
 
 public import QualitativeQuestions
-public import CardozoBlockLimits
+public import BlockAverageLimits
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 

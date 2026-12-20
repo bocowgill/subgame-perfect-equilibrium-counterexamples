@@ -18,61 +18,61 @@ name = "Challenge"
 name = "Solution"
 
 [[lean_lib]]
-name = "CardozoAlgebra"
+name = "QuittingPayoffArithmetic"
 
 [[lean_lib]]
-name = "CardozoAssemblyBase"
+name = "PeriodicProfileExtraction"
 
 [[lean_lib]]
-name = "CardozoBootstrap"
+name = "PeriodicPayoffBounds"
 
 [[lean_lib]]
-name = "CardozoBridge"
+name = "TerminalPayoffBridge"
 
 [[lean_lib]]
-name = "CardozoExitLaw"
+name = "FirstExitLaw"
 
 [[lean_lib]]
-name = "CardozoFinal"
+name = "FinalContradiction"
 
 [[lean_lib]]
-name = "CardozoHighHazard"
+name = "HighHazardBounds"
 
 [[lean_lib]]
-name = "CardozoInterval"
+name = "CalendarIntervals"
 
 [[lean_lib]]
-name = "CardozoLimitRecursion"
+name = "TerminalPayoffRecursion"
 
 [[lean_lib]]
-name = "CardozoMarked"
+name = "MarkedIntervals"
 
 [[lean_lib]]
-name = "CardozoPeriod"
+name = "PeriodicCalendar"
 
 [[lean_lib]]
-name = "CardozoPrelimAdapter"
+name = "PreliminaryCalendarBounds"
 
 [[lean_lib]]
-name = "CardozoPrelimScalar"
+name = "PreliminaryScalarBounds"
 
 [[lean_lib]]
-name = "CardozoProbability"
+name = "QuittingProbabilities"
 
 [[lean_lib]]
-name = "CardozoRegret"
+name = "CalendarRegret"
 
 [[lean_lib]]
-name = "CardozoRows"
+name = "QuittingIncentiveRows"
 
 [[lean_lib]]
-name = "CardozoSmallPair"
+name = "SmallPairIntervals"
 
 [[lean_lib]]
-name = "CardozoSmallPairBridge"
+name = "SmallPairCalendarBridge"
 
 [[lean_lib]]
-name = "CardozoTable"
+name = "QuittingPayoffTable"
 
 [[lean_lib]]
 name = "Deadline"
@@ -90,38 +90,38 @@ name = "UniformBounds"
 name = "ExtendedQuestions"
 
 [[lean_lib]]
-name = "CardozoDiscountBridge"
+name = "DiscountedPayoffBridge"
 
 [[lean_lib]]
 name = "DeterministicGame"
 globs = ["DeterministicGame.+"]
 
 [[lean_lib]]
-name = "CardozoStationaryOrdinary"
+name = "StationaryNashCounterexample"
 
 [[lean_lib]]
-name = "CardozoSignedRecursive"
+name = "SignedRecursiveCounterexample"
 
 [[lean_lib]]
-name = "CardozoUnitPrize"
+name = "UnitPrizeCounterexample"
 
 [[lean_lib]]
-name = "CardozoTerminalQuitting"
+name = "TerminalQuittingGames"
 
 [[lean_lib]]
-name = "CardozoBlockLimits"
+name = "BlockAverageLimits"
 
 [[lean_lib]]
-name = "CardozoUnitPrizePaths"
+name = "UnitPrizePathLimits"
 
 [[lean_lib]]
-name = "CardozoModifiedPerpetual"
+name = "PerpetualPayoffShift"
 
 [[lean_lib]]
-name = "CardozoQualitativeNormalization"
+name = "PrizeNormalization"
 
 [[lean_lib]]
-name = "CardozoQualitativeLottery"
+name = "WinnerSetLottery"
 
 [[lean_lib]]
 name = "QualitativeQuestions"
@@ -130,25 +130,25 @@ name = "QualitativeQuestions"
 name = "QualitativeBridge"
 
 [[lean_lib]]
-name = "CardozoQualitative"
+name = "QualitativeCounterexamples"
 
 [[lean_lib]]
-name = "CardozoDetQualDenominator"
+name = "RationalPrizeDenominator"
 
 [[lean_lib]]
-name = "CardozoMatchingEnforcement"
+name = "MatchingGameBound"
 
 [[lean_lib]]
-name = "CardozoDetQualGame"
+name = "DeterministicQualitativeGame"
 
 [[lean_lib]]
-name = "CardozoDetQualPayoff"
+name = "DeterministicQualitativePayoffs"
 
 [[lean_lib]]
-name = "CardozoDetQualObjectives"
+name = "DeterministicQualitativeObjectives"
 
 [[lean_lib]]
-name = "CardozoDetQualEnforcement"
+name = "DeterministicQualitativeIncentives"
 
 [[lean_lib]]
-name = "CardozoDetQualReduction"
+name = "DeterministicQualitativeCounterexamples"

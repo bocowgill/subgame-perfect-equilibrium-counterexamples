@@ -72,43 +72,9 @@
     "Cardozo.det_reachability_safety_spe_prescribed_false"
   ],
   "source_sha256": {
-    "CardozoAlgebra.lean": "13747b90474b73ebb9ddad8163153cfddae9d97f92c11080f149f6ae75974f27",
-    "CardozoAssemblyBase.lean": "7707c97f845345753bd9a7350f42d314a7273bb02e2f9ce1232878f7c7c2d43f",
-    "CardozoBlockLimits.lean": "dfc29dcc3f517f40434501ae0b8df4b05c12677469617945bdb328e4e791dca6",
-    "CardozoBootstrap.lean": "42803f99472a6fab5cac7b15e41ed6d8e751b254a5ed76e13b49c7a3dfaf0202",
-    "CardozoBridge.lean": "605a11e983b9f1ce81c9d8bb2ea8807f3eb812182bf4fb8ee78683f4aff04236",
-    "CardozoDetQualDenominator.lean": "1afdcabd8bf1f3d189c0b43047f629ebb4efd3c99cbb661b3d4391780d71094f",
-    "CardozoDetQualEnforcement.lean": "00110040558a2e29637978822fcbd6fd7f50f4fd9b6f07e7120c20b86cf86346",
-    "CardozoDetQualGame.lean": "eb57bae594aef4497eea63695f107595d08c04b91d04694cc1237d01d84d7b4f",
-    "CardozoDetQualObjectives.lean": "00d7266156fcc69c2d4a712e5564a9437fe2baeac54199a5eee4dd9321d3cea6",
-    "CardozoDetQualPayoff.lean": "8b26d62a99ed03d76c12ff36c954fa4db9d19c7602d7a7721fc9f0ce758f1621",
-    "CardozoDetQualReduction.lean": "837c74dfc5da67a38fb5b6f9da0ca26c4692cd9a6a25dbed3c82c259b736c8c0",
-    "CardozoDiscountBridge.lean": "d7b9dbe4eb6fc10160f1216a539d4fdad88a0875ff056e115287182e69ad40e4",
-    "CardozoExitLaw.lean": "c49f53cedc3bedaccd9c73a6fc4d6ad5d1ba61fb6eb4a980e2194a362d89ee7b",
-    "CardozoFinal.lean": "91d1a4a4d1af32fa582d6b989bce42d8cce4bd5ec708d9f9659af5c442912835",
-    "CardozoHighHazard.lean": "fe0226da44b2259edc441be84d968f0d98330082a41beca5af7be5cf7e7f0789",
-    "CardozoInterval.lean": "a4dad75eb18d1ee7de500e4cf305bfd49051953fb68f17a0f3900bcb4b2ad550",
-    "CardozoLimitRecursion.lean": "8c9d2959c4f2f73ad1f35d5a8eb842fd4467e8be5ba7d942c2ae92344ef13bee",
-    "CardozoMarked.lean": "9941d6c1acac05a59ef6bd3a9ec0ae00e6000a801eb13e12db3b6efcbee853db",
-    "CardozoMatchingEnforcement.lean": "d5c3d9016f41df6d53604e781036c3f38e87c884fa445b79ffd6abf5b4ee92b7",
-    "CardozoModifiedPerpetual.lean": "8ca5bbab1375ae0ede589b0942f31957ec7aabfe772e2ae978a3283014d149b0",
-    "CardozoPeriod.lean": "3fc511eb5d6a0ee13480379e02fba815c1799bae5d53e7c8ea90b9c169b4c2f9",
-    "CardozoPrelimAdapter.lean": "6063d6a47bf31d80f77cc2d005e43b59905b0a64b4537512276aa9fe7713cace",
-    "CardozoPrelimScalar.lean": "819616272bc8fe28b660e7439deda14c3ab2103e9d759d0f408f21248eaae1fc",
-    "CardozoProbability.lean": "7e0953b2e0f215c939d9ed48493226acd73210b96ff25ad8dbd1b158c14e54ec",
-    "CardozoQualitative.lean": "4cb1a3f9caa1b6e526888e1362a860c110b3bb9be02994798ea6d7db9cd734ed",
-    "CardozoQualitativeLottery.lean": "6b9a6f80cc323afe812f2f9ade89c0622bd58a6c2ff3919df1a2d052a2d2edfa",
-    "CardozoQualitativeNormalization.lean": "63eda5f8e2d3e0a042653a545dce592a3afd87bac5cfe32d46790a31917fefa7",
-    "CardozoRegret.lean": "8a9b33cb27a68375b2267c899c08e480dec48bb2daa0c1516d2d41f9b0af7586",
-    "CardozoRows.lean": "c1e58e2da4f227113c6847b4a3b00c8f814a8935490f8ab6dca63c2b9368b17a",
-    "CardozoSignedRecursive.lean": "4c597127a7b3424265f9892f732466af6ac7d204ad55fb11fca119ad5e9958aa",
-    "CardozoSmallPair.lean": "98981c4d42ced7f038c27dcc5e0e8a6066ad2fe28a95dc145746f95b2230d4d5",
-    "CardozoSmallPairBridge.lean": "458e3b6a4a30e6e8b44c1f0513ad5b7e1b87d7f2253ec255f61773d7872ef10e",
-    "CardozoStationaryOrdinary.lean": "8cda0238e1ffc5db1cf8f79c98440ab13025a2e8a18bdba5c75849ca8a25b9a3",
-    "CardozoTable.lean": "9e8a4e2c2c0753ae629fa230b303f21bc4e7b12383229581250c57d38f23a035",
-    "CardozoTerminalQuitting.lean": "fd6d0a6cb3d16da25d5a913cba5bae5bb11619b2804c8dcb2ae5692e1846bdec",
-    "CardozoUnitPrize.lean": "3fcb2c4b76323c6a0282081cba1e43e9740ec95684466527e2fefe004df104ca",
-    "CardozoUnitPrizePaths.lean": "9ba6302c5c75418c69a3605d569f314507a689b717d5a1b418448fe036655d9f",
+    "BlockAverageLimits.lean": "dfc29dcc3f517f40434501ae0b8df4b05c12677469617945bdb328e4e791dca6",
+    "CalendarIntervals.lean": "7213f3b22c660b78d1e6aadc225d2c3ca2486dca9a30cbff9755387020953e53",
+    "CalendarRegret.lean": "0303a169b5216a1d7d1e27395a5420f35c0b3face8f5a7e5a6a906e3ca22defb",
     "Challenge.lean": "2c86ea1bf591fd525c21c4effe0dc42a44354ca0fc527f3eedf8c7568d780f1f",
     "Deadline.lean": "0f2649afbcc3552e85812ff779783780ce006e838f421cc50bc8bed1475598c8",
     "DeterministicGame/BlockHistories.lean": "597c6fb6e2bb25833d430a69c332d8b65d5fee21c27891e60cd3bac9705c9b36",
@@ -119,7 +85,15 @@
     "DeterministicGame/FiniteTrajectory.lean": "777bfb863c6b98e38940e2b8a0945d5b4b890e7f04dc1e9d552fc9fd75766c68",
     "DeterministicGame/PrizeBlocks.lean": "73a2e7037b3c51343cacee6baa1e54ecd3fac1e08e88712c0078b602f587ce82",
     "DeterministicGame/UnitPrizeGame.lean": "4c4499d3772e519e4b694fabe714e312edc56c2fc10d9e8d18f42b4e6b382c68",
+    "DeterministicQualitativeCounterexamples.lean": "2af54df1ed1aadd76c5b169aa0591366263a21a806c0e3752e427ee897ca3678",
+    "DeterministicQualitativeGame.lean": "4ac3b4dd986eae91ff1fef6847d2bf2a0c1146052a97101977650e199348db1f",
+    "DeterministicQualitativeIncentives.lean": "41ff62c80aa42e2345f79029f5c599f3ae9675c1d25bccbbf10f49e9f7803bd8",
+    "DeterministicQualitativeObjectives.lean": "94f7ac1d094e0b6162f7f06b7bdccaa846852541351cfc59f5a8fde4ce13d500",
+    "DeterministicQualitativePayoffs.lean": "88b25819f350c6c5862cf263af5fc6a74c2a9490569b2274ebfe4f979693c519",
+    "DiscountedPayoffBridge.lean": "1198ba61574e9bb46aa65f0b47e83c107993cce2a0230a791b26c9dc624c4c60",
     "ExtendedQuestions.lean": "27f7bdb3aaba2d0644911cade753e391722aa26ba2a4a955488c1f76209181a2",
+    "FinalContradiction.lean": "2d2c1054e7bbfba7cf4b2effcb9978e28d0d9f3a84fc0b3250fae47475ee1613",
+    "FirstExitLaw.lean": "4e8dd400160cce1db332ce1c568315017692009dbc57a475b227922e05cc88c7",
     "FormalConjecturesForMathlib/GameTheory/StochasticGame/Basic.lean": "d271ae139ad1fc16158ac1e867bfb7741d1ac15b49ae95cd76fe9d4782b0a1a4",
     "FormalConjecturesForMathlib/GameTheory/StochasticGame/Equilibrium.lean": "633a760675932f7741200016d9382c4a1696538d56dba974a7ca592e1ebcfbc2",
     "FormalConjecturesForMathlib/GameTheory/StochasticGame/FiniteMemory.lean": "0325227b4698b7911a8ba6768142de484d85c9e54c6c29a304fee2ab758071b4",
@@ -128,347 +102,373 @@
     "FormalConjecturesForMathlib/Probability/BoundedPayoffs.lean": "37713d61d04d70f1f85905749fca902d74ba924f3c319e55310b4a4a1640ddf3",
     "FormalConjecturesForMathlib/Probability/Kernel/DiscreteTrajectory.lean": "3792ef669637c858d55eecf94fda3c2b34eb2feafcc6d888377219b241126dbb",
     "FormalConjecturesForMathlib/Probability/ProbabilityMassFunction/Observation.lean": "51f4ef494c645d75eb91035c9bb5f71a47671f7a3720bb64352d49d64be926dd",
+    "HighHazardBounds.lean": "91cbb584182a5df0dccf0ecb97858b9a121da291ea7e0eb1c4b8fd808710e4ec",
     "HistoryLaw.lean": "01c46a1957c028e064af316838771aecae1daf2381802920ad46c4101ecfc010",
-    "QualitativeBridge.lean": "c5d196957e34e82a344ee62f50b468476226fa5c8ada05d178b02e4225672ba8",
+    "MarkedIntervals.lean": "fc2666f0ae9193aa5c2966877d35d8d684e10b184a62a6a3f54c02529a102410",
+    "MatchingGameBound.lean": "d5c3d9016f41df6d53604e781036c3f38e87c884fa445b79ffd6abf5b4ee92b7",
+    "PeriodicCalendar.lean": "26afc8bc5813a7fbce620d4d13244204e4e91801ce945d2bf7ddfb25f33456ce",
+    "PeriodicPayoffBounds.lean": "fc614d6453754594f8d9fc457b693d841a5c4220a298a15ac56394e231ec54cf",
+    "PeriodicProfileExtraction.lean": "74f99af62a8828c5909f1c14028fa4fabbfc423ea88350a642c8d9561e541605",
+    "PerpetualPayoffShift.lean": "71e88afa7bf331132e13da827b93c22097c13f31a5ce1d32f8835eb49885bcbb",
+    "PreliminaryCalendarBounds.lean": "d13b16c58ad46b8b097cb52d63f1b10be3b8e4241fc6b86f6657f74f7e672c7a",
+    "PreliminaryScalarBounds.lean": "ba2d5699f8037e8c1c02aa36fed672eccdcf95a157dfd50c54f4c06f0642cefa",
+    "PrizeNormalization.lean": "b4732c769d5571100176567cf9462109c0dd6a2f66687fb78ed88a904edc0951",
+    "QualitativeBridge.lean": "b20a5f36796e465a677b60dce3c394f09e0b7b8977de5feaebaaa56dab79bc6f",
+    "QualitativeCounterexamples.lean": "85e37b04b180c4ab08bfdca134130d45837252d3199e15d52c68de5f9f265908",
     "QualitativeQuestions.lean": "96bf1889a7006ee59a90cdc92fc12aa1c55abf51156d22d8e6e3710a9e449df9",
-    "Solution.lean": "befa4788f76c51747f2d989424a2fb0468717dd00bea68a77d08f58cecce2520",
+    "QuittingIncentiveRows.lean": "0112be97d1ceff217bd89affd4e07d460ee829ebd6e18d812602b77526881ce9",
+    "QuittingPayoffArithmetic.lean": "34b6b96abaa842c0cd7d8182818e178fe96125383bd1a67d8f960430aae779c4",
+    "QuittingPayoffTable.lean": "9e8a4e2c2c0753ae629fa230b303f21bc4e7b12383229581250c57d38f23a035",
+    "QuittingProbabilities.lean": "de3253c9f2014720f29620cd2c02c26e6c8d44b295e9530263c9a74c39fd0209",
+    "RationalPrizeDenominator.lean": "9984faa830dc03ee0a54c97d6cd1eeec20b4cce5f422c94c986f3c6f51821449",
+    "SignedRecursiveCounterexample.lean": "2dfc5f557037351e561b64261d9442b6c41c16d73ff66dc1b1e6e51c2b5e65f6",
+    "SmallPairCalendarBridge.lean": "1944c06780c37eeea89bb6de1829af208742eaea8a2d1cc197f9e1387a15191a",
+    "SmallPairIntervals.lean": "ed484d5231e73471a1986eead8c4c431226dfb17a8ae9186e4073460e95292aa",
+    "Solution.lean": "bf9a0ed0dca23daf720d73b98dffba00db192f9a7b287b0d449cc56f795cd8e0",
+    "StationaryNashCounterexample.lean": "635d64c983d9cd29e483421dbca5433be594e6a284d953548f248cdc8b37ef9c",
+    "TerminalPayoffBridge.lean": "19d75d2d1fe065ba8657191ad56b6879cff04f717d1b7d27916f084875dcee4e",
+    "TerminalPayoffRecursion.lean": "dcb8bce7dfc088ec7215e11a04c170b6660529cffcfb49e55fda55270826a0ba",
+    "TerminalQuittingGames.lean": "809578189a8b5ab954dc2eba4926fb7e8bfe761982a885dcaadf60aab17a8084",
     "Transfer.lean": "59ecc6645f614d5306a285738baec79eaf624639320a40771e4a8b16aaa38cad",
-    "UniformBounds.lean": "ecb73a6754846f6acaa9bf3f9e22267a0a60bdfd4f0f87d2aa946398efe56ffc"
+    "UniformBounds.lean": "ecb73a6754846f6acaa9bf3f9e22267a0a60bdfd4f0f87d2aa946398efe56ffc",
+    "UnitPrizeCounterexample.lean": "dd5d644558e26b1a32d16a3c348055af3a7fe41588195ea3e3c1c5785b67e055",
+    "UnitPrizePathLimits.lean": "bbcfec70cbd2e7f94a3b87dadc22b0a090c4795abdf885b056a7b6d15e1eeec4",
+    "WinnerSetLottery.lean": "a4ce4e1a1519f37bf25e25592521f1a979cccc022c817107d02666b6ecfddae4"
   },
   "processes": [
     {
-      "module": "CardozoAlgebra",
-      "pid": 652,
-      "status": 0
-    },
-    {
-      "module": "CardozoAssemblyBase",
-      "pid": 906,
-      "status": 0
-    },
-    {
-      "module": "CardozoBlockLimits",
-      "pid": 983,
-      "status": 0
-    },
-    {
-      "module": "CardozoBootstrap",
-      "pid": 907,
-      "status": 0
-    },
-    {
-      "module": "CardozoBridge",
-      "pid": 842,
-      "status": 0
-    },
-    {
-      "module": "CardozoDetQualDenominator",
-      "pid": 4419,
-      "status": 0
-    },
-    {
-      "module": "CardozoDetQualEnforcement",
-      "pid": 5236,
-      "status": 0
-    },
-    {
-      "module": "CardozoDetQualGame",
-      "pid": 4842,
-      "status": 0
-    },
-    {
-      "module": "CardozoDetQualObjectives",
-      "pid": 5137,
-      "status": 0
-    },
-    {
-      "module": "CardozoDetQualPayoff",
-      "pid": 5008,
-      "status": 0
-    },
-    {
-      "module": "CardozoDetQualReduction",
-      "pid": 5337,
-      "status": 0
-    },
-    {
-      "module": "CardozoDiscountBridge",
-      "pid": 980,
-      "status": 0
-    },
-    {
-      "module": "CardozoExitLaw",
-      "pid": 836,
-      "status": 0
-    },
-    {
-      "module": "CardozoFinal",
-      "pid": 905,
-      "status": 0
-    },
-    {
-      "module": "CardozoHighHazard",
-      "pid": 908,
-      "status": 0
-    },
-    {
-      "module": "CardozoInterval",
-      "pid": 826,
-      "status": 0
-    },
-    {
-      "module": "CardozoLimitRecursion",
-      "pid": 864,
-      "status": 0
-    },
-    {
-      "module": "CardozoMarked",
-      "pid": 970,
-      "status": 0
-    },
-    {
-      "module": "CardozoMatchingEnforcement",
-      "pid": 4708,
-      "status": 0
-    },
-    {
-      "module": "CardozoModifiedPerpetual",
-      "pid": 2725,
-      "status": 0
-    },
-    {
-      "module": "CardozoPeriod",
-      "pid": 843,
-      "status": 0
-    },
-    {
-      "module": "CardozoPrelimAdapter",
-      "pid": 939,
-      "status": 0
-    },
-    {
-      "module": "CardozoPrelimScalar",
-      "pid": 920,
-      "status": 0
-    },
-    {
-      "module": "CardozoProbability",
-      "pid": 837,
-      "status": 0
-    },
-    {
-      "module": "CardozoQualitative",
-      "pid": 3254,
-      "status": 0
-    },
-    {
-      "module": "CardozoQualitativeLottery",
-      "pid": 2986,
-      "status": 0
-    },
-    {
-      "module": "CardozoQualitativeNormalization",
-      "pid": 2353,
-      "status": 0
-    },
-    {
-      "module": "CardozoRegret",
-      "pid": 825,
-      "status": 0
-    },
-    {
-      "module": "CardozoRows",
-      "pid": 661,
-      "status": 0
-    },
-    {
-      "module": "CardozoSignedRecursive",
-      "pid": 982,
-      "status": 0
-    },
-    {
-      "module": "CardozoSmallPair",
-      "pid": 940,
-      "status": 0
-    },
-    {
-      "module": "CardozoSmallPairBridge",
-      "pid": 960,
-      "status": 0
-    },
-    {
-      "module": "CardozoStationaryOrdinary",
-      "pid": 981,
-      "status": 0
-    },
-    {
-      "module": "CardozoTable",
-      "pid": 650,
-      "status": 0
-    },
-    {
-      "module": "CardozoTerminalQuitting",
-      "pid": 1009,
-      "status": 0
-    },
-    {
-      "module": "CardozoUnitPrize",
-      "pid": 1007,
-      "status": 0
-    },
-    {
-      "module": "CardozoUnitPrizePaths",
-      "pid": 1004,
-      "status": 0
-    },
-    {
-      "module": "Challenge",
-      "pid": 5352,
-      "status": 0
-    },
-    {
-      "module": "Deadline",
-      "pid": 862,
-      "status": 0
-    },
-    {
-      "module": "DeterministicGame.BlockHistories",
-      "pid": 986,
-      "status": 0
-    },
-    {
-      "module": "DeterministicGame.BlockKernels",
-      "pid": 999,
-      "status": 0
-    },
-    {
-      "module": "DeterministicGame.BlockMarginals",
-      "pid": 1000,
-      "status": 0
-    },
-    {
-      "module": "DeterministicGame.BlockPayoffs",
-      "pid": 1003,
-      "status": 0
-    },
-    {
-      "module": "DeterministicGame.BlockTurns",
-      "pid": 988,
-      "status": 0
-    },
-    {
-      "module": "DeterministicGame.FiniteTrajectory",
-      "pid": 987,
-      "status": 0
-    },
-    {
-      "module": "DeterministicGame.PrizeBlocks",
-      "pid": 984,
-      "status": 0
-    },
-    {
-      "module": "DeterministicGame.UnitPrizeGame",
-      "pid": 985,
-      "status": 0
-    },
-    {
-      "module": "ExtendedQuestions",
-      "pid": 979,
-      "status": 0
-    },
-    {
       "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.Basic",
-      "pid": 642,
-      "status": 0
-    },
-    {
-      "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.Equilibrium",
-      "pid": 646,
-      "status": 0
-    },
-    {
-      "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.FiniteMemory",
-      "pid": 841,
-      "status": 0
-    },
-    {
-      "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.Payoffs",
-      "pid": 645,
-      "status": 0
-    },
-    {
-      "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.SubgamePerfect",
-      "pid": 648,
+      "pid": 6524,
       "status": 0
     },
     {
       "module": "FormalConjecturesForMathlib.Probability.BoundedPayoffs",
-      "pid": 644,
+      "pid": 6525,
       "status": 0
     },
     {
-      "module": "FormalConjecturesForMathlib.Probability.Kernel.DiscreteTrajectory",
-      "pid": 840,
+      "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.Payoffs",
+      "pid": 6526,
       "status": 0
     },
     {
-      "module": "FormalConjecturesForMathlib.Probability.ProbabilityMassFunction.Observation",
-      "pid": 839,
+      "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.Equilibrium",
+      "pid": 6527,
       "status": 0
     },
     {
-      "module": "HistoryLaw",
-      "pid": 846,
+      "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.SubgamePerfect",
+      "pid": 6528,
       "status": 0
     },
     {
-      "module": "QualitativeBridge",
-      "pid": 3171,
+      "module": "QuittingPayoffTable",
+      "pid": 6530,
       "status": 0
     },
     {
-      "module": "QualitativeQuestions",
-      "pid": 3170,
+      "module": "QuittingPayoffArithmetic",
+      "pid": 6531,
       "status": 0
     },
     {
-      "module": "Solution",
-      "pid": 5351,
+      "module": "QuittingIncentiveRows",
+      "pid": 6532,
+      "status": 0
+    },
+    {
+      "module": "CalendarRegret",
+      "pid": 6544,
+      "status": 0
+    },
+    {
+      "module": "CalendarIntervals",
+      "pid": 6545,
+      "status": 0
+    },
+    {
+      "module": "FirstExitLaw",
+      "pid": 6582,
+      "status": 0
+    },
+    {
+      "module": "QuittingProbabilities",
+      "pid": 6621,
       "status": 0
     },
     {
       "module": "Transfer",
-      "pid": 838,
+      "pid": 6631,
+      "status": 0
+    },
+    {
+      "module": "FormalConjecturesForMathlib.Probability.ProbabilityMassFunction.Observation",
+      "pid": 6632,
+      "status": 0
+    },
+    {
+      "module": "FormalConjecturesForMathlib.Probability.Kernel.DiscreteTrajectory",
+      "pid": 6633,
+      "status": 0
+    },
+    {
+      "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.FiniteMemory",
+      "pid": 6634,
+      "status": 0
+    },
+    {
+      "module": "TerminalPayoffBridge",
+      "pid": 6635,
+      "status": 0
+    },
+    {
+      "module": "PeriodicCalendar",
+      "pid": 6636,
+      "status": 0
+    },
+    {
+      "module": "HistoryLaw",
+      "pid": 6667,
+      "status": 0
+    },
+    {
+      "module": "Deadline",
+      "pid": 6671,
       "status": 0
     },
     {
       "module": "UniformBounds",
-      "pid": 863,
+      "pid": 6672,
+      "status": 0
+    },
+    {
+      "module": "TerminalPayoffRecursion",
+      "pid": 6682,
+      "status": 0
+    },
+    {
+      "module": "FinalContradiction",
+      "pid": 6683,
+      "status": 0
+    },
+    {
+      "module": "PeriodicProfileExtraction",
+      "pid": 6692,
+      "status": 0
+    },
+    {
+      "module": "PeriodicPayoffBounds",
+      "pid": 6693,
+      "status": 0
+    },
+    {
+      "module": "HighHazardBounds",
+      "pid": 6695,
+      "status": 0
+    },
+    {
+      "module": "PreliminaryScalarBounds",
+      "pid": 6696,
+      "status": 0
+    },
+    {
+      "module": "PreliminaryCalendarBounds",
+      "pid": 6702,
+      "status": 0
+    },
+    {
+      "module": "SmallPairIntervals",
+      "pid": 6704,
+      "status": 0
+    },
+    {
+      "module": "SmallPairCalendarBridge",
+      "pid": 6713,
+      "status": 0
+    },
+    {
+      "module": "MarkedIntervals",
+      "pid": 6714,
+      "status": 0
+    },
+    {
+      "module": "ExtendedQuestions",
+      "pid": 6723,
+      "status": 0
+    },
+    {
+      "module": "DiscountedPayoffBridge",
+      "pid": 6724,
+      "status": 0
+    },
+    {
+      "module": "StationaryNashCounterexample",
+      "pid": 6725,
+      "status": 0
+    },
+    {
+      "module": "SignedRecursiveCounterexample",
+      "pid": 6726,
+      "status": 0
+    },
+    {
+      "module": "BlockAverageLimits",
+      "pid": 6731,
+      "status": 0
+    },
+    {
+      "module": "DeterministicGame.PrizeBlocks",
+      "pid": 6732,
+      "status": 0
+    },
+    {
+      "module": "DeterministicGame.UnitPrizeGame",
+      "pid": 6733,
+      "status": 0
+    },
+    {
+      "module": "DeterministicGame.BlockHistories",
+      "pid": 6734,
+      "status": 0
+    },
+    {
+      "module": "DeterministicGame.FiniteTrajectory",
+      "pid": 6743,
+      "status": 0
+    },
+    {
+      "module": "DeterministicGame.BlockTurns",
+      "pid": 6783,
+      "status": 0
+    },
+    {
+      "module": "DeterministicGame.BlockKernels",
+      "pid": 6784,
+      "status": 0
+    },
+    {
+      "module": "DeterministicGame.BlockMarginals",
+      "pid": 6785,
+      "status": 0
+    },
+    {
+      "module": "DeterministicGame.BlockPayoffs",
+      "pid": 6786,
+      "status": 0
+    },
+    {
+      "module": "UnitPrizePathLimits",
+      "pid": 6787,
+      "status": 0
+    },
+    {
+      "module": "UnitPrizeCounterexample",
+      "pid": 6803,
+      "status": 0
+    },
+    {
+      "module": "TerminalQuittingGames",
+      "pid": 6812,
+      "status": 0
+    },
+    {
+      "module": "PerpetualPayoffShift",
+      "pid": 6813,
+      "status": 0
+    },
+    {
+      "module": "PrizeNormalization",
+      "pid": 6814,
+      "status": 0
+    },
+    {
+      "module": "WinnerSetLottery",
+      "pid": 6815,
+      "status": 0
+    },
+    {
+      "module": "QualitativeQuestions",
+      "pid": 6817,
+      "status": 0
+    },
+    {
+      "module": "QualitativeBridge",
+      "pid": 6820,
+      "status": 0
+    },
+    {
+      "module": "QualitativeCounterexamples",
+      "pid": 6821,
+      "status": 0
+    },
+    {
+      "module": "RationalPrizeDenominator",
+      "pid": 6822,
+      "status": 0
+    },
+    {
+      "module": "DeterministicQualitativeGame",
+      "pid": 6823,
+      "status": 0
+    },
+    {
+      "module": "DeterministicQualitativePayoffs",
+      "pid": 6824,
+      "status": 0
+    },
+    {
+      "module": "MatchingGameBound",
+      "pid": 6825,
+      "status": 0
+    },
+    {
+      "module": "DeterministicQualitativeIncentives",
+      "pid": 6826,
+      "status": 0
+    },
+    {
+      "module": "DeterministicQualitativeObjectives",
+      "pid": 6827,
+      "status": 0
+    },
+    {
+      "module": "DeterministicQualitativeCounterexamples",
+      "pid": 6828,
+      "status": 0
+    },
+    {
+      "module": "Solution",
+      "pid": 6837,
+      "status": 0
+    },
+    {
+      "module": "Challenge",
+      "pid": 6838,
       "status": 0
     },
     {
       "module": "AuditChallenge",
-      "pid": 5365,
+      "pid": 6856,
       "status": 0
     },
     {
       "module": "export AuditChallenge",
-      "pid": 5366,
+      "pid": 6857,
       "status": 0
     },
     {
       "module": "AuditSolution",
-      "pid": 5368,
+      "pid": 6874,
       "status": 0
     },
     {
       "module": "export AuditSolution",
-      "pid": 5369,
+      "pid": 6875,
       "status": 0
     },
     {
       "module": "CompareExports",
-      "pid": 5371,
+      "pid": 6889,
       "status": 0
     }
   ],
@@ -542,7 +542,7 @@
     "Cardozo.unit_prize_all_criteria_false",
     "Cardozo.unit_prize_uniform_false"
   ],
-  "incremental_check_note": "The prior verified 55-module package remains valid for 53 unchanged source digests. Seven new modules and updated Solution and Challenge were verified serially, with 49 intentional Challenge theorem-hole warnings and no proof warnings. The final 49-target Comparator comparison passed; all 62 compiled source modules match the recorded source tree.",
+  "incremental_check_note": "Complete serial forced replay of all 62 source modules after renaming 37 modules by mathematical subject, including updated imports and library names. All source texts match the previous version after reversing module names. The 49 selected declaration names and statements remain unchanged. The final Comparator comparison passed. The 49 intentional Challenge theorem-hole warnings are the only warnings.",
   "further_consequence_declarations": [
     "Cardozo.ordinary_stationary_counterexample",
     "Cardozo.ordinary_stationary_existence_false",
@@ -568,7 +568,7 @@
     "unit_prize": "One six-player deterministic game, exact one prize per stage, all six all-start SPE evaluations and all profile classes. The fixed excluded tolerance is 1/(2*10^21)."
   },
   "independent_referee": "Fresh read-only mathematical and source-fidelity audit found no defects in the four implications from no_path_profile. It confirmed the all-start 20 explicit Econ-1 variants, four discounted-only corollaries and exact terminal SPE portion of Econ-10(d). It did not run a separate Lean build.",
-  "replay_command": "python3 scripts/check.py Solution Challenge",
+  "replay_command": "python3 scripts/check.py --force --seconds 240 Solution Challenge",
   "comparator_command": "python3 scripts/compare.py",
   "qualitative_consequence_declarations": [
     "Cardozo.binary_stage_prescribed_false",

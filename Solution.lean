@@ -1,16 +1,16 @@
 module
 
-public import CardozoAssemblyBase
-public import CardozoPrelimAdapter
-public import CardozoSmallPairBridge
-public import CardozoMarked
-public import CardozoDiscountBridge
-public import CardozoStationaryOrdinary
-public import CardozoSignedRecursive
-public import CardozoUnitPrize
-public import CardozoTerminalQuitting
-public import CardozoQualitative
-public import CardozoDetQualReduction
+public import PeriodicProfileExtraction
+public import PreliminaryCalendarBounds
+public import SmallPairCalendarBridge
+public import MarkedIntervals
+public import DiscountedPayoffBridge
+public import StationaryNashCounterexample
+public import SignedRecursiveCounterexample
+public import UnitPrizeCounterexample
+public import TerminalQuittingGames
+public import QualitativeCounterexamples
+public import DeterministicQualitativeCounterexamples
 
 @[expose] public section
 
