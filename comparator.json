@@ -34,7 +34,13 @@
     "Cardozo.stationary_joint_equilibrium_false",
     "Cardozo.markov_joint_equilibrium_false",
     "Cardozo.stationary_discounted_equilibrium_false",
-    "Cardozo.markov_discounted_equilibrium_false"
+    "Cardozo.markov_discounted_equilibrium_false",
+    "Cardozo.ordinary_stationary_counterexample",
+    "Cardozo.ordinary_stationary_existence_false",
+    "Cardozo.signed_recursive_counterexample",
+    "Cardozo.unit_prize_uniform_false",
+    "Cardozo.terminal_quitting_spe_false",
+    "Cardozo.unit_prize_all_criteria_false"
   ],
   "permitted_axioms": [
     "propext",

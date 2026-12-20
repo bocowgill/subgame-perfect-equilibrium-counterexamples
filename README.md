@@ -6,7 +6,7 @@ An important refinement of Nash equilibrium in stochastic games is subgame perfe
 
 [Formal Conjectures #7960](https://github.com/google-deepmind/formal-conjectures/issues/7960) and [PR #7968](https://github.com/google-deepmind/formal-conjectures/pull/7968) formulate eight existence questions of this kind, varying the payoff evaluation and the memory allowed for the equilibrium profile. Additional subgame-perfect variants are posed in [we-solve Econ-1(a)–(d)](https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/). Deviations are unrestricted throughout.
 
-We apply the example developed by Marcos Cardozo in [*Subgame perfect equilibria in finite quitting games*, Appendix C, Proposition 3 (2026)](https://arxiv.org/html/2612.27767v1#A3) to resolve 20 explicitly posed subgame-perfect existence questions and four discounted-only corollaries. This includes the eight original FC conjectures. A single ordinary quitting game with five players, two actions per player, and deterministic state transitions refutes each existence claim. We formalize the counterexample and its applications in Lean, using the stochastic-game definitions of the original questions.
+We apply the example developed by Marcos Cardozo in [*Subgame perfect equilibria in finite quitting games*, Appendix C, Proposition 3 (2026)](https://arxiv.org/html/2612.27767v1#A3) to resolve 20 explicitly posed subgame-perfect existence questions and four discounted-only corollaries. This includes the eight original FC conjectures. A single ordinary quitting game with five players, two actions per player, and deterministic state transitions refutes each of these existence claims. We also apply the example to the terminal subgame-perfect question in we-solve Econ-10(d), ordinary stationary Nash equilibrium, signed recursive games, and deterministic games awarding one unit prize per stage. We formalize the counterexample and its applications in Lean, using the stochastic-game definitions of the original questions.
 
 OpenAI Codex helped formalize the result in Lean.
 
@@ -29,22 +29,33 @@ The game has one live state and 31 permanent states, one for each nonempty set o
 
 The formal proof excludes all these profiles at $\varepsilon=1/(2\cdot10^{14})$. Cardozo's paper proves a regret lower bound of $10^{-14}$ for the selected parameters and a more general family of examples. Our formalization treats the fixed five-player instance and the smaller tolerance sufficient for the refutations.
 
+## Further consequences
+
+| Result | Scope |
+| --- | --- |
+| Terminal quitting-game subgame perfection | Negative answer to the terminal subgame-perfect part of [we-solve Econ-10(d)](https://we-solve.github.io/problems/ordinary-uniform-approximate-equilibria-in-quitting-games/), with the original first-exit payoff and perpetual continuation payoff, tested at every survival history. |
+| Ordinary stationary approximate Nash equilibrium | Failure of ordinary stationary payoff existence from the live initial state under all six evaluations, with unrestricted deviations. The stationarity restriction is on the witnessing profile. |
+| Signed recursive games | Failure of subgame-perfect existence under all six evaluations even when every live reward is zero. Absorbing rewards may have either sign. |
+| Deterministic games awarding one unit prize per stage | Failure of subgame-perfect existence for all six evaluations and all profile classes in the table. An affine normalization and exact finite prize schedule give one six-player game with deterministic transitions, nonnegative rewards, and exactly one unit awarded every stage. The sixth player has only one action. |
+
+The terminal question is an additional explicitly posed problem. The other entries are consequences of the same underlying counterexample. We make no priority claim for previously known forms of stationary ordinary nonexistence. The prize schedule uses the history embedding and deviation transfer of the related [deterministic-game reduction](https://github.com/bocowgill/deterministic-game-reduction/tree/e9a0f5e69cf0c16140c53b5ef0776ae6935b7f11), extended here to all feasible source histories. The prize game's excluded tolerance is $1/(2\cdot10^{21})$.
+
 ## Related open questions
 
 Moustakas's [*Topological recurrence and approximate equilibria in absorbing games*, p. 35 (2026)](https://hexagonmath.org/pdf/2612.02549v1#page=35) asks about periodic subgame-perfect approximation in exit games with a fixed perpetual payoff. Cardozo explicitly answers that question negatively in his introduction. The ordinary-quitting counterexample theorem here formalizes the same obstruction using the FC history law and the fixed perpetual payoff vector. The narrower question in [Otte (2026), p. 34](https://hexagonmath.org/pdf/2612.02039v1#page=34) concerns the payoff restrictions of Ashkenazi-Golan, Krasikov, Rainer and Solan (2026). Cardozo's Theorem 1(ii) gives an affirmative answer under their restriction. The positive theorem is outside the scope of this formalization.
 
-Our result concerns subgame-perfect refinements. The ordinary Nash payoff existence questions, rate-specific equilibria, and the distinct finite-deviation selection criterion Econ-1(e) are outside its scope.
+The unrestricted ordinary Nash payoff existence questions, rate-specific equilibria, and the distinct finite-deviation selection criterion Econ-1(e) are outside the scope of these results.
 
 ## Lean formalization
 
-- [Challenge.lean](Challenge.lean) contains the 24 individually named all-start refutations and nine supporting declarations, including the eight exact FC negations. It reproduces the relevant FC definitions with Mathlib imports and states the additional payoff and strategy-class variants.
-- [Solution.lean](Solution.lean) proves all 33 declarations. [CardozoTable.lean](CardozoTable.lean) defines the actual game. [CardozoDiscountBridge.lean](CardozoDiscountBridge.lean) proves the Abel limit and transfer from prescribed-start subgame incentives. [ExtendedQuestions.lean](ExtendedQuestions.lean) states the additional definitions.
+- [Challenge.lean](Challenge.lean) contains the 24 individually named all-start refutations and fifteen supporting and further-consequence declarations, including the eight exact FC negations. It reproduces the relevant FC definitions with Mathlib imports and states the additional payoff and strategy-class variants.
+- [Solution.lean](Solution.lean) proves all 39 declarations. [CardozoTable.lean](CardozoTable.lean) defines the actual game. [CardozoDiscountBridge.lean](CardozoDiscountBridge.lean) proves the Abel limit and transfer from prescribed-start subgame incentives. [ExtendedQuestions.lean](ExtendedQuestions.lean) states the additional definitions. [CardozoTerminalQuitting.lean](CardozoTerminalQuitting.lean), [CardozoStationaryOrdinary.lean](CardozoStationaryOrdinary.lean), [CardozoSignedRecursive.lean](CardozoSignedRecursive.lean) and [CardozoUnitPrize.lean](CardozoUnitPrize.lean) prove the further consequences.
 - [Proof overview](PROOF.md) explains the reconstruction and the implications in the original game model.
-- [Comparator configuration](comparator.json) selects the 24 headline refutations and nine supporting declarations together.
+- [Comparator configuration](comparator.json) selects the 24 headline refutations and fifteen supporting and further-consequence declarations together.
 - [Reproduction instructions](REPLAY.md) document the pinned toolchain and checks.
 
 The source definitions are pinned to `d860b206163d47532efabe7ad8caa4ec4ba69a9d`, the head of PR #7968. The development preserves the original order of the payoff, tolerance, profile and horizon quantifiers. The new definitions use a payoff vector before the tolerance and allow the profile to depend on the tolerance. The subgame tests retain the entire history, including profile-null histories.
 
-The complete development passed a serial Lean 4.35.0 replay. All 33 selected declarations depend transitively only on `propext`, `Classical.choice`, and `Quot.sound`. The bundled Comparator accepted their separately exported compiled statement closures. [Verification record](verification.json)
+The development passed serial Lean 4.35.0 checks, including the exact block payoff relation and pathwise and discounted limits for the prize game. All 39 selected declarations depend transitively only on `propext`, `Classical.choice`, and `Quot.sound`. The bundled Comparator accepted their separately exported compiled statement closures. [Verification record](verification.json)
 
 The original counterexample is due to Marcos Cardozo. The formalization and application to these specified conjectures are the contribution of this repository.

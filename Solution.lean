@@ -5,6 +5,10 @@ public import CardozoPrelimAdapter
 public import CardozoSmallPairBridge
 public import CardozoMarked
 public import CardozoDiscountBridge
+public import CardozoStationaryOrdinary
+public import CardozoSignedRecursive
+public import CardozoUnitPrize
+public import CardozoTerminalQuitting
 
 @[expose] public section
 
@@ -322,5 +326,53 @@ theorem markov_discounted_equilibrium_false :
 #print axioms markov_joint_equilibrium_false
 #print axioms stationary_discounted_equilibrium_false
 #print axioms markov_discounted_equilibrium_false
+
+theorem ordinary_stationary_counterexample :
+    ∃ (r : (Fin 5 → Bool) → Fin 5 → ℝ) (ε : ℝ), 0 < ε ∧
+      ∀ (e : EvaluationCriterion) (σ : (ordinaryQuittingGame r).Profile),
+        (ordinaryQuittingGame r).WitnessKind .stationary σ →
+        ¬ (ordinaryQuittingGame r).IncentivesAt e
+          (Game.History.initial (fun _ ↦ false)) σ ε :=
+  ordinary_stationary_counterexample_of_no_path no_path_profile
+
+theorem ordinary_stationary_existence_false (e : EvaluationCriterion) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S), ∃ v : I → ℝ, ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.WitnessKind .stationary σ ∧ G.ApproximationAt e s σ v ε ∧
+          G.IncentivesAt e (Game.History.initial s) σ ε) :=
+  ordinary_stationary_existence_false_of_no_path no_path_profile e
+
+theorem signed_recursive_counterexample :
+    ∃ (r : (Fin 5 → Bool) → Fin 5 → ℝ) (ε : ℝ),
+      0 < ε ∧ r (fun _ ↦ false) = 0 ∧
+      ∀ (e : EvaluationCriterion) (σ : (ordinaryQuittingGame r).Profile),
+        ¬ (ordinaryQuittingGame r).SubgameFrom e (fun _ ↦ false) σ ε :=
+  signed_recursive_of_no_path no_path_profile
+
+theorem unit_prize_uniform_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S), DeterministicGame.HasDeterministicTransitions G →
+      DeterministicGame.HasUnitPrize G → G.HasEvaluationPayoffs .cesaro .unrestricted) :=
+  unit_prize_uniform_false_of_no_path no_path_profile
+
+#print axioms ordinary_stationary_counterexample
+#print axioms ordinary_stationary_existence_false
+#print axioms signed_recursive_counterexample
+#print axioms unit_prize_uniform_false
+
+theorem terminal_quitting_spe_false :
+    ¬ (∀ m : ℕ, 2 ≤ m → ∀ (r : (Fin m → Bool) → Fin m → ℝ) (ε : ℝ),
+      0 < ε → ∃ p : QuittingCalendar m, QuittingTerminalSPE r p ε) :=
+  terminal_quitting_spe_false_of_no_path_profile no_path_profile
+
+#print axioms terminal_quitting_spe_false
+
+theorem unit_prize_all_criteria_false (e : EvaluationCriterion) (kind : ProfileKind) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S), DeterministicGame.HasDeterministicTransitions G →
+      DeterministicGame.HasUnitPrize G → G.HasEvaluationPayoffs e kind) :=
+  unit_prize_all_criteria_false_of_no_path no_path_profile e kind
+
+#print axioms unit_prize_all_criteria_false
 
 end Cardozo

@@ -312,9 +312,62 @@ The result `ordinary_quitting_counterexample` fixes the ordinary quitting-game t
 
 Moustakas asks in [*Topological recurrence and approximate equilibria in absorbing games*, §8.6, p. 35](https://hexagonmath.org/pdf/2612.02549v1#page=35) whether, after fixing a perpetual vector, every finite exit game has a periodic subgame-perfect approximate equilibrium. Cardozo identifies the negative answer in his [introduction and Proposition 3](https://arxiv.org/html/2612.27767v1#A3). An ordinary quitting game is an exit game with one quit action per player and certain absorption after any quit. The theorem `ordinary_quitting_counterexample` certifies this class and the perpetual vector, with failure against all independent behavioral profiles at a fixed tolerance. The periodic Markov corollary consequently applies. The related question in [Otte, *Periodic approximate equilibria in n-player quitting games*, p. 34](https://hexagonmath.org/pdf/2612.02039v1#page=34) is in the restricted setting of Ashkenazi-Golan et al. (2026), where every player strictly prefers quitting alone to perpetual continuation. Cardozo's Theorem 1(ii) answers that restricted question affirmatively. The formal counterexample concerns unrestricted payoffs.
 
-The source for the additional evaluation/start/memory combinations is [we-solve Econ-1(b), (d)](https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/). The eight original FC #7960 statements are retained exactly. The additional declarations concern subgame perfection under uniform discounting, joint evaluations, and prescribed starts and restricted profile classes. Their quantifiers preserve a single profile across every sufficiently long horizon or sufficiently small positive rate at each tolerance. Ordinary Nash payoff existence and the separate finite-deviation selection problem Econ-1(e) lie outside this proof.
+The source for the additional evaluation/start/memory combinations is [we-solve Econ-1(b), (d)](https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/). The eight original FC #7960 statements are retained exactly. The additional declarations concern subgame perfection under uniform discounting, joint evaluations, and prescribed starts and restricted profile classes. Their quantifiers preserve a single profile across every sufficiently long horizon or sufficiently small positive rate at each tolerance. Unrestricted ordinary Nash payoff existence and the separate finite-deviation selection problem Econ-1(e) lie outside this proof.
 
 
 ### Individually named all-start refutations
 
 The Comparator includes the 24 explicit combinations of the six evaluation criteria with unrestricted, finite-memory, stationary and Markov witnesses. The first five evaluation criteria supply 20 variants asked in Econ-1(a)–(d), including the eight original FC #7960 declarations. Uniform normalized discounting by itself supplies four corollaries. The 24 statements use a single counterexample. The general all-start and prescribed-start results and the periodic Markov result are selected separately as supporting declarations, without counting them as additional questions in this table.
+
+
+## Four further consequences
+
+### Terminal quitting-game subgame perfection (Econ-10(d))
+
+The stopping-time formulation in [we-solve Econ-10(d)](https://we-solve.github.io/problems/ordinary-uniform-approximate-equilibria-in-quitting-games/) uses independent quitting probabilities after each survival history. Write $p_{t,i}(a_i)$ for the mixed action probabilities at date $t$, where $a_i$ is either wait or quit. For a fixed survival history of length $n$, let
+$$
+ w_t(a)=\prod_i p_{t,i}(a_i),\qquad
+ R_{n,k}=\prod_{j<k} w_{n+j}(0).
+$$
+Here $0$ denotes unanimous waiting. The probability of first exit with a nonempty quitter set $a$ is
+$$
+ m_n(a)=\sum_{k\ge0} R_{n,k}w_{n+k}(a).
+$$
+The expected stopping-time payoff is
+$$
+ U_i(n)=\sum_{a\ne0}m_n(a)r_i(a)
+       +\left(1-\sum_{a\ne0}m_n(a)\right)r_i(0).
+$$
+These definitions are formalized in [CardozoTerminalQuitting.lean](CardozoTerminalQuitting.lean). The finite first-exit masses increase and their sum is $1-R_{n,k}$ at truncation $k$. The finite terminal reward is the permanent prize at first exit, or the perpetual prize if the truncation survives. Its limit is $U_i(n)$. The proof connects it to the actual FC trajectory law and its expected pathwise limit. Any behavioral quitting calendar is implementable by using its date-$n$ prescriptions at the feasible all-wait history of length $n$. Any deviation at such a history induces a unilateral calendar replacement. Every live history has this form, and after absorption all actions have the same payoff. Consequently a terminal $\varepsilon$-SPE would satisfy the already excluded FC pathwise-liminf subgame incentives at $\varepsilon=10^{-14}/2$. The theorem `terminal_quitting_spe_false` refutes the universal existence question for arbitrary finite numbers of at least two players using the five-player witness.
+
+### Ordinary stationary Nash equilibrium
+
+Suppose an independently randomized stationary profile meets the ordinary terminal regret bound from the live state. At every surviving date $n$, the rivals use the same mixed actions as at date zero. Transplant any behavioral continuation deviation starting at date $n$ to the root, using at date $k$ the prescribed action distribution at the live history of length $n+k$. The shifted sequence of independent action laws is identical. All finite terminal truncations, and hence their limits, agree between the transplanted root deviation and the original continuation. The honest stationary terminal payoff is also independent of the survival date. The root inequality therefore gives the terminal inequality at every feasible live history. Permanent histories automatically satisfy it. This contradicts the fixed-tolerance obstruction. Each of the six ordinary criteria implies the root terminal inequality by the convergence already proved, including uniform discounting and joint uniformity. [CardozoStationaryOrdinary.lean](CardozoStationaryOrdinary.lean) formalizes this argument with unrestricted deviations. The result restricts the equilibrium witnesses to stationary profiles and does not assert priority over earlier stationary nonexistence examples.
+
+### Signed recursive games
+
+Replace every payoff to player $i$ by $r'_i(s)=r_i(s)-r_i(0)$. The live reward is identically zero. The state transition law, feasible histories, behavioral profiles and admissible deviations are unchanged under the explicit history conversion in [CardozoSignedRecursive.lean](CardozoSignedRecursive.lean). For each positive horizon the corresponding expected average is shifted by $-r_i(0)$, and the same equality holds for any positive normalized discount rate below one because the discounted weights sum to one. The pathwise limits and their expectations shift by the same constant. Thus every gain from deviation is preserved. The translated example refutes all six subgame-perfect criteria, including from a prescribed live start. For example, player 0 receives $0-1=-1$ on a sole exit by player 0, so the example has a negative absorbing reward.
+
+### Deterministic games with exactly one unit prize per stage
+
+Normalize the original rewards using
+$$
+ \widehat r_i(s)=\frac{r_i(s)+10^6}{10^7}.
+$$
+The rational table satisfies $|r_i(s)|\le10^6$ and $200r_i(s)$ is integral. Put $D=2\cdot10^9$. Then
+$$
+ c_i(s)=D\widehat r_i(s)=200(r_i(s)+10^6)
+$$
+is a nonnegative integer at most $4\cdot10^8$. With the five original players, $\sum_i c_i(s)\le D$. Add a passive sixth player with one action and give it $D-\sum_i c_i(s)$ prize slots. This defines a deterministic schedule of $D$ unit prizes for each source state.
+
+At a block boundary the five original players simultaneously choose their source actions. The residual claimant has its forced action. Each of the following $D-1$ stages has forced actions for all players. The public state records the source state, realized source action vector and the slot. At the end of the block the deterministic source successor becomes the next block boundary. This decision-first schedule uses the same complete-block rewards as choosing the source action at the last slot. The state reward in the source depends only on the source state. The formalization uses public decision-first blocks and their actual recorded histories.
+
+Every feasible source history embeds by inserting the forced prize slots. Decoding removes the slots and recovers the source history exactly, so this embedding is injective. An arbitrary prize-game behavioral profile $\pi$ projects to a source profile $\sigma$ by reading the players' mixed actions at the embedded decision histories. For every source deviation $\tau_i$ there is a prize-game deviation which equals $\tau_i$ at all embedded decision histories and can be defined arbitrarily elsewhere. Projection commutes with the unilateral revision. The action law at a decision boundary is the product of the source mixed actions and the dummy's point mass. The subsequent padding laws are point masses. Thus the law of each source turn, from any feasible source history including a profile-null history, maps to the actual marginal law at each phase of the corresponding block. Summing those marginal identities and the exact integer entitlements gives, for every $N\ge1$,
+$$
+ \gamma_i^{ND}(E(h),\pi)=\frac{\gamma_i^N(h,\sigma)+10^6}{10^7}.
+$$
+The same identity holds after every lifted deviation. This is checked in [DeterministicGame/BlockPayoffs.lean](DeterministicGame/BlockPayoffs.lean) and [CardozoUnitPrize.lean](CardozoUnitPrize.lean), extending the complete-block construction in the related [deterministic-game reduction](https://github.com/bocowgill/deterministic-game-reduction/tree/e9a0f5e69cf0c16140c53b5ef0776ae6935b7f11) to arbitrary encoded start histories.
+
+The realized prize path almost surely follows coherent source turns at block starts, with forced phases in each block. The source state is eventually constant, whether play remains live forever or absorbs. The block reward totals depend only on the source state and are eventually constant as well. Hence complete-block trajectory averages converge, and the incomplete final block contributes a vanishing error because rewards are bounded and $D$ is fixed. Bounded convergence gives equality of the limiting expected average and the expected pathwise limit. The affine complete-block relation identifies that limit with the normalized source terminal value. Abel summation gives the same limit for normalized discounted payoffs as the rate tends to zero. These steps are checked in [CardozoUnitPrizePaths.lean](CardozoUnitPrizePaths.lean) and [CardozoBlockLimits.lean](CardozoBlockLimits.lean).
+
+For any of the six evaluations, take a purported subgame-perfect profile at tolerance $\eta=10^{-14}/(2\cdot10^7)=1/(2\cdot10^{21})$. For each fixed source history and lifted deviation, the limit comparison under subgame perfection on the enlarged game gives a terminal gain at most $\eta$. Undoing the positive affine scale gives a source gain at most $10^7\eta=10^{-14}/2$. Complete-block comparisons are available at all sufficiently large multiples of $D$ whenever the criterion is uniform in horizons, and the rate threshold precedes all sufficiently small positive rates whenever the criterion is uniform in discounting. Every source history maps to a tested feasible prize-game history. The resulting source profile contradicts `no_path_profile`. The same enlarged six-player finite game thus refutes every evaluation. The declarations `unit_prize_uniform_false` and `unit_prize_all_criteria_false` use the actual finite-game payoff existence statements, including all behavioral profiles. The latter also covers every restricted profile class.

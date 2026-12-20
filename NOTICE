@@ -1,6 +1,6 @@
 Counterexamples to subgame-perfect equilibrium payoff existence in finite stochastic games
 
-Lean formalization and application to the eight FC statements:
+Lean formalization and application to the FC statements and further consequences:
 Bo Cowgill (2026).
 
 The original counterexample is due to Marcos Cardozo, Subgame perfect equilibria
@@ -13,7 +13,11 @@ Copyright 2026 The Formal Conjectures Authors. Apache License, Version 2.0.
 HistoryLaw.lean and Deadline.lean contain lemmas adapted from
 bocowgill/deterministic-game-reduction at commit
 29c4025df417d53bd266f7e64bb716fd3de73a39 (Apache-2.0).
+The eight modules in DeterministicGame/ reuse the unit-prize construction at
+e9a0f5e69cf0c16140c53b5ef0776ae6935b7f11 (Apache-2.0). BlockPayoffs.lean
+is generalized to arbitrary encoded feasible histories.
 
-The additional equilibrium formulations are adapted from we-solve Econ-1,
+The additional equilibrium formulations are adapted from we-solve Econ-1 and Econ-10,
 Equilibrium payoffs in finite multiplayer stochastic games, CC BY 4.0.
 https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/
+https://we-solve.github.io/problems/ordinary-uniform-approximate-equilibria-in-quitting-games/

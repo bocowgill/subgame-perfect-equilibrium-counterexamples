@@ -91,3 +91,25 @@ name = "ExtendedQuestions"
 
 [[lean_lib]]
 name = "CardozoDiscountBridge"
+
+[[lean_lib]]
+name = "DeterministicGame"
+globs = ["DeterministicGame.+"]
+
+[[lean_lib]]
+name = "CardozoStationaryOrdinary"
+
+[[lean_lib]]
+name = "CardozoSignedRecursive"
+
+[[lean_lib]]
+name = "CardozoUnitPrize"
+
+[[lean_lib]]
+name = "CardozoTerminalQuitting"
+
+[[lean_lib]]
+name = "CardozoBlockLimits"
+
+[[lean_lib]]
+name = "CardozoUnitPrizePaths"

@@ -557,6 +557,19 @@ def SubgameMean (σ : G.Profile) (ε : ℝ) : Prop :=
 
 end StochasticGame.Game
 
+namespace DeterministicGame
+
+variable {I S : Type} (G : StochasticGame.Game I S)
+
+def HasDeterministicTransitions : Prop :=
+  ∀ s a, ∃ t, G.transition s a = PMF.pure t
+
+noncomputable def HasUnitPrize : Prop := by
+  classical
+  exact ∀ s a, ∃ i, ∀ j, G.reward j s a = if j = i then 1 else 0
+
+end DeterministicGame
+
 namespace Cardozo
 
 open StochasticGame
@@ -762,6 +775,44 @@ namespace Cardozo
 
 open StochasticGame
 
+noncomputable section
+open scoped BigOperators Classical Topology
+
+/-- Conditional independent mixed actions on the unique survival history at each date. -/
+abbrev QuittingCalendar (m : ℕ) := ℕ → Fin m → PMF Bool
+
+def quittingWeight {m : ℕ} (p : QuittingCalendar m) (t : ℕ) (a : Fin m → Bool) : ℝ :=
+  ∏ i, (p t i (a i)).toReal
+
+def quittingSurvival {m : ℕ} (p : QuittingCalendar m) (n k : ℕ) : ℝ :=
+  ∏ j ∈ Finset.range k, quittingWeight p (n+j) (fun _ ↦ false)
+
+def quittingPartialMass {m : ℕ} (p : QuittingCalendar m) (n k : ℕ) (a : Fin m → Bool) : ℝ :=
+  if a = (fun _ ↦ false) then 0 else
+    ∑ j ∈ Finset.range k, quittingSurvival p n j * quittingWeight p (n+j) a
+
+/-- Probability of the first quitter set, summed over all finite first-exit dates. -/
+def quittingMass {m : ℕ} (p : QuittingCalendar m) (n : ℕ) (a : Fin m → Bool) : ℝ :=
+  ⨆ k : ℕ, quittingPartialMass p n k a
+
+/-- Expected terminal prize, including the payoff on the event of perpetual continuation. -/
+def quittingTerminalPayoff {m : ℕ} (r : (Fin m → Bool) → Fin m → ℝ)
+    (p : QuittingCalendar m) (n : ℕ) (i : Fin m) : ℝ :=
+  (∑ a, quittingMass p n a * r a i) +
+    (1 - ∑ a, quittingMass p n a) * r (fun _ ↦ false) i
+
+def quittingRevise {m : ℕ} (p : QuittingCalendar m) (i : Fin m) (q : ℕ → PMF Bool) :
+    QuittingCalendar m := fun n ↦ Function.update (p n) i (q n)
+
+/-- Every survival history is tested against every unilateral behavioral deviation. -/
+def QuittingTerminalSPE {m : ℕ} (r : (Fin m → Bool) → Fin m → ℝ)
+    (p : QuittingCalendar m) (ε : ℝ) : Prop :=
+  ∀ (n : ℕ) (i : Fin m) (q : ℕ → PMF Bool),
+    quittingTerminalPayoff r (quittingRevise p i q) n i ≤ quittingTerminalPayoff r p n i + ε
+
+end
+
+
 theorem ordinary_quitting_counterexample :
     ∃ (r : (Fin 5 → Bool) → Fin 5 → ℝ) (ε : ℝ),
       0 < ε ∧ r (fun _ ↦ false) = (fun i ↦ if i = 0 then 1 else -1) ∧
@@ -889,6 +940,45 @@ theorem stationary_discounted_equilibrium_false :
 theorem markov_discounted_equilibrium_false :
     ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
       G.HasEvaluationPayoffs .discounted .markov) := by
+  sorry
+
+theorem ordinary_stationary_counterexample :
+    ∃ (r : (Fin 5 → Bool) → Fin 5 → ℝ) (ε : ℝ), 0 < ε ∧
+      ∀ (e : EvaluationCriterion) (σ : (ordinaryQuittingGame r).Profile),
+        (ordinaryQuittingGame r).WitnessKind .stationary σ →
+        ¬ (ordinaryQuittingGame r).IncentivesAt e
+          (Game.History.initial (fun _ ↦ false)) σ ε := by
+  sorry
+
+theorem ordinary_stationary_existence_false (e : EvaluationCriterion) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S), ∃ v : I → ℝ, ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.WitnessKind .stationary σ ∧ G.ApproximationAt e s σ v ε ∧
+          G.IncentivesAt e (Game.History.initial s) σ ε) := by
+  sorry
+
+theorem signed_recursive_counterexample :
+    ∃ (r : (Fin 5 → Bool) → Fin 5 → ℝ) (ε : ℝ),
+      0 < ε ∧ r (fun _ ↦ false) = 0 ∧
+      ∀ (e : EvaluationCriterion) (σ : (ordinaryQuittingGame r).Profile),
+        ¬ (ordinaryQuittingGame r).SubgameFrom e (fun _ ↦ false) σ ε := by
+  sorry
+
+theorem unit_prize_uniform_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S), DeterministicGame.HasDeterministicTransitions G →
+      DeterministicGame.HasUnitPrize G → G.HasEvaluationPayoffs .cesaro .unrestricted) := by
+  sorry
+
+theorem terminal_quitting_spe_false :
+    ¬ (∀ m : ℕ, 2 ≤ m → ∀ (r : (Fin m → Bool) → Fin m → ℝ) (ε : ℝ),
+      0 < ε → ∃ p : QuittingCalendar m, QuittingTerminalSPE r p ε) := by
+  sorry
+
+theorem unit_prize_all_criteria_false (e : EvaluationCriterion) (kind : ProfileKind) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S), DeterministicGame.HasDeterministicTransitions G →
+      DeterministicGame.HasUnitPrize G → G.HasEvaluationPayoffs e kind) := by
   sorry
 
 end Cardozo

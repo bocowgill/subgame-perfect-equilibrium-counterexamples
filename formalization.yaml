@@ -16,6 +16,10 @@ project:
     periodic Markov witnesses. The original eight declarations use the precise
     game and payoff definitions in PR #7968. The periodic-exit-game question
     of Moustakas also has a negative answer, as Cardozo establishes.
+    Further proved applications cover the terminal subgame-perfect question in
+    we-solve Econ-10(d), ordinary stationary Nash nonexistence, zero-live-reward
+    signed recursive games, and deterministic one-unit-prize games. The
+    deterministic prize game refutes the same six subgame-perfect criteria.
   authors: ["Bo Cowgill"]
   license: "Apache-2.0"
   responsible_maintainers: ["Bo Cowgill"]
@@ -46,6 +50,12 @@ sources:
     license: "CC-BY-4.0"
     relationship: "background"
     note: "Source of the joint Cesàro–discounted, prescribed-start, and stationary/Markov/finite-memory subgame-perfect variants. FC #7960 gives the eight original precise formulations."
+  - title: "Ordinary and uniform approximate equilibria in quitting games"
+    id: "https://we-solve.github.io/problems/ordinary-uniform-approximate-equilibria-in-quitting-games/"
+    type: "open problem"
+    license: "CC-BY-4.0"
+    relationship: "adapts"
+    note: "Formal research question item 4 asks for terminal approximate subgame perfection after every finite survival history. The terminal model includes the perpetual payoff and all independent behavioral deviations."
   - title: "Topological recurrence and approximate equilibria in absorbing games"
     authors: ["Dimitris Moustakas"]
     id: "https://hexagonmath.org/2612.02549v1"
@@ -63,19 +73,26 @@ sources:
 related_formalizations:
   - id: "https://github.com/bocowgill/deterministic-game-reduction/tree/29c4025df417d53bd266f7e64bb716fd3de73a39"
     relationship: "builds-on"
-    note: "HistoryLaw and Deadline adapt finite-history payoff recursion and best-response lemmas from this Apache-2.0 development."
+    note: "HistoryLaw and Deadline adapt finite-history payoff recursion and best-response lemmas from this Apache-2.0 development.
+  - id: "https://github.com/bocowgill/deterministic-game-reduction/tree/e9a0f5e69cf0c16140c53b5ef0776ae6935b7f11"
+    relationship: "builds-on"
+    note: "The eight DeterministicGame modules reuse its unit-prize construction, with complete-block payoffs generalized to all encoded feasible histories.""
 status:
   scope: >-
-    The Comparator selects 24 individually named all-start refutations and nine
-    supporting declarations. The 24 cover six payoff evaluations and four
+    The Comparator selects 24 individually named all-start refutations and fifteen
+    supporting and further-consequence declarations. The 24 cover six payoff evaluations and four
     profile classes, including the eight exact negative answers to FC #7960.
     The supporting declarations certify an ordinary-quitting-game obstruction
     for every evaluation, general all-start and prescribed-start refutations
     for five profile classes, and further stationary, Markov and periodic Markov
-    consequences. The game has five players and deterministic
+    consequences. Six further declarations establish terminal quitting-game
+    subgame-perfect nonexistence, ordinary stationary nonexistence, signed
+    recursive subgame-perfect nonexistence and deterministic one-unit-prize
+    subgame-perfect nonexistence. The last two hold under all six criteria.
+    The original game has five players and deterministic
     transitions. It uses the full class of independent behavioral strategies
     and unilateral behavioral deviations. The formalized tolerance is
-    1/(2*10^14). The larger parameter family and sharper quantitative bound
+    1/(2*10^14). The unit-prize game has six players, a passive residual claimant, deterministic transitions, exact block awards and tolerance 1/(2*10^21). The larger parameter family and sharper quantitative bound
     in Proposition 3 are outside this formalization.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -96,7 +113,11 @@ fidelity:
     matcher were aligned during the port, preserving the history and memory
     equations. The fixed tolerance is half the bound stated in the
     paper. The other parameters and player counts of Proposition 3 are outside
-    the checked scope.
+    the checked scope. The terminal quitting-game declarations use first-exit
+    mass and the residual probability of perpetual survival. Signed recursion
+    subtracts the live payoff from every stage. The prize game uses
+    decision-first blocks, exact integer entitlements, a full-history
+    embedding and unrestricted deviation lift.
 review:
   status: "unchecked"
-  notes: "The fixed paper instance was independently reconstructed. The 33 declarations passed a Lean 4.35.0 replay. The eight exact FC negations were checked against the frozen FC declarations. The additional definitions and statements were audited against we-solve Econ-1 and the source paper. Local Comparator comparison of all 33 compiled statement closures passed."
+  notes: "The fixed paper instance was independently reconstructed. The 39 declarations passed serial Lean 4.35.0 checks. The eight exact FC negations were checked against the frozen FC declarations. The additional definitions and statements were audited against we-solve Econ-1, the terminal subgame-perfect item in Econ-10(d), and the source paper. The four new consequences were independently checked for mathematical and statement fidelity. Local Comparator comparison of all 39 compiled statement closures passed."
