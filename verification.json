@@ -1,5 +1,6 @@
 {
   "status": "local verification passed",
+  "review_status_note": "The mathematical and source-fidelity audits in this record were separate automated reviews. The formalization metadata records no documented independent human review. Lean kernel verification, Comparator statement comparison and Palomar verification are distinct checks.",
   "lean": "4.35.0",
   "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "fc_commit": "d860b206163d47532efabe7ad8caa4ec4ba69a9d",
@@ -19,7 +20,7 @@
   "challenge_deliberate_theorem_holes": 49,
   "proof_warnings": 0,
   "statement_comparison": "Bundled Comparator compareAt accepted all 49 separately exported compiled statement closures",
-  "official_palomar_preflight": "pending public review snapshot",
+  "official_palomar_preflight": "The first registered snapshot a0604c055707bf006e1ced1245af3cb41e331533 passed official preflight (GitHub Actions run 50592804903) and Palomar mechanical verification (run 50626913971). Palomar registered it as PALOMAR-2026-12-20-000129 version 1 after editorial review. The revised metadata snapshot requires its own preflight.",
   "theorem_names": [
     "Cardozo.uniform_equilibrium_false",
     "Cardozo.finite_memory_uniform_equilibrium_false",
@@ -567,7 +568,7 @@
     "signed_recursive": "Zero live reward, signed absorbing rewards, all six SPE evaluations from a prescribed live start.",
     "unit_prize": "One six-player deterministic game, exact one prize per stage, all six all-start SPE evaluations and all profile classes. The fixed excluded tolerance is 1/(2*10^21)."
   },
-  "independent_referee": "Fresh read-only mathematical and source-fidelity audit found no defects in the four implications from no_path_profile. It confirmed the all-start 20 explicit Econ-1 variants, four discounted-only corollaries and exact terminal SPE portion of Econ-10(d). It did not run a separate Lean build.",
+  "independent_referee": "Separate read-only automated reviewer (OpenAI Codex) audited the mathematical arguments and source fidelity of the four implications from no_path_profile and reported no defects. It checked the 20 explicit all-start Econ-1 variants, four discounted-only corollaries and exact terminal SPE portion of Econ-10(d). It did not run a separate Lean build.",
   "replay_command": "python3 scripts/check.py --force --seconds 240 Solution Challenge",
   "comparator_command": "python3 scripts/compare.py",
   "qualitative_consequence_declarations": [
@@ -593,7 +594,7 @@
     "econ_100": "https://we-solve.github.io/problems/pure-positional-equilibria-in-multiplayer-safety-games/",
     "finite_prefix_resolution_restriction": "https://arxiv.org/abs/2007.03365v2"
   },
-  "qualitative_independent_referee": "Read-only mathematical and source-fidelity audit found no issue in the modified perpetual-payoff obstruction, normalization, lottery law, binary and qualitative payoff equivalence, unrestricted deviations or full-prefix prescribed-start quantifiers. Separate bounded primary-source audit confirmed the scope of related previously posed questions.",
+  "qualitative_independent_referee": "Separate read-only automated reviewer (OpenAI Codex) audited the modified perpetual-payoff obstruction, normalization, lottery law, binary and qualitative payoff equivalence, unrestricted deviations and full-prefix prescribed-start quantifiers and reported no issue. A separate automated bounded primary-source audit checked the scope of related previously posed questions.",
   "prior_full_replay_command": "python3 scripts/check.py --force --seconds 240 Solution Challenge",
   "deterministic_qualitative_consequence_declarations": [
     "Cardozo.det_binary_stage_prescribed_false",
@@ -616,5 +617,5 @@
     "orbit_question": "https://mathoverflow.net/questions/313977/a-community-effort-equilibrium-in-quitting-games",
     "perfect_information": "https://doi.org/10.1007/s00182-015-0502-x"
   },
-  "deterministic_qualitative_independent_referee": "Read-only independent mathematical review passed, including exact denominator, auxiliary pure-deviation inequalities at null histories, cyclic permutation bound, actual finite-date transfer and core-revision invariance, prescribed-start prefix handling, deterministic transitions and all six binary evaluations. Scope distinguished from turn-based games, pure reachability or pure safety, and one-unit prize restrictions."
+  "deterministic_qualitative_independent_referee": "Separate read-only automated reviewer (OpenAI Codex) audited the mathematical argument, including exact denominator, auxiliary pure-deviation inequalities at null histories, cyclic permutation bound, actual finite-date transfer and core-revision invariance, prescribed-start prefix handling, deterministic transitions and all six binary evaluations. It reported no defect and checked the distinctions from turn-based games, pure reachability or pure safety, and one-unit prize restrictions."
 }

@@ -57,7 +57,7 @@ sources:
     id: "https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/"
     type: "open problem"
     license: "CC-BY-4.0"
-    relationship: "background"
+    relationship: "adapts"
     note: "Source of the joint Cesàro–discounted, prescribed-start, and stationary/Markov/finite-memory subgame-perfect variants. FC #7960 gives the eight original precise formulations."
   - title: "Ordinary and uniform approximate equilibria in quitting games"
     id: "https://we-solve.github.io/problems/ordinary-uniform-approximate-equilibria-in-quitting-games/"
@@ -126,6 +126,14 @@ sources:
     relationship: "background"
     note: "The perfect-information hypothesis requires one active decision maker at each state. The deterministic qualitative counterexample is concurrent."
 related_formalizations:
+  - id: "https://github.com/bocowgill/formal-conjectures/tree/d860b206163d47532efabe7ad8caa4ec4ba69a9d"
+    relationship: "builds-on"
+    note: >-
+      Formal Conjectures PR #7968. The standalone Challenge and Solution
+      reproduce the finite stochastic-game model, public-history and behavioral
+      strategy definitions, payoff and subgame-perfect predicates, finite-memory
+      definitions, and the eight original existence statements at this commit.
+      The statements are negated for the counterexample theorems.
   - id: "https://github.com/bocowgill/deterministic-game-reduction/tree/29c4025df417d53bd266f7e64bb716fd3de73a39"
     relationship: "builds-on"
     note: "HistoryLaw and Deadline adapt finite-history payoff recursion and best-response lemmas from this Apache-2.0 development."
@@ -193,4 +201,18 @@ fidelity:
     embedding and unrestricted deviation lift. The qualitative lottery transfer uses exact first-exit masses, honest and revised history laws, eventual state constancy, and measurable satisfaction events evaluated against full prefixes. The deterministic qualitative extension uses an actual two-player matching game after every feasible exit, its approximate distribution bound, and an exact full-history unilateral deviation transfer with a common additive terminal approximation error.
 review:
   status: "unchecked"
-  notes: "The fixed paper instance was independently reconstructed. The 49 declarations passed serial Lean 4.35.0 checks. The eight exact FC negations were checked against the frozen FC declarations. The additional definitions and statements were audited against we-solve Econ-1, the terminal subgame-perfect item in Econ-10(d), and the source paper. The further consequences were independently checked for mathematical and statement fidelity. A bounded primary-source audit found no separately posed open conjecture matching the exact qualitative classes, including their seven-player deterministic-transition variants. Related deterministic modular-lottery prior art is cited. Local Comparator comparison of all 49 compiled statement closures passed."
+  notes: >-
+    The status records the absence of a documented independent human review
+    before submission. Separate read-only automated reviewers using OpenAI
+    Codex audited the mathematical arguments and statement fidelity, including
+    the fixed paper instance, the eight FC negations against the pinned source,
+    the additional Econ-1 and Econ-10(d) formulations, and the qualitative
+    extensions. The reviewers checked the scope and quantifiers of these
+    statements and the relevant proof arguments. The bounded literature audit
+    also checked whether the qualitative consequences matched previously posed
+    questions. Their reports were automated assessments. Local Lean 4.35.0
+    verification and Comparator statement comparison independently checked all
+    49 selected declarations; the separate referee audits were read-only.
+    The first Palomar snapshot passed official mechanical verification and
+    editorial review. See verification.json for the scope of the automated
+    audits and the first registered snapshot.
