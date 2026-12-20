@@ -35,12 +35,9 @@ Appendix C, Proposition 3, fixed five-player instance.
 -/
 
 @[expose] public section
-
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal
-
 namespace StochasticGame
-
 /-- A finite-state stochastic game. Each player has nonempty finite actions at each state. -/
 structure Game (I S : Type) where
   Action : I → S → Type
@@ -48,27 +45,18 @@ structure Game (I S : Type) where
   actionNonempty : ∀ i s, Nonempty (Action i s)
   transition : ∀ s, (∀ i, Action i s) → PMF S
   reward : ∀ (_i : I) (s : S), (∀ j, Action j s) → ℝ
-
 attribute [instance] Game.actionFintype Game.actionNonempty
-
 variable {I S : Type}
-
 namespace Game
-
 variable (G : Game I S)
-
 /-- A simultaneous action profile at a state. -/
 abbrev JointAction (s : S) := ∀ i, G.Action i s
-
 /-- A public state and the action profile chosen there. -/
 abbrev Stage := Σ s : S, G.JointAction s
-
 /-- A finite public pre-action record, before imposing transition feasibility. -/
 structure RawHistory where
   past : List G.Stage
   current : S
-
-
 instance [Fintype I] [Fintype S] : Countable G.RawHistory := by
   let f : G.RawHistory → List G.Stage × S := fun h ↦ (h.past, h.current)
   exact Function.Injective.countable (f := f) (by
@@ -76,32 +64,25 @@ instance [Fintype I] [Fintype S] : Countable G.RawHistory := by
     cases a
     cases b
     simpa [f] using h)
-
 namespace RawHistory
-
 /-- The first public state, including histories of length zero. -/
 def initialState (h : G.RawHistory) : S :=
   match h.past with
   | [] => h.current
   | x :: _ => x.1
-
 /-- Transition feasibility of a public record; chosen actions are legal by their types. -/
 def feasiblePast : List G.Stage → S → Prop
   | [], _ => True
   | x :: xs, s => G.transition x.1 x.2 (initialState G ⟨xs, s⟩) ≠ 0 ∧
       feasiblePast xs s
-
 /-- Every recorded transition has positive probability in the game. -/
 def Feasible (h : G.RawHistory) : Prop := feasiblePast G h.past h.current
-
 @[simp]
 lemma feasible_nil (s : S) : Feasible G ⟨[], s⟩ := trivial
-
 lemma initialState_append_singleton (xs : List G.Stage) (s s' : S)
     (a : G.JointAction s) :
     initialState G ⟨xs ++ [⟨s, a⟩], s'⟩ = initialState G ⟨xs, s⟩ := by
   cases xs <;> rfl
-
 lemma feasiblePast_append_singleton {xs : List G.Stage} {s s' : S}
     (h : feasiblePast G xs s) (a : G.JointAction s) (hp : G.transition s a s' ≠ 0) :
     feasiblePast G (xs ++ [⟨s, a⟩]) s' := by
@@ -111,75 +92,54 @@ lemma feasiblePast_append_singleton {xs : List G.Stage} {s s' : S}
     change G.transition x.1 x.2 (initialState G ⟨xs ++ [⟨s, a⟩], s'⟩) ≠ 0 ∧ _
     rw [initialState_append_singleton]
     exact ⟨h.1, ih h.2⟩
-
 end RawHistory
 
 /-- A feasible public pre-action history. No strategy-probability restriction is imposed. -/
 abbrev History := {h : G.RawHistory // h.Feasible G}
-
 namespace History
-
 variable {G}
-
 instance : MeasurableSpace G.History := ⊤
 instance : MeasurableSingletonClass G.History := ⟨fun _ ↦ trivial⟩
-
 /-- The publicly observed current state. -/
 def current (h : G.History) : S := h.1.current
-
 /-- The completed public state-action stages. -/
 def past (h : G.History) : List G.Stage := h.1.past
-
 /-- The number of completed stages. The current stage has clock value `length + 1`. -/
 def length (h : G.History) : ℕ := h.past.length
-
 /-- The initial publicly observed state. -/
 def initialState (h : G.History) : S := h.1.initialState G
-
 /-- The history before the first stage, starting at `s`. -/
 def initial (s : S) : G.History := ⟨⟨[], s⟩, trivial⟩
-
 instance [Nonempty S] : Nonempty G.History := ⟨initial (Classical.choice ‹Nonempty S›)⟩
-
 /-- Append the realized actions and a possible next state. -/
 def extend (h : G.History) (a : G.JointAction h.current) (s' : S)
     (hp : G.transition h.current a s' ≠ 0) : G.History :=
   ⟨{past := h.past ++ [Sigma.mk h.current a], current := s'}, by
     exact RawHistory.feasiblePast_append_singleton G h.2 a hp⟩
-
 @[simp] lemma current_initial (s : S) : (initial (G := G) s).current = s := rfl
 end History
 
 /-- A behavioral strategy uses only the public pre-action history. -/
 abbrev Strategy (i : I) := (h : G.History) → PMF (G.Action i h.current)
-
 /-- Independent behavioral strategies, one for each player. -/
 abbrev Profile := ∀ i, G.Strategy i
-
 instance strategyNonempty (i : I) : Nonempty (G.Strategy i) :=
   ⟨fun h ↦ PMF.pure (Classical.choice (G.actionNonempty i h.current))⟩
-
 instance profileNonempty : Nonempty G.Profile := Pi.instNonempty
-
 /-- A public history together with the actions taken at that history. -/
 abbrev Turn := Σ h : G.History, G.JointAction h.current
-
 @[instance] theorem instCountableTurnOfFintype [Fintype I] [Fintype S] : Countable G.Turn := by
   change Countable (Σ h : G.History, G.JointAction h.current)
   infer_instance
 instance : MeasurableSpace G.Turn := ⊤
 instance : MeasurableSingletonClass G.Turn := ⟨fun _ ↦ trivial⟩
-
 /-- The current state-action stage of a turn; its earlier history does not enter the reward. -/
 def Turn.stage (x : G.Turn) : G.Stage := ⟨x.1.current, x.2⟩
-
 /-- Change exactly one player's strategy. Deviations may use arbitrary public histories. -/
 noncomputable def revise (σ : G.Profile) (i : I) (τ : G.Strategy i) : G.Profile :=
   by classical exact Function.update σ i τ
 section Actions
-
 variable [Fintype I]
-
 /-- The product PMF for independent actions at a public history. -/
 noncomputable def jointPMF (σ : G.Profile) (h : G.History) : PMF (G.JointAction h.current) :=
   by
@@ -188,69 +148,53 @@ noncomputable def jointPMF (σ : G.Profile) (h : G.History) : PMF (G.JointAction
       rw [← Fintype.prod_sum]
       have hi (i : I) : ∑ a, σ i h a = 1 := by simpa using (σ i h).tsum_coe
       simp only [hi, Finset.prod_const_one])
-
 @[simp] lemma jointPMF_apply (σ : G.Profile) (h : G.History) (a) :
     G.jointPMF σ h a = ∏ i, σ i h (a i) := rfl
-
 /-- Sample actions at the supplied history. -/
 noncomputable def initialTurn (h : G.History) (σ : G.Profile) : PMF G.Turn :=
   (G.jointPMF σ h).map (fun a ↦ ⟨h, a⟩)
-
 /-- Sample a feasible next state, retain the full recorded history, then choose new actions. -/
 noncomputable def nextTurn (σ : G.Profile) (x : G.Turn) : PMF G.Turn :=
   (G.transition x.1.current x.2).bindOnSupport fun s' hs' ↦
     G.initialTurn (x.1.extend x.2 s' ((PMF.mem_support_iff _ _).mp hs')) σ
-
 end Actions
 
 variable [Fintype I] [Fintype S]
-
 /-- The one-step law from a complete public record. -/
 noncomputable def nextKernel (σ : G.Profile) : Kernel G.Turn G.Turn where
   toFun x := (G.nextTurn σ x).toMeasure
   measurable' := measurable_of_countable _
-
 instance nextKernel_markov (σ : G.Profile) : IsMarkovKernel (G.nextKernel σ) where
   isProbabilityMeasure x := by change IsProbabilityMeasure (PMF.toMeasure _); infer_instance
-
 /-- The next-turn kernel depends on the latest complete public record. -/
 noncomputable def turnKernel (σ : G.Profile) (n : ℕ) :
     Kernel (Finset.Iic n → G.Turn) G.Turn where
   toFun x := (G.nextTurn σ (x ⟨n, Finset.mem_Iic.mpr le_rfl⟩)).toMeasure
   measurable' := measurable_of_countable _
-
 instance turnKernel_markov (σ : G.Profile) (n : ℕ) : IsMarkovKernel (G.turnKernel σ n) where
   isProbabilityMeasure x := by change IsProbabilityMeasure (PMF.toMeasure _); infer_instance
-
 /-- The actual infinite play law, including null histories through a fresh start at `h`. -/
 noncomputable def lawFrom (h : G.History) (σ : G.Profile) : Measure (ℕ → G.Turn) :=
   Kernel.trajMeasure (G.initialTurn h σ).toMeasure (G.turnKernel σ)
-
 instance lawFrom_probability (h : G.History) (σ : G.Profile) :
     IsProbabilityMeasure (G.lawFrom h σ) := by unfold lawFrom; infer_instance
 /-- The play law from a public initial state. Stage zero in Lean is stage one in the source. -/
 noncomputable def law (s : S) (σ : G.Profile) : Measure (ℕ → G.Turn) :=
   G.lawFrom (History.initial s) σ
-
 instance law_probability (s : S) (σ : G.Profile) : IsProbabilityMeasure (G.law s σ) :=
   G.lawFrom_probability _ _
-
 omit [Fintype I] [Fintype S] in
 /-- The stage reward as a function of the current turn. -/
 def stageReward (i : I) (x : G.Turn) : ℝ := G.reward i x.1.current x.2
-
 lemma measurable_stageReward (i : I) : Measurable (G.stageReward i) :=
   measurable_of_countable _
-
 /-- A common bound on every player's reward in every state and action profile. -/
 noncomputable def rewardBound : ℝ := by
   classical
   exact ∑ i : I, ∑ x : G.Stage, ‖G.reward i x.1 x.2‖
-
 lemma rewardBound_nonneg : 0 ≤ G.rewardBound := by
   classical
   exact Finset.sum_nonneg (fun _ _ ↦ Finset.sum_nonneg (fun _ _ ↦ norm_nonneg _))
-
 lemma norm_stageReward_le (i : I) (x : G.Turn) : ‖G.stageReward i x‖ ≤ G.rewardBound := by
   classical
   change ‖G.reward i x.stage.1 x.stage.2‖ ≤ ∑ i : I, ∑ x : G.Stage, ‖G.reward i x.1 x.2‖
@@ -258,17 +202,13 @@ lemma norm_stageReward_le (i : I) (x : G.Turn) : ‖G.stageReward i x‖ ≤ G.r
     (Finset.mem_univ x.stage))
   exact Finset.single_le_sum (f := fun j : I ↦ ∑ z : G.Stage, ‖G.reward j z.1 z.2‖)
     (fun _ _ ↦ Finset.sum_nonneg (fun _ _ ↦ norm_nonneg _)) (Finset.mem_univ i)
-
 end Game
 end StochasticGame
 
 open MeasureTheory Filter Finset
 open scoped Topology
-
 namespace BoundedPayoffs
-
 variable {Ω : Type*} [MeasurableSpace Ω]
-
 /-- A measurable real reward at each time, with a common deterministic bound. -/
 structure Process (Ω : Type*) [MeasurableSpace Ω] where
   reward : ℕ → Ω → ℝ
@@ -276,68 +216,49 @@ structure Process (Ω : Type*) [MeasurableSpace Ω] where
   bound : ℝ
   bound_nonneg : 0 ≤ bound
   norm_reward_le : ∀ t ω, ‖reward t ω‖ ≤ bound
-
 namespace Process
-
 variable (X : Process Ω)
-
 /-- The average of the first `N` rewards. Time zero is the first stage. -/
 noncomputable def average (N : ℕ) (ω : Ω) : ℝ :=
   (N : ℝ)⁻¹ * ∑ t ∈ range N, X.reward t ω
-
 /-- Expected finite-horizon average. -/
 noncomputable def expectedAverage (μ : Measure Ω) (N : ℕ) : ℝ :=
   ∫ ω, X.average N ω ∂μ
-
 /-- The lower limit of averages along one realized path. -/
 noncomputable def pathLiminf (ω : Ω) : ℝ :=
   liminf (fun N ↦ X.average N ω) atTop
-
 /-- Expectation of the pathwise lower limit; this differs from `liminfExpected`. -/
 noncomputable def expectedPathLiminf (μ : Measure Ω) : ℝ := ∫ ω, X.pathLiminf ω ∂μ
-
 /-- Lower limit of expected finite averages. -/
 noncomputable def liminfExpected (μ : Measure Ω) : ℝ := liminf (X.expectedAverage μ) atTop
-
 /-- Upper limit of expected finite averages, including deviations whose averages do not converge. -/
 noncomputable def limsupExpected (μ : Measure Ω) : ℝ := limsup (X.expectedAverage μ) atTop
-
 /-- Convergence to an actual expected-average payoff, with no default for nonexistent limits. -/
 def HasExpectedLimit (μ : Measure Ω) (v : ℝ) : Prop :=
   Tendsto (X.expectedAverage μ) atTop (𝓝 v)
-
 end Process
 
 /-- Stage weight for a normalized discount rate. -/
 def discountWeight (rate : ℝ) (t : ℕ) : ℝ := rate * (1 - rate) ^ t
-
 namespace Process
-
 variable (X : Process Ω)
-
 /-- Normalized discounted payoff along a realized path. The rate must lie in `(0,1)` in uses. -/
 noncomputable def discounted (rate : ℝ) (ω : Ω) : ℝ :=
   ∑' t, discountWeight rate t * X.reward t ω
-
 /-- Expected normalized discounted payoff. -/
 noncomputable def expectedDiscounted (μ : Measure Ω) (rate : ℝ) : ℝ :=
   ∫ ω, X.discounted rate ω ∂μ
-
 end Process
 end BoundedPayoffs
 
 namespace StochasticGame
-
 /-- The two distinct lower-limit evaluations; no interchange of expectation and liminf. -/
 inductive LongRunEvaluation
   | pathLiminf
   | expectedLiminf
-
 namespace Game
-
 variable {I S : Type} [Fintype I] [Fintype S]
 variable (G : Game I S)
-
 /-- The reward process along an actual public-turn trajectory. -/
 noncomputable def rewardProcess (i : I) : BoundedPayoffs.Process (ℕ → G.Turn) where
   reward t ω := G.stageReward i (ω t)
@@ -345,58 +266,46 @@ noncomputable def rewardProcess (i : I) : BoundedPayoffs.Process (ℕ → G.Turn
   bound := G.rewardBound
   bound_nonneg := G.rewardBound_nonneg
   norm_reward_le t ω := G.norm_stageReward_le i (ω t)
-
 /-- Expected average of the next `N` stages from a complete history. -/
 noncomputable def expectedAverageFrom (h : G.History) (σ : G.Profile) (i : I) (N : ℕ) : ℝ :=
   (G.rewardProcess i).expectedAverage (G.lawFrom h σ) N
-
 /-- Expected average from an initial public state; all research questions use `N ≥ 1`. -/
 noncomputable def expectedAverage (s : S) (σ : G.Profile) (i : I) (N : ℕ) : ℝ :=
   G.expectedAverageFrom (History.initial s) σ i N
-
 /-- Expected discounted continuation payoff, with rate tending to zero for patient play. -/
 noncomputable def expectedDiscountedFrom (h : G.History) (σ : G.Profile) (i : I)
     (rate : ℝ) : ℝ :=
   (G.rewardProcess i).expectedDiscounted (G.lawFrom h σ) rate
-
 /-- Expected normalized discounted payoff from an initial state. -/
 noncomputable def expectedDiscounted (s : S) (σ : G.Profile) (i : I) (rate : ℝ) : ℝ :=
   G.expectedDiscountedFrom (History.initial s) σ i rate
-
 /-- Expectation of the pathwise lower limit of continuation averages. -/
 noncomputable def expectedPathLiminfFrom (h : G.History) (σ : G.Profile) (i : I) : ℝ :=
   (G.rewardProcess i).expectedPathLiminf (G.lawFrom h σ)
-
 /-- Lower limit of expected continuation averages. -/
 noncomputable def liminfExpectedFrom (h : G.History) (σ : G.Profile) (i : I) : ℝ :=
   (G.rewardProcess i).liminfExpected (G.lawFrom h σ)
-
 /-- Upper limit of expected continuation averages, also used for nonconvergent deviations. -/
 noncomputable def limsupExpectedFrom (h : G.History) (σ : G.Profile) (i : I) : ℝ :=
   (G.rewardProcess i).limsupExpected (G.lawFrom h σ)
-
 /-- One of the two explicitly selected lower-limit continuation evaluations. -/
 noncomputable def longRunPayoffFrom (evaluation : LongRunEvaluation) (h : G.History)
     (σ : G.Profile) (i : I) : ℝ :=
   match evaluation with
   | .pathLiminf => G.expectedPathLiminfFrom h σ i
   | .expectedLiminf => G.liminfExpectedFrom h σ i
-
 /-- A selected lower-limit payoff from an initial state. -/
 noncomputable def longRunPayoff (evaluation : LongRunEvaluation) (s : S)
     (σ : G.Profile) (i : I) : ℝ :=
   G.longRunPayoffFrom evaluation (History.initial s) σ i
-
 /-- Upper limiting expected average from an initial state. -/
 noncomputable def limsupExpected (s : S) (σ : G.Profile) (i : I) : ℝ :=
   G.limsupExpectedFrom (History.initial s) σ i
-
 end Game
 end StochasticGame
 
 open Filter
 open scoped Topology
-
 namespace StochasticGame.Game
 
 variable {I S : Type} [Fintype I] [Fintype S]
@@ -979,6 +888,104 @@ theorem unit_prize_all_criteria_false (e : EvaluationCriterion) (kind : ProfileK
     ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
       (G : Game I S), DeterministicGame.HasDeterministicTransitions G →
       DeterministicGame.HasUnitPrize G → G.HasEvaluationPayoffs e kind) := by
+  sorry
+
+end Cardozo
+
+/-! Qualitative objectives and binary state reward games. -/
+
+namespace StochasticGame
+
+inductive QualitativeObjective (S : Type)
+  | buchi (good : S → Prop)
+  | coBuchi (good : S → Prop)
+  | parity (priority : S → Fin 2)
+  | reachability (good : S → Prop)
+  | safety (good : S → Prop)
+
+namespace Game
+
+variable {I S : Type} [Fintype I] [Fintype S] (G : Game I S)
+
+/-- A player's stage reward is a state-based zero-one indicator. -/
+def HasBinaryStateRewards : Prop :=
+  ∃ b : I → S → Bool, ∀ i s a, G.reward i s a = if b i s then 1 else 0
+
+/-- Every behavioral profile from every feasible history eventually stays
+at one state almost surely. -/
+def EventuallyConstantStates : Prop :=
+  ∀ (h : G.History) (σ : G.Profile), ∀ᵐ ω ∂G.lawFrom h σ,
+    ∃ s : S, ∀ᶠ n in atTop, (ω n).1.current = s
+
+/-- The event that a trajectory satisfies the specified objective.
+For parity, the least priority recurring infinitely often must be even.
+The two available priorities are zero and one. -/
+def QualitativeEvent (obj : QualitativeObjective S) (h : G.History)
+    (ω : ℕ → G.Turn) : Prop :=
+  match obj with
+  | .buchi good => ∀ n : ℕ, ∃ k : ℕ, n ≤ k ∧ good (ω k).1.current
+  | .coBuchi good => ∃ n : ℕ, ∀ k : ℕ, n ≤ k → good (ω k).1.current
+  | .parity priority => ∃ p : Fin 2, Even (p : ℕ) ∧
+      (∀ n : ℕ, ∃ k : ℕ, n ≤ k ∧ priority (ω k).1.current = p) ∧
+      ∀ q : Fin 2, q < p → ¬ (∀ n : ℕ, ∃ k : ℕ, n ≤ k ∧ priority (ω k).1.current = q)
+  | .reachability good => (∃ z ∈ h.past, good z.1) ∨ ∃ k : ℕ, good (ω k).1.current
+  | .safety good => (∀ z ∈ h.past, good z.1) ∧ ∀ k : ℕ, good (ω k).1.current
+
+/-- Probability of the history-dependent qualitative objective. -/
+noncomputable def QualitativePayoffFrom (obj : QualitativeObjective S)
+    (h : G.History) (σ : G.Profile) : ℝ := by
+  classical
+  exact ∫ ω, if G.QualitativeEvent obj h ω then (1 : ℝ) else 0 ∂G.lawFrom h σ
+
+/-- The same requirement from a prescribed initial state, retaining every
+feasible recorded history rooted there. -/
+def QualitativeSPEFrom (obj : I → QualitativeObjective S) (s : S)
+    (σ : G.Profile) (ε : ℝ) : Prop :=
+  ∀ (h : G.History), h.initialState = s → ∀ (i : I) (τ : G.Strategy i),
+    G.QualitativePayoffFrom (obj i) h (G.revise σ i τ) ≤
+      G.QualitativePayoffFrom (obj i) h σ + ε
+
+
+end Game
+end StochasticGame
+
+namespace Cardozo
+
+open StochasticGame
+
+theorem binary_stage_prescribed_false
+    (e : EvaluationCriterion) (kind : ProfileKind) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S), G.HasBinaryStateRewards → G.EventuallyConstantStates →
+      G.HasPrescribedPayoffs e kind s) := by
+  sorry
+
+theorem buchi_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop), G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .buchi (good i)) s σ ε) := by
+  sorry
+
+theorem cobuchi_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop), G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .coBuchi (good i)) s σ ε) := by
+  sorry
+
+theorem two_priority_parity_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (priority : I → S → Fin 2), G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .parity (priority i)) s σ ε) := by
+  sorry
+
+theorem reachability_safety_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop) (safety : I → Bool), G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile, G.QualitativeSPEFrom
+        (fun i ↦ if safety i then .safety (good i) else .reachability (good i)) s σ ε) := by
   sorry
 
 end Cardozo

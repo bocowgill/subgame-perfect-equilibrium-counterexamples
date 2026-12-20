@@ -40,7 +40,12 @@
     "Cardozo.signed_recursive_counterexample",
     "Cardozo.unit_prize_uniform_false",
     "Cardozo.terminal_quitting_spe_false",
-    "Cardozo.unit_prize_all_criteria_false"
+    "Cardozo.unit_prize_all_criteria_false",
+    "Cardozo.binary_stage_prescribed_false",
+    "Cardozo.buchi_spe_prescribed_false",
+    "Cardozo.cobuchi_spe_prescribed_false",
+    "Cardozo.two_priority_parity_spe_prescribed_false",
+    "Cardozo.reachability_safety_spe_prescribed_false"
   ],
   "permitted_axioms": [
     "propext",

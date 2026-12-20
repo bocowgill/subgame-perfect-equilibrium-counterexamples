@@ -113,3 +113,21 @@ name = "CardozoBlockLimits"
 
 [[lean_lib]]
 name = "CardozoUnitPrizePaths"
+
+[[lean_lib]]
+name = "CardozoModifiedPerpetual"
+
+[[lean_lib]]
+name = "CardozoQualitativeNormalization"
+
+[[lean_lib]]
+name = "CardozoQualitativeLottery"
+
+[[lean_lib]]
+name = "QualitativeQuestions"
+
+[[lean_lib]]
+name = "QualitativeBridge"
+
+[[lean_lib]]
+name = "CardozoQualitative"

@@ -9,6 +9,7 @@ public import CardozoStationaryOrdinary
 public import CardozoSignedRecursive
 public import CardozoUnitPrize
 public import CardozoTerminalQuitting
+public import CardozoQualitative
 
 @[expose] public section
 
@@ -374,5 +375,48 @@ theorem unit_prize_all_criteria_false (e : EvaluationCriterion) (kind : ProfileK
   unit_prize_all_criteria_false_of_no_path no_path_profile e kind
 
 #print axioms unit_prize_all_criteria_false
+
+/-! Further qualitative-game applications at a prescribed initial state. -/
+
+theorem binary_stage_prescribed_false
+    (e : EvaluationCriterion) (kind : ProfileKind) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S), G.HasBinaryStateRewards → G.EventuallyConstantStates →
+      G.HasPrescribedPayoffs e kind s) :=
+  binary_stage_prescribed_false_of_no_path no_path_profile e kind
+
+theorem buchi_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop), G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .buchi (good i)) s σ ε) :=
+  buchi_spe_prescribed_false_of_no_path no_path_profile
+
+theorem cobuchi_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop), G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .coBuchi (good i)) s σ ε) :=
+  cobuchi_spe_prescribed_false_of_no_path no_path_profile
+
+theorem two_priority_parity_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (priority : I → S → Fin 2), G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile,
+        G.QualitativeSPEFrom (fun i ↦ .parity (priority i)) s σ ε) :=
+  two_priority_parity_spe_prescribed_false_of_no_path no_path_profile
+
+theorem reachability_safety_spe_prescribed_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S]
+      (G : Game I S) (s : S) (good : I → S → Prop) (safety : I → Bool), G.EventuallyConstantStates →
+      ∀ ε : ℝ, 0 < ε → ∃ σ : G.Profile, G.QualitativeSPEFrom
+        (fun i ↦ if safety i then .safety (good i) else .reachability (good i)) s σ ε) :=
+  reachability_safety_spe_prescribed_false_of_no_path no_path_profile
+
+#print axioms binary_stage_prescribed_false
+#print axioms buchi_spe_prescribed_false
+#print axioms cobuchi_spe_prescribed_false
+#print axioms two_priority_parity_spe_prescribed_false
+#print axioms reachability_safety_spe_prescribed_false
 
 end Cardozo

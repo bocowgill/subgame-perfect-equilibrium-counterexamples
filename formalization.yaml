@@ -20,6 +20,11 @@ project:
     we-solve Econ-10(d), ordinary stationary Nash nonexistence, zero-live-reward
     signed recursive games, and deterministic one-unit-prize games. The
     deterministic prize game refutes the same six subgame-perfect criteria.
+    A further five-player public winner-set lottery gives counterexamples
+    with binary stage rewards and eventual state constancy, and with
+    Büchi, co-Büchi, two-priority parity, and mixed reachability–safety
+    objectives. The latter five declarations rule out subgame-perfect
+    existence even from a prescribed initial state.
   authors: ["Bo Cowgill"]
   license: "Apache-2.0"
   responsible_maintainers: ["Bo Cowgill"]
@@ -31,11 +36,11 @@ sources:
     authors: ["Marcos Cardozo"]
     id: "https://arxiv.org/abs/2612.27767v1"
     type: "paper"
-    location: "Appendix C, Proposition 3, d=1/200 and lambda=1, five players"
+    location: "Appendix C, Proposition 3, d=1/200 and lambda=1, five players; Supplement Propositions S2–S3, equation (S4)"
     relationship: "adapts"
     note: >-
       Cardozo developed the original example. We reconstruct its proof at a
-      fixed positive tolerance and apply it to all eight FC conjectures.
+      fixed positive tolerance and apply it to all eight FC conjectures and the further criteria. The specific perpetual-payoff modification for the qualitative lottery is proved directly.
   - title: "Subgame-perfect refinements of finite stochastic-game equilibrium existence"
     id: "https://github.com/google-deepmind/formal-conjectures/issues/7960"
     type: "web discussion"
@@ -70,6 +75,34 @@ sources:
     type: "paper"
     relationship: "background"
     note: "The narrower AKRS payoff-restricted question has a positive answer in Cardozo Theorem 1(ii). The present formalization concerns unrestricted payoffs."
+  - title: "Non-existence of subgame-perfect ε-equilibrium in perfect information games with infinite horizon"
+    id: "https://doi.org/10.1007/s00182-014-0412-3"
+    type: "paper"
+    relationship: "background"
+    location: "Example 6"
+    note: "Generic Borel-payoff subgame-perfect nonexistence was already known. The new qualitative declarations concern narrower finite concurrent stochastic-game classes."
+  - title: "Subgame-perfect equilibrium in concurrent reachability games"
+    id: "https://we-solve.github.io/problems/subgame-perfect-equilibrium-in-concurrent-reachability-games/"
+    type: "open problem"
+    relationship: "background"
+    note: "Econ-25 concerns two-player pure reachability. The five-player mixed reachability–safety result is outside this question's scope."
+  - title: "Pure positional equilibria in multiplayer reachability games"
+    id: "https://we-solve.github.io/problems/pure-positional-equilibria-in-multiplayer-reachability-games/"
+    type: "open problem"
+    relationship: "background"
+    note: "Econ-79 asks a positional equilibrium question in deterministic turn-based games."
+  - title: "Pure positional equilibria in multiplayer safety games"
+    id: "https://we-solve.github.io/problems/pure-positional-equilibria-in-multiplayer-safety-games/"
+    type: "open problem"
+    relationship: "background"
+    note: "Econ-100 asks a positional equilibrium question in deterministic turn-based games."
+  - title: "Multi-player Equilibria Verification for Concurrent Stochastic Games"
+    authors: ["Marta Kwiatkowska", "Gethin Norman", "David Parker", "Gabriel Santos"]
+    id: "https://arxiv.org/abs/2007.03365v2"
+    type: "paper"
+    location: "Section 4, Assumption 1"
+    relationship: "background"
+    note: "The finite-prefix objective resolution assumption is absent from the present qualitative counterexample."
 related_formalizations:
   - id: "https://github.com/bocowgill/deterministic-game-reduction/tree/29c4025df417d53bd266f7e64bb716fd3de73a39"
     relationship: "builds-on"
@@ -79,7 +112,7 @@ related_formalizations:
     note: "The eight DeterministicGame modules reuse its unit-prize construction, with complete-block payoffs generalized to all encoded feasible histories.""
 status:
   scope: >-
-    The Comparator selects 24 individually named all-start refutations and fifteen
+    The Comparator selects 24 individually named all-start refutations and twenty
     supporting and further-consequence declarations. The 24 cover six payoff evaluations and four
     profile classes, including the eight exact negative answers to FC #7960.
     The supporting declarations certify an ordinary-quitting-game obstruction
@@ -93,7 +126,17 @@ status:
     transitions. It uses the full class of independent behavioral strategies
     and unilateral behavioral deviations. The formalized tolerance is
     1/(2*10^14). The unit-prize game has six players, a passive residual claimant, deterministic transitions, exact block awards and tolerance 1/(2*10^21). The larger parameter family and sharper quantitative bound
-    in Proposition 3 are outside this formalization.
+    in Proposition 3 are outside this formalization. Five additional declarations
+    certify binary stage rewards, Büchi, co-Büchi, two-priority parity and mixed
+    reachability–safety nonexistence by the same normalized lottery game.
+    The proof uses the fixed modified perpetual vector (1.01,-1,-1,-2,-1),
+    exact rational terminal extrema and product Bernoulli exit lotteries.
+    The game has a live state and 32 permanent states, and excludes approximate
+    subgame perfection from a prescribed live start at tolerance
+    1/(2*10^14*1000001). The qualitative event definitions retain the
+    recorded prefix for reachability and safety. These five further
+    consequences are not counted as additional previously posed open
+    conjectures.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -117,7 +160,7 @@ fidelity:
     mass and the residual probability of perpetual survival. Signed recursion
     subtracts the live payoff from every stage. The prize game uses
     decision-first blocks, exact integer entitlements, a full-history
-    embedding and unrestricted deviation lift.
+    embedding and unrestricted deviation lift. The qualitative lottery transfer uses exact first-exit masses, honest and revised history laws, eventual state constancy, and measurable satisfaction events evaluated against full prefixes.
 review:
   status: "unchecked"
-  notes: "The fixed paper instance was independently reconstructed. The 39 declarations passed serial Lean 4.35.0 checks. The eight exact FC negations were checked against the frozen FC declarations. The additional definitions and statements were audited against we-solve Econ-1, the terminal subgame-perfect item in Econ-10(d), and the source paper. The four new consequences were independently checked for mathematical and statement fidelity. Local Comparator comparison of all 39 compiled statement closures passed."
+  notes: "The fixed paper instance was independently reconstructed. The 44 declarations passed serial Lean 4.35.0 checks. The eight exact FC negations were checked against the frozen FC declarations. The additional definitions and statements were audited against we-solve Econ-1, the terminal subgame-perfect item in Econ-10(d), and the source paper. The further consequences were independently checked for mathematical and statement fidelity. A bounded primary-source audit found no separately posed open conjecture matching the exact five qualitative classes. Local Comparator comparison of all 44 compiled statement closures passed."

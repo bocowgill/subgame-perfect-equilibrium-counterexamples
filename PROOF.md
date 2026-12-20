@@ -371,3 +371,71 @@ The same identity holds after every lifted deviation. This is checked in [Determ
 The realized prize path almost surely follows coherent source turns at block starts, with forced phases in each block. The source state is eventually constant, whether play remains live forever or absorbs. The block reward totals depend only on the source state and are eventually constant as well. Hence complete-block trajectory averages converge, and the incomplete final block contributes a vanishing error because rewards are bounded and $D$ is fixed. Bounded convergence gives equality of the limiting expected average and the expected pathwise limit. The affine complete-block relation identifies that limit with the normalized source terminal value. Abel summation gives the same limit for normalized discounted payoffs as the rate tends to zero. These steps are checked in [CardozoUnitPrizePaths.lean](CardozoUnitPrizePaths.lean) and [CardozoBlockLimits.lean](CardozoBlockLimits.lean).
 
 For any of the six evaluations, take a purported subgame-perfect profile at tolerance $\eta=10^{-14}/(2\cdot10^7)=1/(2\cdot10^{21})$. For each fixed source history and lifted deviation, the limit comparison under subgame perfection on the enlarged game gives a terminal gain at most $\eta$. Undoing the positive affine scale gives a source gain at most $10^7\eta=10^{-14}/2$. Complete-block comparisons are available at all sufficiently large multiples of $D$ whenever the criterion is uniform in horizons, and the rate threshold precedes all sufficiently small positive rates whenever the criterion is uniform in discounting. Every source history maps to a tested feasible prize-game history. The resulting source profile contradicts `no_path_profile`. The same enlarged six-player finite game thus refutes every evaluation. The declarations `unit_prize_uniform_false` and `unit_prize_all_criteria_false` use the actual finite-game payoff existence statements, including all behavioral profiles. The latter also covers every restricted profile class.
+
+
+## Five qualitative consequences
+
+### Change of the perpetual vector
+
+The source of this extension is Cardozo's [Supplement, Proposition S2, equation (S4), and Proposition S3](https://arxiv.org/html/2612.27767v1#A4.S4). For the fixed five-player terminal table at $d=1/200$ and $\lambda=1$, Cardozo characterizes failure when player 0's perpetual payoff is positive and some rival's perpetual payoff is negative. We check the specific modified perpetual vector directly in Lean, using the previously proved fixed-tolerance obstruction. Set
+$$
+ c'=(101/100,-1,-1,-2,-1).
+$$
+The nonempty quitting coalitions have their original prizes. Player 0's perpetual payoff has increased, player 3's has decreased, and the other three are unchanged.
+
+Assume that a calendar is terminal subgame-perfect at the original formalized tolerance $\rho=1/(2\cdot 10^{14})$ under $c'$. If the honest survival probability on some suffix had a positive limit, all sufficiently late suffixes would have finite-horizon survival at least $0.99$. Since player 1's perpetual payoff is still $-1$ and its maximum receipt is $6$, its honest expected payoff at such a suffix is at most $-0.93$. Its immediate quit payoff is nonnegative. This violates the required regret bound. Honest absorption therefore occurs almost surely on every suffix.
+
+For player 3, consider its opponents' survival when it waits forever. If a suffix had positive limiting opposing survival, sufficiently late suffixes would have opposing survival at least $1-\delta$ on every finite horizon, where $\delta=10^{-12}$. Honest absorption on those suffixes then gives the solo-3 first-exit event probability at least $1-\delta$. Indeed, the probability that 3 quits in a finite window while its opponents never quit in that window is the opposing survival probability minus the honest survival probability. The actual honest receipt vector is within $2\cdot10^6\delta$ of the solo-3 vector. In particular, the second player (index 2) is paid at most $-1+2\cdot10^6\delta$, and player 0 is paid at most $1+2\cdot10^6\delta$. If $x_j$ is the probability of player $j$ quitting immediately at that suffix, then $x_4\le\delta$ and the immediate quit payoff of index 2 is at least $-x_3$. Its incentive bound forces $x_3\ge 1-2\cdot10^6\delta-\rho$. Player 0's immediate quit payoff is at least
+$$
+ 1.01x_3-10^6 x_3x_4.
+$$
+This exceeds its honest payoff plus $\rho$, a contradiction. Thus the opponents of player 3 absorb almost surely when 3 waits forever, on every suffix. Any unilateral deviation by player 3 can only reduce survival relative to that always-wait deviation, so its perpetual reward is irrelevant to its evaluated deviations.
+
+Honest payoffs consequently agree with those of the original table and original perpetual vector. For player 0, every deviation's payoff weakly increases with its perpetual payoff, so an incentive bound under the modified payoff implies the original bound. For player 3, the two deviation payoffs are equal by opposing absorption, and the other three players have exactly the original payoffs. The hypothetical profile would therefore be terminal subgame-perfect at $\rho$ for the original table, already excluded by `no_path_profile`. This direct argument, including the finite-window and limiting survival calculations, is proved in [CardozoModifiedPerpetual.lean](CardozoModifiedPerpetual.lean).
+
+### Rational normalization and the public winner-set lottery
+
+For each player $i$ let $\ell_i,u_i$ denote the minimum and maximum of its prizes over nonempty quitter sets. The finite table bounds and exact nonempty witnesses attaining them are checked in [CardozoQualitativeNormalization.lean](CardozoQualitativeNormalization.lean). They are
+$$
+ \ell=(-999999,-1,-1,-2,-1),\qquad
+ u=(101/100,6,201/200,20,6).
+$$
+Every range $u_i-\ell_i$ is strictly positive and at most $1000001$. Put
+$$
+ p_i(a)=\frac{r'_i(a)-\ell_i}{u_i-\ell_i},
+$$
+where $r'$ is the modified table, including $c'$ at unanimous wait. All entries of $p$ are rational in $[0,1]$, and $p(0)=(1,0,0,0,0)$. Expectations of the original and the normalized terminal prizes obey the same affine identity, including the residual perpetual probability. A normalized deviation gain at most $\varepsilon_*=\rho/1000001$ yields an original gain at most $\rho$ for every player. Hence even this smaller common tolerance is excluded.
+
+Construct a stochastic game with five players, a live state denoted $L$, and one permanent state $W$ for each subset of winners, including the empty set. At $L$ each player independently plays wait or quit. All wait returns deterministically to $L$. For every nonempty quit action vector $a$, the transition distribution is the product Bernoulli law whose probability of permanent winner set $W$ is
+$$
+ \prod_{i\in W} p_i(a)\prod_{i\notin W}(1-p_i(a)).
+$$
+Each permanent state has only singleton actions and returns deterministically to itself. Player 0's reward at $L$ is one and the others' rewards are zero. At $W$ the reward of $i$ is the indicator $\mathbf{1}_{\{i\in W\}}$. The weight sum and exact marginal winner probabilities are checked in [CardozoQualitativeLottery.lean](CardozoQualitativeLottery.lean).
+
+Every feasible history ending at $L$ is the public record of unanimous waits of its given length. Reading an arbitrary lottery-game strategy profile at these records gives a quitting calendar. Conversely every unilateral calendar replacement is implementable as a history-dependent deviation in the actual game. These statements include histories with zero probability under the proposed profile. For any horizon $k$ and such history, the expected reward at continuation date $k$ is the sum of the finite first-exit masses times $p_i(a)$, plus the residual survival probability times $p_i(0)$. The proof obtains this identity from the actual finite-horizon expected-total recursion, using the difference of consecutive totals and the exact marginal winner probabilities.
+
+Every trajectory almost surely eventually stays at one state, whether it forever waits at $L$ or reaches a permanent state. Expected averages, expected pathwise lower limits, and the limit of expected stage rewards therefore agree by bounded convergence. This limit is exactly the normalized stopping-time payoff. The normalized discounted limit agrees by Abel summation. These equalities apply to each fixed history, profile and unrestricted unilateral deviation, so uniform horizon and discount-rate incentive inequalities imply the terminal inequalities at the original fixed tolerance. The binary stage-reward game excludes all six evaluations even from the prescribed initial state $L$.
+
+### Qualitative objectives with the actual history prefix
+
+Define the good state set of player 0 to be $L$ together with permanent winner sets containing 0. For each other player its good set consists of permanent winner sets containing that player. Büchi means visits to the good set infinitely often. Co-Büchi means membership in the good set at all sufficiently late dates. Parity with priorities zero on the good set and one elsewhere uses the least recurring priority convention. Since a trajectory eventually stays at one state, all three satisfaction events coincide almost surely with membership of that final state in the good set.
+
+For the mixed objective, player 0 uses safety with its good set and the other four players use reachability with theirs. The objective event includes the already observed state prefix, together with the future state sequence. At every feasible history rooted at $L$ and ending at $L$, the recorded prefix consists only of $L$. Thereafter any earlier state on the realized path is either $L$ or the final permanent state, because permanent states cannot be left. For player 0 the path satisfies safety exactly when its final state belongs to its good set. For the other four, $L$ is outside their good sets, so reachability holds exactly when the final state is winning for that player. Thus these events too have probability equal to the expected terminal payoff. At already permanent continuations there is no possibility of changing any objective payoff by a unilateral action.
+
+[QualitativeQuestions.lean](QualitativeQuestions.lean) defines these exact events, including the least recurring even priority and the prefix-sensitive safety and reachability tests. It proves their measurability and that the expected indicator is the event probability. [QualitativeBridge.lean](QualitativeBridge.lean) identifies the indicator pathwise limit and transfers each of the six continuation criteria. [CardozoQualitative.lean](CardozoQualitative.lean) proves the four qualitative value identities at all feasible live subgames and excludes subgame-perfect profiles at $\varepsilon_*$ by the normalized terminal obstruction. In particular, the five selected declarations assert failure even at a prescribed live start. The proof also establishes the all-start versions. Qualitative objectives use ordinary satisfaction-probability comparisons, with all feasible subgames of the prescribed start tested.
+
+### Open-question and prior-result boundaries
+
+The five new selected declarations are applications of Cardozo's example. A bounded primary-source review did not find a separately worded open existence conjecture for their precise classes. We do not add these as five further open questions in the headline count. The sources below distinguish closely related existence questions.
+
+| New consequence | Scope of the related literature |
+| --- | --- |
+| Eventually constant binary stage rewards | The existing deterministic unit-prize counterexample allows periodic realized prizes. This additional example has eventually constant realized rewards and concurrent stochastic transitions. The broad stochastic-game ordinary equilibrium questions concern a different incentive requirement. |
+| Büchi | No exact scope-matched open problem was identified. General Borel-payoff subgame-perfect nonexistence was previously established by [Flesch et al. (2014), Example 6](https://doi.org/10.1007/s00182-014-0412-3). |
+| Co-Büchi | No exact scope-matched open problem was identified. |
+| Two-priority parity | No exact scope-matched open problem was identified. The two-priority parity case is equivalent to the Büchi event with priority zero as the good set. |
+| Mixed reachability and safety | [Econ-25](https://we-solve.github.io/problems/subgame-perfect-equilibrium-in-concurrent-reachability-games/) and [Rajasekaran–Vardi, arXiv:2503.14690v7](https://arxiv.org/html/2503.14690v7) ask about two-player pure reachability. [Econ-79](https://we-solve.github.io/problems/pure-positional-equilibria-in-multiplayer-reachability-games/) and [Econ-100](https://we-solve.github.io/problems/pure-positional-equilibria-in-multiplayer-safety-games/) ask about pure positional ordinary Nash equilibria in deterministic turn-based arenas. Our example has five players and mixed objectives. |
+
+Related positive results in turn-based deterministic arenas are discussed in [Alluwaym, Main and Schewe (2026), Theorem 10 and §5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/html/LIPIcs.MFCS.2026.85/LIPIcs.MFCS.2026.85.html). The multiplayer concurrent stochastic games studied by [Kwiatkowska, Norman, Parker and Santos (2020), §4, Assumption 1](https://www.dcs.gla.ac.uk/~gethin/papers/qest20.pdf) require that the objective be resolved by a finite prefix almost surely under every profile. In our example, all players can wait forever at the live state, and success or failure can still change at every finite surviving prefix. The eventual state and payoff constancy property of the counterexample permits this behavior.
+
+The earlier 2014 paper is a deterministic perfect-information Borel-payoff counterexample with real payoff vectors, with the gain threshold independent of the tolerance. It establishes general Borel subgame-perfect nonexistence already. The present claims are narrower explicit finite stochastic-game corollaries. The 24 individually selected headline refutations remain exactly those listed above.
