@@ -1,4 +1,4 @@
-Eight counterexamples to subgame-perfect equilibrium payoff existence in finite stochastic games
+Counterexamples to subgame-perfect equilibrium payoff existence in finite stochastic games
 
 Lean formalization and application to the eight FC statements:
 Bo Cowgill (2026).
@@ -13,3 +13,7 @@ Copyright 2026 The Formal Conjectures Authors. Apache License, Version 2.0.
 HistoryLaw.lean and Deadline.lean contain lemmas adapted from
 bocowgill/deterministic-game-reduction at commit
 29c4025df417d53bd266f7e64bb716fd3de73a39 (Apache-2.0).
+
+The additional equilibrium formulations are adapted from we-solve Econ-1,
+Equilibrium payoffs in finite multiplayer stochastic games, CC BY 4.0.
+https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/

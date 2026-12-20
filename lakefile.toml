@@ -85,3 +85,9 @@ name = "Transfer"
 
 [[lean_lib]]
 name = "UniformBounds"
+
+[[lean_lib]]
+name = "ExtendedQuestions"
+
+[[lean_lib]]
+name = "CardozoDiscountBridge"

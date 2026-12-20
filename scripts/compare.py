@@ -99,7 +99,7 @@ run_cmd do
   let targets := #[TARGETS]
   let primitives := #[PRIMITIVES]
   match Lake.Check.compareAt ce se targets #[] primitives with
-  | .ok _ => logInfo "Comparator's exact comparison accepted the eight compiled statement closures."
+  | .ok _ => logInfo "Comparator's exact comparison accepted all compiled statement closures."
   | .error err => throwError "{err}"
 '''.replace('TARGETS', ', '.join('`'+x for x in audit_names+axioms)).replace('PRIMITIVES', ', '.join('`'+x for x in primitives)))
 run([str(bin_dir / 'lean'), '-j1', '-M3072', '-DwarningAsError=true', str(comparison.relative_to(root))], 'CompareExports')

@@ -4,6 +4,7 @@ public import CardozoAssemblyBase
 public import CardozoPrelimAdapter
 public import CardozoSmallPairBridge
 public import CardozoMarked
+public import CardozoDiscountBridge
 
 @[expose] public section
 
@@ -126,4 +127,124 @@ theorem finite_memory_limiting_mean_equilibrium_false :
 #print axioms finite_memory_limiting_mean_equilibrium_false
 
 end
+end Cardozo
+
+/-! Additional applications to the variants in we-solve Econ-1(a)--(d). -/
+
+namespace Cardozo
+
+open StochasticGame
+
+/-- One ordinary quitting game with the fixed perpetual reward vector
+(1,-1,-1,-1,-1) is a counterexample for every evaluation criterion. -/
+theorem ordinary_quitting_counterexample :
+    ∃ (r : (Fin 5 → Bool) → Fin 5 → ℝ) (ε : ℝ),
+      0 < ε ∧ r (fun _ ↦ false) = (fun i ↦ if i = 0 then 1 else -1) ∧
+      ∀ (e : EvaluationCriterion) (σ : (ordinaryQuittingGame r).Profile),
+        ¬ (ordinaryQuittingGame r).SubgameFrom e (fun _ ↦ false) σ ε := by
+  refine ⟨prize,tolerance/2,half_tolerance_pos,?_,?_⟩
+  · funext i
+    change prize live i = _
+    unfold prize prizeQ
+    rw [ite_eq_left rfl]
+    by_cases hi : i = 0 <;> norm_num [hi]
+  · intro e σ hs
+    change game.SubgameFrom e live σ (tolerance/2) at hs
+    exact no_path_profile σ (path_of_prescribed hs half_tolerance_pos.le)
+
+/-- One fixed five-player game, prescribed start, and positive tolerance
+exclude all six continuation criteria even for unrestricted profiles. -/
+theorem common_counterexample_all_criteria :
+    ∃ (G : Game (Fin 5) (Fin 5 → Bool)) (s₀ : Fin 5 → Bool) (ε : ℝ),
+      0 < ε ∧ ∀ (e : EvaluationCriterion) (σ : G.Profile), ¬ G.SubgameFrom e s₀ σ ε := by
+  refine ⟨game, live, tolerance/2, half_tolerance_pos, fun e σ hs ↦ ?_⟩
+  exact no_path_profile σ (path_of_prescribed hs half_tolerance_pos.le)
+
+/-- No one of the six evaluations has universal all-start subgame-perfect
+payoff existence in any of the five profile classes. -/
+theorem all_start_criteria_false (e : EvaluationCriterion) (kind : ProfileKind) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs e kind) := by
+  intro hex
+  obtain ⟨G,s,ε,hε,hno⟩ := common_counterexample_all_criteria
+  obtain ⟨v,hv⟩ := hex (Fin 5) (Fin 5 → Bool) G
+  obtain ⟨σ,_,_,hh⟩ := hv ε hε
+  exact hno e σ (fun h _ ↦ hh h)
+
+/-- The same universal existence questions fail when payoff approximation and
+subgame incentives are required only from a prescribed initial state. -/
+theorem prescribed_start_criteria_false (e : EvaluationCriterion) (kind : ProfileKind) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S) (s : S),
+      G.HasPrescribedPayoffs e kind s) := by
+  intro hex
+  obtain ⟨G,s,ε,hε,hno⟩ := common_counterexample_all_criteria
+  obtain ⟨v,hv⟩ := hex (Fin 5) (Fin 5 → Bool) G s
+  obtain ⟨σ,_,_,hh⟩ := hv ε hε
+  exact hno e σ hh
+
+/-- Uniform normalized-discount subgame-perfect payoffs, unrestricted profiles. -/
+theorem discounted_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .discounted .unrestricted) :=
+  all_start_criteria_false .discounted .unrestricted
+
+/-- Uniform normalized-discount subgame-perfect payoffs, clocked finite memory. -/
+theorem finite_memory_discounted_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .discounted .finiteMemory) :=
+  all_start_criteria_false .discounted .finiteMemory
+
+/-- Joint Cesàro--discounted subgame-perfect payoffs, one unrestricted profile
+and one target at each tolerance, uniformly over both evaluations. -/
+theorem joint_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .joint .unrestricted) :=
+  all_start_criteria_false .joint .unrestricted
+
+/-- Joint Cesàro--discounted subgame-perfect payoffs, clocked finite memory. -/
+theorem finite_memory_joint_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .joint .finiteMemory) :=
+  all_start_criteria_false .joint .finiteMemory
+
+/-- Named stationary and Markov instances of the two general refutations. -/
+theorem stationary_all_start_false (e : EvaluationCriterion) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs e .stationary) :=
+  all_start_criteria_false e .stationary
+
+theorem markov_all_start_false (e : EvaluationCriterion) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs e .markov) :=
+  all_start_criteria_false e .markov
+
+theorem stationary_prescribed_start_false (e : EvaluationCriterion) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S) (s : S),
+      G.HasPrescribedPayoffs e .stationary s) :=
+  prescribed_start_criteria_false e .stationary
+
+theorem markov_prescribed_start_false (e : EvaluationCriterion) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S) (s : S),
+      G.HasPrescribedPayoffs e .markov s) :=
+  prescribed_start_criteria_false e .markov
+
+theorem periodic_markov_prescribed_start_false (e : EvaluationCriterion) :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S) (s : S),
+      G.HasPrescribedPayoffs e .periodicMarkov s) :=
+  prescribed_start_criteria_false e .periodicMarkov
+
+#print axioms stationary_all_start_false
+#print axioms markov_all_start_false
+#print axioms stationary_prescribed_start_false
+#print axioms markov_prescribed_start_false
+#print axioms periodic_markov_prescribed_start_false
+#print axioms ordinary_quitting_counterexample
+#print axioms common_counterexample_all_criteria
+#print axioms all_start_criteria_false
+#print axioms prescribed_start_criteria_false
+#print axioms discounted_equilibrium_false
+#print axioms finite_memory_discounted_equilibrium_false
+#print axioms joint_equilibrium_false
+#print axioms finite_memory_joint_equilibrium_false
+
 end Cardozo

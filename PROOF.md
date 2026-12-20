@@ -286,3 +286,30 @@ For any tolerance below $10^{-14}$, the proved bound excludes a profile that sat
 ## Formal verification scope
 
 The fixed five-player instance is formalized at tolerance $10^{-14}/2$. The concrete game is in [CardozoTable.lean](CardozoTable.lean); `Cardozo.no_path_profile` in [Solution.lean](Solution.lean) gives the contradiction for the actual FC behavioral strategy type. The eight declarations in that file close the four evaluation questions for both strategy classes. Cardozo is the author of the original counterexample. The formalized fixed tolerance suffices for all eight implications. The other parameter values and player counts in Proposition 3 and the sharper numerical bound remain outside the scope of the Lean development.
+
+
+## Additional consequences for discounted evaluation and prescribed starts
+
+### Uniform normalized discounting
+
+Fix any profile, feasible history and player, and denote by $X_N$ the expected average of the next $N$ rewards. In this actual game $X_N→ L$, where $L$ is the expected terminal payoff. This applies to every unilateral behavioral deviation too. The exact Abel identity for the bounded process is
+
+$$
+D_\lambda = \sum_{n=0}^\infty (n+1)\lambda^2(1-\lambda)^n X_{n+1},\qquad 0<\lambda<1.
+$$
+
+The nonnegative weights sum to one, and the sum of the weights on every fixed finite prefix tends to zero as $\lambda\downarrow0$. Apply the identity to $X_{n+1}-L$. The sequence is bounded and its tail tends to zero. Hence for each $\delta>0$ there is a positive rate cutoff below which $|D_\lambda-L|\le\delta$. The Lean theorem `Cardozo.discounted_close` proves this estimate using the actual expected-discounted and expected-average definitions, the Abel identity in the bounded-payoff library, and its uniform bound on mixtures.
+
+Suppose a fixed profile is uniformly discounted subgame-perfect at tolerance $\varepsilon$. Fix one feasible history, player and behavioral deviation. The corresponding incentive inequality holds for every positive rate below the history's cutoff. Both discounted payoffs converge at that history. Taking the limit gives the terminal incentive inequality with the very same $\varepsilon$. In Lean, `Cardozo.path_of_discountedAt` makes this passage by choosing a common sufficiently small rate for those two fixed profiles and the incentive comparison. This avoids exchanging a deviation supremum with a limit. Joint Cesàro–discounted subgame perfection includes the discounted condition with this same profile. Both conditions are ruled out by the fixed counterexample.
+
+### Prescribed starts and strategy classes
+
+In an ordinary quitting game, a history with a live current state must have started at the live state. Once a nonempty quitter set has occurred, the public state stays permanent. Thus a profile satisfying terminal incentives after all feasible histories rooted at the live state satisfies the global terminal incentive condition too. Every history outside that root has a permanent current state, where the terminal payoff is independent of subsequent play. The Lean lemmas `live_initial_of_live`, `payoff_permanent`, and `path_of_prescribed` implement this argument. They apply to profile-null histories as well.
+
+The result `ordinary_quitting_counterexample` fixes the ordinary quitting-game transition structure, the perpetual reward vector $(1,-1,-1,-1,-1)$, a single live start, and one positive tolerance, then quantifies over all six evaluation criteria and unrestricted behavioral profiles. `all_start_criteria_false` and `prescribed_start_criteria_false` derive the payoff-existence versions. Their quantification over the witnessing profile class includes stationary strategies, clocked Markov strategies, clocked finite memory, periodic Markov strategies with a positive common period, and unrestricted profiles. In each case every unilateral behavioral deviation remains admissible. Root payoff approximation and subgame incentive cutoffs in the prescribed-start definitions can be combined by taking their maximum for horizons and minimum for normalized discount rates.
+
+### Source boundaries
+
+Moustakas asks in [*Topological recurrence and approximate equilibria in absorbing games*, §8.6, p. 35](https://hexagonmath.org/pdf/2612.02549v1#page=35) whether, after fixing a perpetual vector, every finite exit game has a periodic subgame-perfect approximate equilibrium. Cardozo identifies the negative answer in his [introduction and Proposition 3](https://arxiv.org/html/2612.27767v1#A3). An ordinary quitting game is an exit game with one quit action per player and certain absorption after any quit. The theorem `ordinary_quitting_counterexample` certifies this class and the perpetual vector, with failure against all independent behavioral profiles at a fixed tolerance. The periodic Markov corollary consequently applies. The related question in [Otte, *Periodic approximate equilibria in n-player quitting games*, p. 34](https://hexagonmath.org/pdf/2612.02039v1#page=34) is in the restricted setting of Ashkenazi-Golan et al. (2026), where every player strictly prefers quitting alone to perpetual continuation. Cardozo's Theorem 1(ii) answers that restricted question affirmatively. The formal counterexample concerns unrestricted payoffs.
+
+The source for the additional evaluation/start/memory combinations is [we-solve Econ-1(b), (d)](https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/). The eight original FC #7960 statements are retained exactly. The additional declarations concern subgame perfection under uniform discounting, joint evaluations, and prescribed starts and restricted profile classes. Their quantifiers preserve a single profile across every sufficiently long horizon or sufficiently small positive rate at each tolerance. Ordinary Nash payoff existence and the separate finite-deviation selection problem Econ-1(e) lie outside this proof.

@@ -4,17 +4,21 @@
   "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "fc_commit": "d860b206163d47532efabe7ad8caa4ec4ba69a9d",
   "all_eight_exact_negations": true,
+  "additional_declarations": 13,
+  "evaluation_criteria": 6,
+  "profile_classes": 5,
+  "start_variants": 2,
   "solution_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
-  "lean_source_modules_checked": 33,
-  "challenge_lines": 590,
-  "challenge_bytes": 24311,
-  "challenge_deliberate_theorem_holes": 8,
+  "lean_source_modules_checked": 35,
+  "challenge_lines": 832,
+  "challenge_bytes": 35098,
+  "challenge_deliberate_theorem_holes": 21,
   "proof_warnings": 0,
-  "statement_comparison": "Bundled Comparator compareAt accepted the eight separately exported compiled statement closures",
+  "statement_comparison": "Bundled Comparator compareAt accepted all 21 separately exported compiled statement closures",
   "official_palomar_preflight": "pending public review snapshot",
   "theorem_names": [
     "Cardozo.uniform_equilibrium_false",
@@ -24,13 +28,27 @@
     "Cardozo.expected_liminf_equilibrium_false",
     "Cardozo.finite_memory_expected_liminf_equilibrium_false",
     "Cardozo.limiting_mean_equilibrium_false",
-    "Cardozo.finite_memory_limiting_mean_equilibrium_false"
+    "Cardozo.finite_memory_limiting_mean_equilibrium_false",
+    "Cardozo.ordinary_quitting_counterexample",
+    "Cardozo.common_counterexample_all_criteria",
+    "Cardozo.all_start_criteria_false",
+    "Cardozo.prescribed_start_criteria_false",
+    "Cardozo.discounted_equilibrium_false",
+    "Cardozo.finite_memory_discounted_equilibrium_false",
+    "Cardozo.joint_equilibrium_false",
+    "Cardozo.finite_memory_joint_equilibrium_false",
+    "Cardozo.stationary_all_start_false",
+    "Cardozo.markov_all_start_false",
+    "Cardozo.stationary_prescribed_start_false",
+    "Cardozo.markov_prescribed_start_false",
+    "Cardozo.periodic_markov_prescribed_start_false"
   ],
   "source_sha256": {
     "CardozoAlgebra.lean": "13747b90474b73ebb9ddad8163153cfddae9d97f92c11080f149f6ae75974f27",
     "CardozoAssemblyBase.lean": "7707c97f845345753bd9a7350f42d314a7273bb02e2f9ce1232878f7c7c2d43f",
     "CardozoBootstrap.lean": "42803f99472a6fab5cac7b15e41ed6d8e751b254a5ed76e13b49c7a3dfaf0202",
     "CardozoBridge.lean": "605a11e983b9f1ce81c9d8bb2ea8807f3eb812182bf4fb8ee78683f4aff04236",
+    "CardozoDiscountBridge.lean": "d7b9dbe4eb6fc10160f1216a539d4fdad88a0875ff056e115287182e69ad40e4",
     "CardozoExitLaw.lean": "c49f53cedc3bedaccd9c73a6fc4d6ad5d1ba61fb6eb4a980e2194a362d89ee7b",
     "CardozoFinal.lean": "91d1a4a4d1af32fa582d6b989bce42d8cce4bd5ec708d9f9659af5c442912835",
     "CardozoHighHazard.lean": "fe0226da44b2259edc441be84d968f0d98330082a41beca5af7be5cf7e7f0789",
@@ -46,8 +64,9 @@
     "CardozoSmallPair.lean": "98981c4d42ced7f038c27dcc5e0e8a6066ad2fe28a95dc145746f95b2230d4d5",
     "CardozoSmallPairBridge.lean": "458e3b6a4a30e6e8b44c1f0513ad5b7e1b87d7f2253ec255f61773d7872ef10e",
     "CardozoTable.lean": "9e8a4e2c2c0753ae629fa230b303f21bc4e7b12383229581250c57d38f23a035",
-    "Challenge.lean": "00f9fcbca0cd271a6774f1660c8b15aba79ef2d70a54bfd39a9053a41ed6d23b",
+    "Challenge.lean": "914a2065db1ffa0b581ae91b2e172a0daf7c1966781f02b649417cd9e29f6bb7",
     "Deadline.lean": "0f2649afbcc3552e85812ff779783780ce006e838f421cc50bc8bed1475598c8",
+    "ExtendedQuestions.lean": "27f7bdb3aaba2d0644911cade753e391722aa26ba2a4a955488c1f76209181a2",
     "FormalConjecturesForMathlib/GameTheory/StochasticGame/Basic.lean": "d271ae139ad1fc16158ac1e867bfb7741d1ac15b49ae95cd76fe9d4782b0a1a4",
     "FormalConjecturesForMathlib/GameTheory/StochasticGame/Equilibrium.lean": "633a760675932f7741200016d9382c4a1696538d56dba974a7ca592e1ebcfbc2",
     "FormalConjecturesForMathlib/GameTheory/StochasticGame/FiniteMemory.lean": "0325227b4698b7911a8ba6768142de484d85c9e54c6c29a304fee2ab758071b4",
@@ -57,199 +76,209 @@
     "FormalConjecturesForMathlib/Probability/Kernel/DiscreteTrajectory.lean": "3792ef669637c858d55eecf94fda3c2b34eb2feafcc6d888377219b241126dbb",
     "FormalConjecturesForMathlib/Probability/ProbabilityMassFunction/Observation.lean": "51f4ef494c645d75eb91035c9bb5f71a47671f7a3720bb64352d49d64be926dd",
     "HistoryLaw.lean": "01c46a1957c028e064af316838771aecae1daf2381802920ad46c4101ecfc010",
-    "Solution.lean": "4fa2ca041338158fd7d53a7ec1217de705f19325aae9ebb055867b5feaa2402b",
+    "Solution.lean": "4d68e54ad32da4a2165ea14457e8a4ad6f0b3743466dbe54d4320e25486bc6e5",
     "Transfer.lean": "59ecc6645f614d5306a285738baec79eaf624639320a40771e4a8b16aaa38cad",
     "UniformBounds.lean": "ecb73a6754846f6acaa9bf3f9e22267a0a60bdfd4f0f87d2aa946398efe56ffc"
   },
   "processes": [
     {
       "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.Basic",
-      "pid": 94062,
+      "pid": 96836,
       "status": 0
     },
     {
       "module": "FormalConjecturesForMathlib.Probability.BoundedPayoffs",
-      "pid": 94063,
+      "pid": 96838,
       "status": 0
     },
     {
       "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.Payoffs",
-      "pid": 94064,
+      "pid": 96854,
       "status": 0
     },
     {
       "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.Equilibrium",
-      "pid": 94068,
+      "pid": 96855,
       "status": 0
     },
     {
       "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.SubgamePerfect",
-      "pid": 94069,
+      "pid": 96856,
       "status": 0
     },
     {
       "module": "CardozoTable",
-      "pid": 94073,
+      "pid": 96857,
       "status": 0
     },
     {
       "module": "CardozoAlgebra",
-      "pid": 94074,
+      "pid": 96858,
       "status": 0
     },
     {
       "module": "CardozoRows",
-      "pid": 94075,
+      "pid": 96868,
       "status": 0
     },
     {
       "module": "CardozoRegret",
-      "pid": 94132,
+      "pid": 96871,
       "status": 0
     },
     {
       "module": "CardozoInterval",
-      "pid": 94138,
+      "pid": 96872,
       "status": 0
     },
     {
       "module": "CardozoExitLaw",
-      "pid": 94139,
+      "pid": 96873,
       "status": 0
     },
     {
       "module": "CardozoProbability",
-      "pid": 94140,
+      "pid": 96875,
       "status": 0
     },
     {
       "module": "Transfer",
-      "pid": 94141,
+      "pid": 96876,
       "status": 0
     },
     {
       "module": "FormalConjecturesForMathlib.Probability.ProbabilityMassFunction.Observation",
-      "pid": 94142,
+      "pid": 96882,
       "status": 0
     },
     {
       "module": "FormalConjecturesForMathlib.Probability.Kernel.DiscreteTrajectory",
-      "pid": 94143,
+      "pid": 96887,
       "status": 0
     },
     {
       "module": "FormalConjecturesForMathlib.GameTheory.StochasticGame.FiniteMemory",
-      "pid": 94156,
+      "pid": 96888,
       "status": 0
     },
     {
       "module": "CardozoBridge",
-      "pid": 94158,
+      "pid": 96889,
       "status": 0
     },
     {
       "module": "CardozoPeriod",
-      "pid": 94159,
+      "pid": 96890,
       "status": 0
     },
     {
       "module": "HistoryLaw",
-      "pid": 94160,
+      "pid": 96891,
       "status": 0
     },
     {
       "module": "Deadline",
-      "pid": 94162,
+      "pid": 96892,
       "status": 0
     },
     {
       "module": "UniformBounds",
-      "pid": 94163,
+      "pid": 96893,
       "status": 0
     },
     {
       "module": "CardozoLimitRecursion",
-      "pid": 94178,
+      "pid": 96894,
       "status": 0
     },
     {
       "module": "CardozoFinal",
-      "pid": 94179,
+      "pid": 96895,
       "status": 0
     },
     {
       "module": "CardozoAssemblyBase",
-      "pid": 94189,
+      "pid": 96896,
       "status": 0
     },
     {
       "module": "CardozoBootstrap",
-      "pid": 94205,
+      "pid": 96897,
       "status": 0
     },
     {
       "module": "CardozoHighHazard",
-      "pid": 94209,
+      "pid": 96898,
       "status": 0
     },
     {
       "module": "CardozoPrelimScalar",
-      "pid": 94234,
+      "pid": 96906,
       "status": 0
     },
     {
       "module": "CardozoPrelimAdapter",
-      "pid": 94248,
+      "pid": 96915,
       "status": 0
     },
     {
       "module": "CardozoSmallPair",
-      "pid": 94261,
+      "pid": 96918,
       "status": 0
     },
     {
       "module": "CardozoSmallPairBridge",
-      "pid": 94289,
+      "pid": 96921,
       "status": 0
     },
     {
       "module": "CardozoMarked",
-      "pid": 94290,
+      "pid": 96922,
+      "status": 0
+    },
+    {
+      "module": "ExtendedQuestions",
+      "pid": 96934,
+      "status": 0
+    },
+    {
+      "module": "CardozoDiscountBridge",
+      "pid": 96949,
       "status": 0
     },
     {
       "module": "Solution",
-      "pid": 94315,
+      "pid": 96951,
       "status": 0
     },
     {
       "module": "Challenge",
-      "pid": 94325,
+      "pid": 96952,
       "status": 0
     },
     {
       "module": "AuditChallenge",
-      "pid": 94343,
+      "pid": 96968,
       "status": 0
     },
     {
       "module": "export AuditChallenge",
-      "pid": 94359,
+      "pid": 96969,
       "status": 0
     },
     {
       "module": "AuditSolution",
-      "pid": 94361,
+      "pid": 96976,
       "status": 0
     },
     {
       "module": "export AuditSolution",
-      "pid": 94362,
+      "pid": 96977,
       "status": 0
     },
     {
       "module": "CompareExports",
-      "pid": 94368,
+      "pid": 96989,
       "status": 0
     }
   ]
