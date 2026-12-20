@@ -6,20 +6,22 @@ An important refinement of Nash equilibrium in stochastic games is subgame perfe
 
 [Formal Conjectures #7960](https://github.com/google-deepmind/formal-conjectures/issues/7960) and [PR #7968](https://github.com/google-deepmind/formal-conjectures/pull/7968) formulate eight existence questions of this kind, varying the payoff evaluation and the memory allowed for the equilibrium profile. Additional subgame-perfect variants are posed in [we-solve Econ-1(a)–(d)](https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/). Deviations are unrestricted throughout.
 
-We apply the example developed by Marcos Cardozo in [*Subgame perfect equilibria in finite quitting games*, Appendix C, Proposition 3 (2026)](https://arxiv.org/html/2612.27767v1#A3) to close the eight open FC conjectures and the related subgame-perfect refinements. A single ordinary quitting game with five players, two actions per player, and deterministic state transitions refutes each existence claim. We formalize the counterexample and its applications in Lean, using the stochastic-game definitions of the original questions.
+We apply the example developed by Marcos Cardozo in [*Subgame perfect equilibria in finite quitting games*, Appendix C, Proposition 3 (2026)](https://arxiv.org/html/2612.27767v1#A3) to resolve 20 explicitly posed subgame-perfect existence questions and four discounted-only corollaries. This includes the eight original FC conjectures. A single ordinary quitting game with five players, two actions per player, and deterministic state transitions refutes each existence claim. We formalize the counterexample and its applications in Lean, using the stochastic-game definitions of the original questions.
 
 OpenAI Codex helped formalize the result in Lean.
 
 ## Results
 
-| Payoff criterion | Unrestricted witnesses | Clocked finite-memory witnesses | Formulation |
-| --- | --- | --- | --- |
-| Uniform expected average | False | False | FC #7960 |
-| Expected pathwise lower limit | False | False | FC #7960 |
-| Lower limit of expected averages | False | False | FC #7960 |
-| Convergent expected average, deviations evaluated by upper limits | False | False | FC #7960 |
-| Uniform normalized discounting | False | False | Additional consequence |
-| Joint Cesàro–discounted uniformity | False | False | Econ-1(b), (d) |
+| Payoff criterion | Unrestricted | Finite memory | Stationary | Markov |
+| --- | --- | --- | --- | --- |
+| Uniform expected average | False | False | False | False |
+| Expected pathwise lower limit | False | False | False | False |
+| Lower limit of expected averages | False | False | False | False |
+| Convergent expected average, deviations evaluated by upper limits | False | False | False | False |
+| Joint Cesàro–discounted uniformity | False | False | False | False |
+| Uniform normalized discounting alone | False | False | False | False |
+
+Each of the 24 cells has an individually named, proved Lean refutation of the all-start existence claim. The first five rows are the 20 combinations explicitly posed in [we-solve Econ-1(a)–(d)](https://we-solve.github.io/problems/equilibrium-payoffs-in-finite-multiplayer-stochastic-games/). The final row supplies four discounted-only corollaries. The first four rows in the first two strategy columns retain the eight exact FC #7960 statements.
 
 The stronger common counterexample theorem establishes failure of every row even when a single live initial state is prescribed. The general refutations cover all-start and prescribed-start payoff existence for unrestricted, stationary, clocked Markov, finite-memory, and periodic Markov witnessing profiles. The joint criterion requires the same payoff target and same profile across both evaluations, with one cutoff for sufficiently large horizons and another for sufficiently small discount rates. The continuation cutoffs may depend on the recorded history.
 
@@ -35,14 +37,14 @@ Our result concerns subgame-perfect refinements. The ordinary Nash payoff existe
 
 ## Lean formalization
 
-- [Challenge.lean](Challenge.lean) contains the eight exact FC negations and thirteen further declarations. It reproduces the relevant FC definitions with Mathlib imports and states the additional payoff and strategy-class variants.
-- [Solution.lean](Solution.lean) proves the twenty-one declarations. [CardozoTable.lean](CardozoTable.lean) defines the actual game. [CardozoDiscountBridge.lean](CardozoDiscountBridge.lean) proves the Abel limit and transfer from prescribed-start subgame incentives. [ExtendedQuestions.lean](ExtendedQuestions.lean) states the additional definitions.
+- [Challenge.lean](Challenge.lean) contains the 24 individually named all-start refutations and nine supporting declarations, including the eight exact FC negations. It reproduces the relevant FC definitions with Mathlib imports and states the additional payoff and strategy-class variants.
+- [Solution.lean](Solution.lean) proves all 33 declarations. [CardozoTable.lean](CardozoTable.lean) defines the actual game. [CardozoDiscountBridge.lean](CardozoDiscountBridge.lean) proves the Abel limit and transfer from prescribed-start subgame incentives. [ExtendedQuestions.lean](ExtendedQuestions.lean) states the additional definitions.
 - [Proof overview](PROOF.md) explains the reconstruction and the implications in the original game model.
-- [Comparator configuration](comparator.json) selects all twenty-one declarations together.
+- [Comparator configuration](comparator.json) selects the 24 headline refutations and nine supporting declarations together.
 - [Reproduction instructions](REPLAY.md) document the pinned toolchain and checks.
 
 The source definitions are pinned to `d860b206163d47532efabe7ad8caa4ec4ba69a9d`, the head of PR #7968. The development preserves the original order of the payoff, tolerance, profile and horizon quantifiers. The new definitions use a payoff vector before the tolerance and allow the profile to depend on the tolerance. The subgame tests retain the entire history, including profile-null histories.
 
-The complete development passed a serial Lean 4.35.0 replay. All twenty-one selected declarations depend transitively only on `propext`, `Classical.choice`, and `Quot.sound`. The bundled Comparator accepted their separately exported compiled statement closures. [Verification record](verification.json)
+The complete development passed a serial Lean 4.35.0 replay. All 33 selected declarations depend transitively only on `propext`, `Classical.choice`, and `Quot.sound`. The bundled Comparator accepted their separately exported compiled statement closures. [Verification record](verification.json)
 
 The original counterexample is due to Marcos Cardozo. The formalization and application to these specified conjectures are the contribution of this repository.

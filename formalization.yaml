@@ -3,8 +3,9 @@ project:
   name: "Counterexamples to subgame-perfect equilibrium payoff existence in finite stochastic games"
   description: >-
     We apply the five-player quitting-game example developed by Marcos Cardozo
-    to resolve the eight open conjectures in Formal Conjectures #7960 and the
-    additional subgame-perfect refinements of we-solve Econ-1(a)–(d). One
+    to resolve 20 explicitly posed all-start subgame-perfect existence questions
+    in we-solve Econ-1(a)–(d), including the eight in Formal Conjectures #7960,
+    and four additional discounted-only corollaries. One
     ordinary quitting game with a fixed perpetual payoff vector and a positive
     tolerance excludes unrestricted behavioral subgame incentives under six
     evaluations. These are uniform expected averages, uniform normalized discounting,
@@ -65,12 +66,13 @@ related_formalizations:
     note: "HistoryLaw and Deadline adapt finite-history payoff recursion and best-response lemmas from this Apache-2.0 development."
 status:
   scope: >-
-    Twenty-one unconditional declarations are selected. Eight are the exact
-    negative answers to FC #7960. The additional declarations certify an
-    explicit ordinary-quitting-game obstruction for every evaluation, the
-    general all-start and prescribed-start refutations for five profile
-    classes, and named discounted, joint, stationary, Markov, and periodic
-    Markov consequences. The game has five players and deterministic
+    The Comparator selects 24 individually named all-start refutations and nine
+    supporting declarations. The 24 cover six payoff evaluations and four
+    profile classes, including the eight exact negative answers to FC #7960.
+    The supporting declarations certify an ordinary-quitting-game obstruction
+    for every evaluation, general all-start and prescribed-start refutations
+    for five profile classes, and further stationary, Markov and periodic Markov
+    consequences. The game has five players and deterministic
     transitions. It uses the full class of independent behavioral strategies
     and unilateral behavioral deviations. The formalized tolerance is
     1/(2*10^14). The larger parameter family and sharper quantitative bound
@@ -97,4 +99,4 @@ fidelity:
     the checked scope.
 review:
   status: "unchecked"
-  notes: "The fixed paper instance was independently reconstructed. The twenty-one declarations passed a Lean 4.35.0 replay. The eight exact FC negations were checked against the frozen FC declarations. The additional definitions and statements were audited against we-solve Econ-1 and the source paper. Local Comparator comparison of all twenty-one compiled statement closures passed."
+  notes: "The fixed paper instance was independently reconstructed. The 33 declarations passed a Lean 4.35.0 replay. The eight exact FC negations were checked against the frozen FC declarations. The additional definitions and statements were audited against we-solve Econ-1 and the source paper. Local Comparator comparison of all 33 compiled statement closures passed."

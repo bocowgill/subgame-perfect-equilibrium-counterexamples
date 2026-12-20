@@ -247,4 +247,80 @@ theorem periodic_markov_prescribed_start_false (e : EvaluationCriterion) :
 #print axioms joint_equilibrium_false
 #print axioms finite_memory_joint_equilibrium_false
 
+/-! The twelve individually named stationary and Markov entries complete the
+six-by-four table of all-start existence refutations. -/
+
+theorem stationary_uniform_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .cesaro .stationary) :=
+  all_start_criteria_false .cesaro .stationary
+
+theorem markov_uniform_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .cesaro .markov) :=
+  all_start_criteria_false .cesaro .markov
+
+theorem stationary_path_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .pathLiminf .stationary) :=
+  all_start_criteria_false .pathLiminf .stationary
+
+theorem markov_path_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .pathLiminf .markov) :=
+  all_start_criteria_false .pathLiminf .markov
+
+theorem stationary_expected_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .expectedLiminf .stationary) :=
+  all_start_criteria_false .expectedLiminf .stationary
+
+theorem markov_expected_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .expectedLiminf .markov) :=
+  all_start_criteria_false .expectedLiminf .markov
+
+theorem stationary_limiting_mean_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .mean .stationary) :=
+  all_start_criteria_false .mean .stationary
+
+theorem markov_limiting_mean_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .mean .markov) :=
+  all_start_criteria_false .mean .markov
+
+theorem stationary_joint_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .joint .stationary) :=
+  all_start_criteria_false .joint .stationary
+
+theorem markov_joint_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .joint .markov) :=
+  all_start_criteria_false .joint .markov
+
+theorem stationary_discounted_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .discounted .stationary) :=
+  all_start_criteria_false .discounted .stationary
+
+theorem markov_discounted_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .discounted .markov) :=
+  all_start_criteria_false .discounted .markov
+
+#print axioms stationary_uniform_equilibrium_false
+#print axioms markov_uniform_equilibrium_false
+#print axioms stationary_path_liminf_equilibrium_false
+#print axioms markov_path_liminf_equilibrium_false
+#print axioms stationary_expected_liminf_equilibrium_false
+#print axioms markov_expected_liminf_equilibrium_false
+#print axioms stationary_limiting_mean_equilibrium_false
+#print axioms markov_limiting_mean_equilibrium_false
+#print axioms stationary_joint_equilibrium_false
+#print axioms markov_joint_equilibrium_false
+#print axioms stationary_discounted_equilibrium_false
+#print axioms markov_discounted_equilibrium_false
+
 end Cardozo

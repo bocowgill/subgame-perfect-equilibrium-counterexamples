@@ -829,4 +829,66 @@ theorem periodic_markov_prescribed_start_false (e : EvaluationCriterion) :
       G.HasPrescribedPayoffs e .periodicMarkov s) := by
   sorry
 
+/-! Individually stated stationary and Markov refinements. -/
+
+theorem stationary_uniform_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .cesaro .stationary) := by
+  sorry
+
+theorem markov_uniform_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .cesaro .markov) := by
+  sorry
+
+theorem stationary_path_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .pathLiminf .stationary) := by
+  sorry
+
+theorem markov_path_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .pathLiminf .markov) := by
+  sorry
+
+theorem stationary_expected_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .expectedLiminf .stationary) := by
+  sorry
+
+theorem markov_expected_liminf_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .expectedLiminf .markov) := by
+  sorry
+
+theorem stationary_limiting_mean_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .mean .stationary) := by
+  sorry
+
+theorem markov_limiting_mean_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .mean .markov) := by
+  sorry
+
+theorem stationary_joint_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .joint .stationary) := by
+  sorry
+
+theorem markov_joint_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .joint .markov) := by
+  sorry
+
+theorem stationary_discounted_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .discounted .stationary) := by
+  sorry
+
+theorem markov_discounted_equilibrium_false :
+    ¬ (∀ (I S : Type) [Fintype I] [Nonempty I] [Fintype S] [Nonempty S] (G : Game I S),
+      G.HasEvaluationPayoffs .discounted .markov) := by
+  sorry
+
 end Cardozo

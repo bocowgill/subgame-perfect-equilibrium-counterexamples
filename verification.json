@@ -4,7 +4,7 @@
   "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "fc_commit": "d860b206163d47532efabe7ad8caa4ec4ba69a9d",
   "all_eight_exact_negations": true,
-  "additional_declarations": 13,
+  "additional_declarations": 25,
   "evaluation_criteria": 6,
   "profile_classes": 5,
   "start_variants": 2,
@@ -14,11 +14,11 @@
     "Quot.sound"
   ],
   "lean_source_modules_checked": 35,
-  "challenge_lines": 832,
-  "challenge_bytes": 35098,
-  "challenge_deliberate_theorem_holes": 21,
+  "challenge_lines": 894,
+  "challenge_bytes": 37613,
+  "challenge_deliberate_theorem_holes": 33,
   "proof_warnings": 0,
-  "statement_comparison": "Bundled Comparator compareAt accepted all 21 separately exported compiled statement closures",
+  "statement_comparison": "Bundled Comparator compareAt accepted all 33 separately exported compiled statement closures",
   "official_palomar_preflight": "pending public review snapshot",
   "theorem_names": [
     "Cardozo.uniform_equilibrium_false",
@@ -41,7 +41,19 @@
     "Cardozo.markov_all_start_false",
     "Cardozo.stationary_prescribed_start_false",
     "Cardozo.markov_prescribed_start_false",
-    "Cardozo.periodic_markov_prescribed_start_false"
+    "Cardozo.periodic_markov_prescribed_start_false",
+    "Cardozo.stationary_uniform_equilibrium_false",
+    "Cardozo.markov_uniform_equilibrium_false",
+    "Cardozo.stationary_path_liminf_equilibrium_false",
+    "Cardozo.markov_path_liminf_equilibrium_false",
+    "Cardozo.stationary_expected_liminf_equilibrium_false",
+    "Cardozo.markov_expected_liminf_equilibrium_false",
+    "Cardozo.stationary_limiting_mean_equilibrium_false",
+    "Cardozo.markov_limiting_mean_equilibrium_false",
+    "Cardozo.stationary_joint_equilibrium_false",
+    "Cardozo.markov_joint_equilibrium_false",
+    "Cardozo.stationary_discounted_equilibrium_false",
+    "Cardozo.markov_discounted_equilibrium_false"
   ],
   "source_sha256": {
     "CardozoAlgebra.lean": "13747b90474b73ebb9ddad8163153cfddae9d97f92c11080f149f6ae75974f27",
@@ -64,7 +76,7 @@
     "CardozoSmallPair.lean": "98981c4d42ced7f038c27dcc5e0e8a6066ad2fe28a95dc145746f95b2230d4d5",
     "CardozoSmallPairBridge.lean": "458e3b6a4a30e6e8b44c1f0513ad5b7e1b87d7f2253ec255f61773d7872ef10e",
     "CardozoTable.lean": "9e8a4e2c2c0753ae629fa230b303f21bc4e7b12383229581250c57d38f23a035",
-    "Challenge.lean": "914a2065db1ffa0b581ae91b2e172a0daf7c1966781f02b649417cd9e29f6bb7",
+    "Challenge.lean": "0e5a84186236dd1578c1cdcfbd7db958802f300c651ffeb7610b7b85345c465f",
     "Deadline.lean": "0f2649afbcc3552e85812ff779783780ce006e838f421cc50bc8bed1475598c8",
     "ExtendedQuestions.lean": "27f7bdb3aaba2d0644911cade753e391722aa26ba2a4a955488c1f76209181a2",
     "FormalConjecturesForMathlib/GameTheory/StochasticGame/Basic.lean": "d271ae139ad1fc16158ac1e867bfb7741d1ac15b49ae95cd76fe9d4782b0a1a4",
@@ -76,7 +88,7 @@
     "FormalConjecturesForMathlib/Probability/Kernel/DiscreteTrajectory.lean": "3792ef669637c858d55eecf94fda3c2b34eb2feafcc6d888377219b241126dbb",
     "FormalConjecturesForMathlib/Probability/ProbabilityMassFunction/Observation.lean": "51f4ef494c645d75eb91035c9bb5f71a47671f7a3720bb64352d49d64be926dd",
     "HistoryLaw.lean": "01c46a1957c028e064af316838771aecae1daf2381802920ad46c4101ecfc010",
-    "Solution.lean": "4d68e54ad32da4a2165ea14457e8a4ad6f0b3743466dbe54d4320e25486bc6e5",
+    "Solution.lean": "17795f7e5b5fdac0adc6c36b436eafb52b722e7431b0b7ec17a1a9cdca245ac5",
     "Transfer.lean": "59ecc6645f614d5306a285738baec79eaf624639320a40771e4a8b16aaa38cad",
     "UniformBounds.lean": "ecb73a6754846f6acaa9bf3f9e22267a0a60bdfd4f0f87d2aa946398efe56ffc"
   },
@@ -248,38 +260,93 @@
     },
     {
       "module": "Solution",
-      "pid": 96951,
+      "pid": 97330,
       "status": 0
     },
     {
       "module": "Challenge",
-      "pid": 96952,
+      "pid": 97332,
       "status": 0
     },
     {
       "module": "AuditChallenge",
-      "pid": 96968,
+      "pid": 97366,
       "status": 0
     },
     {
       "module": "export AuditChallenge",
-      "pid": 96969,
+      "pid": 97367,
       "status": 0
     },
     {
       "module": "AuditSolution",
-      "pid": 96976,
+      "pid": 97369,
       "status": 0
     },
     {
       "module": "export AuditSolution",
-      "pid": 96977,
+      "pid": 97379,
       "status": 0
     },
     {
       "module": "CompareExports",
-      "pid": 96989,
+      "pid": 97390,
       "status": 0
     }
-  ]
+  ],
+  "headline_refutations": 24,
+  "explicit_we_solve_questions": 20,
+  "discounted_only_corollaries": 4,
+  "supporting_declarations": 9,
+  "counted_profile_classes": 4,
+  "headline_refutation_matrix": {
+    "uniform": {
+      "unrestricted": "Cardozo.uniform_equilibrium_false",
+      "finite_memory": "Cardozo.finite_memory_uniform_equilibrium_false",
+      "stationary": "Cardozo.stationary_uniform_equilibrium_false",
+      "markov": "Cardozo.markov_uniform_equilibrium_false"
+    },
+    "path_liminf": {
+      "unrestricted": "Cardozo.path_liminf_equilibrium_false",
+      "finite_memory": "Cardozo.finite_memory_path_liminf_equilibrium_false",
+      "stationary": "Cardozo.stationary_path_liminf_equilibrium_false",
+      "markov": "Cardozo.markov_path_liminf_equilibrium_false"
+    },
+    "expected_liminf": {
+      "unrestricted": "Cardozo.expected_liminf_equilibrium_false",
+      "finite_memory": "Cardozo.finite_memory_expected_liminf_equilibrium_false",
+      "stationary": "Cardozo.stationary_expected_liminf_equilibrium_false",
+      "markov": "Cardozo.markov_expected_liminf_equilibrium_false"
+    },
+    "limiting_mean": {
+      "unrestricted": "Cardozo.limiting_mean_equilibrium_false",
+      "finite_memory": "Cardozo.finite_memory_limiting_mean_equilibrium_false",
+      "stationary": "Cardozo.stationary_limiting_mean_equilibrium_false",
+      "markov": "Cardozo.markov_limiting_mean_equilibrium_false"
+    },
+    "joint": {
+      "unrestricted": "Cardozo.joint_equilibrium_false",
+      "finite_memory": "Cardozo.finite_memory_joint_equilibrium_false",
+      "stationary": "Cardozo.stationary_joint_equilibrium_false",
+      "markov": "Cardozo.markov_joint_equilibrium_false"
+    },
+    "discounted": {
+      "unrestricted": "Cardozo.discounted_equilibrium_false",
+      "finite_memory": "Cardozo.finite_memory_discounted_equilibrium_false",
+      "stationary": "Cardozo.stationary_discounted_equilibrium_false",
+      "markov": "Cardozo.markov_discounted_equilibrium_false"
+    }
+  },
+  "supporting_theorem_names": [
+    "Cardozo.all_start_criteria_false",
+    "Cardozo.common_counterexample_all_criteria",
+    "Cardozo.markov_all_start_false",
+    "Cardozo.markov_prescribed_start_false",
+    "Cardozo.ordinary_quitting_counterexample",
+    "Cardozo.periodic_markov_prescribed_start_false",
+    "Cardozo.prescribed_start_criteria_false",
+    "Cardozo.stationary_all_start_false",
+    "Cardozo.stationary_prescribed_start_false"
+  ],
+  "incremental_check_note": "The full prior 35-module replay is retained for unchanged sources. Solution and Challenge were rebuilt after adding the twelve named stationary/Markov corollaries."
 }
