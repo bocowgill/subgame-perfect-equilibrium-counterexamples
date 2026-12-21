@@ -200,19 +200,16 @@ fidelity:
     decision-first blocks, exact integer entitlements, a full-history
     embedding and unrestricted deviation lift. The qualitative lottery transfer uses exact first-exit masses, honest and revised history laws, eventual state constancy, and measurable satisfaction events evaluated against full prefixes. The deterministic qualitative extension uses an actual two-player matching game after every feasible exit, its approximate distribution bound, and an exact full-history unilateral deviation transfer with a common additive terminal approximation error.
 review:
-  status: "unchecked"
+  status: "author-reviewed"
+  reviewers: ["Bo Cowgill"]
   notes: >-
-    The status records the absence of a documented independent human review
-    before submission. Separate read-only automated reviewers using OpenAI
-    Codex audited the mathematical arguments and statement fidelity, including
-    the fixed paper instance, the eight FC negations against the pinned source,
-    the additional Econ-1 and Econ-10(d) formulations, and the qualitative
-    extensions. The reviewers checked the scope and quantifiers of these
-    statements and the relevant proof arguments. The bounded literature audit
-    also checked whether the qualitative consequences matched previously posed
-    questions. Their reports were automated assessments. Local Lean 4.35.0
-    verification and Comparator statement comparison independently checked all
-    49 selected declarations; the separate referee audits were read-only.
-    The first Palomar snapshot passed official mechanical verification and
-    editorial review. See verification.json for the scope of the automated
-    audits and the first registered snapshot.
+    Bo Cowgill reviewed the proof and formalized result. This status records
+    his review as the author. Supplementary read-only automated checks during
+    the Lean formalization assessed the mathematical arguments and statement
+    fidelity, including the fixed paper instance, the eight FC negations
+    against the pinned source, the Econ-1 and Econ-10(d) formulations, and the
+    qualitative extensions. The verification record documents their scope.
+    Local Lean 4.35.0 verification and Comparator statement comparison checked
+    all 49 selected declarations. The two previously submitted snapshots
+    passed Palomar mechanical verification and editorial review. No independent
+    external human review is documented.
